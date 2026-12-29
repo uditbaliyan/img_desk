@@ -10,7 +10,7 @@ def field(t, o):
     elif o["type"] == "checkbox":
         c = f'<input type="checkbox" {a}{" checked" if o["value"] else ""}>'
     else:
-        c = f'<input type="number" min="1" step="any" {a} value="{o.get("value", "")}">'
+        c = f'<input type="number" min="0" step="any" {a} value="{o.get("value", "")}">'
     return f'<p><label for="{i}">{escape(o["label"])}</label> {c}</p>'
 
 def view(t):
@@ -28,13 +28,19 @@ def view(t):
 <ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
 </section>'''
 
+def units():
+    rows = [("kb", "KB"), ("mb", "MB"), ("dpi", "DPI"), ("px", "Pixels"), ("cm", "cm"), ("px2", "Pixels"), ("in", "inch")]
+    return '<section id="view-units" class="view" hidden><h2>Unit converter</h2>' + "".join(
+        f'<p><label for="unit-{i}">{n}</label> <input type="number" step="any" id="unit-{i}" value="{300 if i == "dpi" else ""}"></p>'
+        for i, n in rows) + "</section>"
+
 def build():
-    nav = "".join(f'<a href="#{t["id"]}">{escape(t["title"])}</a>' for t in TOOLS)
+    nav = "".join(f'<a href="#{t["id"]}">{escape(t["title"])}</a>' for t in TOOLS) + '<a href="#units">Unit converter</a>'
     Path("index.html").write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Image Desk</title><link rel="stylesheet" href="assets/style.css"></head>
 <body><header><h1>Image Desk</h1><p>Your files stay on this device.</p><nav>{nav}</nav></header>
-<main>{"".join(map(view, TOOLS))}</main>
+<main>{"".join(map(view, TOOLS))}{units()}</main>
 <script type="module" src="assets/js/app.js"></script></body></html>
 ''')
 

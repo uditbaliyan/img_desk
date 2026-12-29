@@ -1,17 +1,83 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Image Desk</title><link rel="stylesheet" href="assets/style.css"></head>
-<body><header><h1>Image Desk</h1><p>Your files stay on this device.</p><nav><a href="#resize">Resize image</a></nav></header>
+<body><header><h1>Image Desk</h1><p>Your files stay on this device.</p><nav><a href="#resize">Resize image</a><a href="#compress">Compress image</a><a href="#crop">Crop image</a><a href="#rotate">Rotate image</a><a href="#flip">Flip image</a><a href="#convert">Convert from JPG</a><a href="#set_dpi">Change DPI</a><a href="#units">Unit converter</a></nav></header>
 <main><section id="view-resize" class="view" data-tool="resize" hidden>
 <h2>Resize image</h2>
 <div class="drop"><label for="resize-files">Pick, drop or paste images</label>
 <input type="file" id="resize-files" accept="image/*" multiple></div>
 <ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="resize-mode">Resize by</label> <select id="resize-mode" name="mode"><option>pixels</option><option>percent</option></select></p><p><label for="resize-width">Width (px)</label> <input type="number" min="1" step="any" id="resize-width" name="width" value=""></p><p><label for="resize-height">Height (px)</label> <input type="number" min="1" step="any" id="resize-height" name="height" value=""></p><p><label for="resize-percent">Percent</label> <input type="number" min="1" step="any" id="resize-percent" name="percent" value="50"></p><p><label for="resize-lock">Lock aspect ratio</label> <input type="checkbox" id="resize-lock" name="lock" checked></p><p><label for="resize-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="resize-keep_metadata" name="keep_metadata"></p></fieldset>
+<fieldset><legend>Options</legend><p><label for="resize-preset">Preset</label> <select id="resize-preset" name="preset"><option>custom</option><option>Instagram post 1080x1080 px</option><option>Instagram story 1080x1920 px</option><option>YouTube thumbnail 1280x720 px</option><option>600x600 px</option><option>2x2 inch</option><option>3x4 inch</option><option>4x6 inch</option><option>35x45 mm</option><option>6x2 cm</option><option>50x20 mm</option></select></p><p><label for="resize-mode">Unit</label> <select id="resize-mode" name="mode"><option>pixels</option><option>percent</option><option>cm</option><option>mm</option><option>inch</option></select></p><p><label for="resize-width">Width</label> <input type="number" min="0" step="any" id="resize-width" name="width" value=""></p><p><label for="resize-height">Height</label> <input type="number" min="0" step="any" id="resize-height" name="height" value=""></p><p><label for="resize-percent">Percent</label> <input type="number" min="0" step="any" id="resize-percent" name="percent" value="50"></p><p><label for="resize-dpi">DPI (cm, mm, inch)</label> <input type="number" min="0" step="any" id="resize-dpi" name="dpi" value="300"></p><p><label for="resize-fit">When both sides are given</label> <select id="resize-fit" name="fit"><option>inside</option><option>crop</option><option>pad</option><option>stretch</option></select></p><p><label for="resize-max_kb">Maximum KB (optional)</label> <input type="number" min="0" step="any" id="resize-max_kb" name="max_kb" value=""></p><p><label for="resize-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="resize-keep_metadata" name="keep_metadata"></p></fieldset>
 <button type="button" class="run">Resize image</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
 <progress hidden></progress><p class="status" role="status"></p>
 <ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section></main>
+</section><section id="view-compress" class="view" data-tool="compress" hidden>
+<h2>Compress image</h2>
+<div class="drop"><label for="compress-files">Pick, drop or paste images</label>
+<input type="file" id="compress-files" accept="image/*" multiple></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend><p><label for="compress-quality">Quality (5 to 95)</label> <input type="number" min="0" step="any" id="compress-quality" name="quality" value="75"></p><p><label for="compress-target">Target KB</label> <select id="compress-target" name="target"><option>none</option><option>5</option><option>10</option><option>20</option><option>50</option><option>100</option><option>200</option><option>500</option><option>1024</option><option>2048</option><option>20-50</option></select></p><p><label for="compress-target_kb">Custom maximum KB</label> <input type="number" min="0" step="any" id="compress-target_kb" name="target_kb" value=""></p><p><label for="compress-min_kb">Increase to at least KB</label> <input type="number" min="0" step="any" id="compress-min_kb" name="min_kb" value=""></p><p><label for="compress-scale">Allow scaling down</label> <input type="checkbox" id="compress-scale" name="scale" checked></p><p><label for="compress-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="compress-keep_metadata" name="keep_metadata"></p></fieldset>
+<button type="button" class="run">Compress image</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section><section id="view-crop" class="view" data-tool="crop" hidden>
+<h2>Crop image</h2>
+<div class="drop"><label for="crop-files">Pick, drop or paste images</label>
+<input type="file" id="crop-files" accept="image/*" multiple></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend><p><label for="crop-ratio">Ratio (centred)</label> <select id="crop-ratio" name="ratio"><option>free</option><option>1:1</option><option>4:3</option><option>3:4</option><option>16:9</option><option>9:16</option></select></p><p><label for="crop-x">Left (px)</label> <input type="number" min="0" step="any" id="crop-x" name="x" value="0"></p><p><label for="crop-y">Top (px)</label> <input type="number" min="0" step="any" id="crop-y" name="y" value="0"></p><p><label for="crop-width">Width (px)</label> <input type="number" min="0" step="any" id="crop-width" name="width" value=""></p><p><label for="crop-height">Height (px)</label> <input type="number" min="0" step="any" id="crop-height" name="height" value=""></p><p><label for="crop-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="crop-keep_metadata" name="keep_metadata"></p></fieldset>
+<button type="button" class="run">Crop image</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section><section id="view-rotate" class="view" data-tool="rotate" hidden>
+<h2>Rotate image</h2>
+<div class="drop"><label for="rotate-files">Pick, drop or paste images</label>
+<input type="file" id="rotate-files" accept="image/*" multiple></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend><p><label for="rotate-angle">Degrees clockwise</label> <select id="rotate-angle" name="angle"><option>90</option><option>180</option><option>270</option></select></p><p><label for="rotate-only">Rotate</label> <select id="rotate-only" name="only"><option>all</option><option>landscape</option><option>portrait</option></select></p><p><label for="rotate-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="rotate-keep_metadata" name="keep_metadata"></p></fieldset>
+<button type="button" class="run">Rotate image</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section><section id="view-flip" class="view" data-tool="flip" hidden>
+<h2>Flip image</h2>
+<div class="drop"><label for="flip-files">Pick, drop or paste images</label>
+<input type="file" id="flip-files" accept="image/*" multiple></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend><p><label for="flip-direction">Direction</label> <select id="flip-direction" name="direction"><option>horizontal</option><option>vertical</option></select></p><p><label for="flip-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="flip-keep_metadata" name="keep_metadata"></p></fieldset>
+<button type="button" class="run">Flip image</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section><section id="view-convert" class="view" data-tool="convert" hidden>
+<h2>Convert from JPG</h2>
+<div class="drop"><label for="convert-files">Pick, drop or paste images</label>
+<input type="file" id="convert-files" accept="image/jpeg" multiple></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend><p><label for="convert-to">To</label> <select id="convert-to" name="to"><option>png</option><option>gif</option><option>webp</option></select></p><p><label for="convert-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="convert-keep_metadata" name="keep_metadata"></p></fieldset>
+<button type="button" class="run">Convert from JPG</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section><section id="view-set_dpi" class="view" data-tool="set_dpi" hidden>
+<h2>Change DPI</h2>
+<div class="drop"><label for="set_dpi-files">Pick, drop or paste images</label>
+<input type="file" id="set_dpi-files" accept="image/jpeg,image/png" multiple></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend><p><label for="set_dpi-dpi">DPI</label> <input type="number" min="0" step="any" id="set_dpi-dpi" name="dpi" value="300"></p></fieldset>
+<button type="button" class="run">Change DPI</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section><section id="view-units" class="view" hidden><h2>Unit converter</h2><p><label for="unit-kb">KB</label> <input type="number" step="any" id="unit-kb" value=""></p><p><label for="unit-mb">MB</label> <input type="number" step="any" id="unit-mb" value=""></p><p><label for="unit-dpi">DPI</label> <input type="number" step="any" id="unit-dpi" value="300"></p><p><label for="unit-px">Pixels</label> <input type="number" step="any" id="unit-px" value=""></p><p><label for="unit-cm">cm</label> <input type="number" step="any" id="unit-cm" value=""></p><p><label for="unit-px2">Pixels</label> <input type="number" step="any" id="unit-px2" value=""></p><p><label for="unit-in">inch</label> <input type="number" step="any" id="unit-in" value=""></p></section></main>
 <script type="module" src="assets/js/app.js"></script></body></html>

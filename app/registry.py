@@ -1,13 +1,39 @@
 """One entry per tool. build.py generates the whole UI from this."""
-TOOLS = [{
-    "id": "resize", "group": "Resize", "title": "Resize image",
-    "inputs": "image/*", "bulk": True,
-    "options": [
-        {"id": "mode", "label": "Resize by", "type": "select", "choices": ["pixels", "percent"]},
-        {"id": "width", "label": "Width (px)", "type": "number"},
-        {"id": "height", "label": "Height (px)", "type": "number"},
-        {"id": "percent", "label": "Percent", "type": "number", "value": 50},
-        {"id": "lock", "label": "Lock aspect ratio", "type": "checkbox", "value": True},
-        {"id": "keep_metadata", "label": "Keep EXIF metadata", "type": "checkbox", "value": False},
-    ],
-}]
+from .ops.resize import PRESETS
+
+def num(id, label, value=""):
+    return {"id": id, "label": label, "type": "number", "value": value}
+
+def pick(id, label, *choices):
+    return {"id": id, "label": label, "type": "select", "choices": list(choices)}
+
+def check(id, label, value=False):
+    return {"id": id, "label": label, "type": "checkbox", "value": value}
+
+KEEP = check("keep_metadata", "Keep EXIF metadata")
+
+def tool(id, group, title, *options, inputs="image/*"):
+    return {"id": id, "group": group, "title": title, "inputs": inputs, "bulk": True, "options": list(options)}
+
+TOOLS = [
+    tool("resize", "Resize", "Resize image",
+         pick("preset", "Preset", "custom", *PRESETS),
+         pick("mode", "Unit", "pixels", "percent", "cm", "mm", "inch"),
+         num("width", "Width"), num("height", "Height"), num("percent", "Percent", 50),
+         num("dpi", "DPI (cm, mm, inch)", 300),
+         pick("fit", "When both sides are given", "inside", "crop", "pad", "stretch"),
+         num("max_kb", "Maximum KB (optional)"), KEEP),
+    tool("compress", "Compress", "Compress image",
+         num("quality", "Quality (5 to 95)", 75),
+         pick("target", "Target KB", "none", "5", "10", "20", "50", "100", "200", "500", "1024", "2048", "20-50"),
+         num("target_kb", "Custom maximum KB"), num("min_kb", "Increase to at least KB"),
+         check("scale", "Allow scaling down", True), KEEP),
+    tool("crop", "Edit", "Crop image",
+         pick("ratio", "Ratio (centred)", "free", "1:1", "4:3", "3:4", "16:9", "9:16"),
+         num("x", "Left (px)", 0), num("y", "Top (px)", 0), num("width", "Width (px)"), num("height", "Height (px)"), KEEP),
+    tool("rotate", "Edit", "Rotate image", pick("angle", "Degrees clockwise", "90", "180", "270"),
+         pick("only", "Rotate", "all", "landscape", "portrait"), KEEP),
+    tool("flip", "Edit", "Flip image", pick("direction", "Direction", "horizontal", "vertical"), KEEP),
+    tool("convert", "Convert", "Convert from JPG", pick("to", "To", "png", "gif", "webp"), KEEP, inputs="image/jpeg"),
+    tool("set_dpi", "Resize", "Change DPI", num("dpi", "DPI", 300), inputs="image/jpeg,image/png"),
+]

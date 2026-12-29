@@ -1,7 +1,9 @@
 import io, zipfile
 from .resize import resize
+from .compress import compress
+from .edit import crop, rotate, flip, convert, set_dpi
 
-OPS = {"resize": resize}
+OPS = {f.__name__: f for f in (resize, compress, crop, rotate, flip, convert, set_dpi)}
 
 def make_zip(files):
     """files: list of (name, bytes). Duplicate names get a number."""

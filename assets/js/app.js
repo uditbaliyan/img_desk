@@ -10,7 +10,8 @@ function call(msg) {
 function stop() { worker?.terminate(); worker = null; }
 const size = (n) => n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(2)} MB`;
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-const views = [...document.querySelectorAll(".view")];
+const views = [...document.querySelectorAll(".view[data-tool]")];
+const pages = [...document.querySelectorAll(".view")];
 const api = {};
 
 for (const view of views) {
@@ -48,17 +49,6 @@ for (const view of views) {
   $(".drop").ondragover = (e) => e.preventDefault();
   $(".drop").ondrop = (e) => { e.preventDefault(); add(e.dataTransfer.files); };
 
-  // With the ratio locked, show the matching side for the first image.
-  for (const [a, b] of [["width", "height"], ["height", "width"]]) {
-    opt(a)?.addEventListener("input", () => {
-      if (!opt("lock").checked) return;
-      // For several files only the typed side counts, so each keeps its own ratio.
-      const v = +opt(a).value;
-      opt(b).value = v && first && files.length === 1
-        ? Math.max(1, Math.round(a === "width" ? v * first.h / first.w : v * first.w / first.h)) : "";
-    });
-  }
-
   $(".run").onclick = async () => {
     if (!files.length) return say("Pick an image first.");
     clear(); setBusy(true);
@@ -72,15 +62,15 @@ for (const view of views) {
         const data = new Uint8Array(await f.arrayBuffer());
         const [out, ext, w, h] = await call({ type: "run", tool: id, data, options });
         if (mine !== job) return;
-        const name = `${f.name.replace(/\.[^.]+$/, "")}-${w}x${h}.${ext}`;
-        const file = new File([out], name, { type: `image/${ext === "jpg" ? "jpeg" : ext}` });
+        const name = `${f.name.replace(/\.[^.]+$/, "")}-${w ? `${w}x${h}` : "min"}.${ext}`;
+        const file = new File([out], name, { type: `image/${{ jpg: "jpeg", svg: "svg+xml" }[ext] ?? ext}` });
         results.push(file);
         const a = link(file, name);
         const next = el("select", { ariaLabel: `Continue with, for ${name}` }, el("option", { value: "", textContent: "Continue with…" }),
           ...views.map((v) => el("option", { value: v.dataset.tool, textContent: v.querySelector("h2").textContent })));
         next.onchange = () => { const t = next.value; if (!t) return; location.hash = t; api[t]([file]); };
         $(".results").append(el("li", {}, el("img", { src: a.href, alt: "", width: 80 }),
-          ` ${name}, ${w} × ${h} px, ${size(f.size)} → ${size(file.size)} `, a, " ", next));
+          ` ${name}, ${w ? `${w} × ${h} px, ` : ""}${size(f.size)} → ${size(file.size)} `, a, " ", next));
       } catch (e) {
         if (mine !== job) return;
         failed++;
@@ -113,10 +103,23 @@ for (const view of views) {
   };
 }
 
-const current = () => views.find((v) => v.dataset.tool === location.hash.slice(1)) ?? views[0];
-const route = () => views.forEach((v) => { v.hidden = v !== current(); });
+const current = () => pages.find((v) => v.id === `view-${location.hash.slice(1)}`) ?? pages[0];
+const route = () => pages.forEach((v) => { v.hidden = v !== current(); });
 addEventListener("hashchange", route);
-addEventListener("paste", (e) => { const f = [...e.clipboardData.files]; if (f.length) api[current().dataset.tool](f); });
+addEventListener("paste", (e) => { const f = [...e.clipboardData.files]; if (f.length) api[current().dataset.tool]?.(f); });
 addEventListener("dragover", (e) => e.preventDefault());
 addEventListener("drop", (e) => e.preventDefault());
 route();
+
+// Unit converters (1 MB = 1024 KB)
+const unit = (n) => document.getElementById(`unit-${n}`);
+const show = (v) => (Number.isFinite(v) ? +v.toFixed(4) : "");
+const link2 = (a, b, to, back) => {
+  unit(a).oninput = () => { unit(b).value = unit(a).value === "" ? "" : show(to(+unit(a).value)); };
+  unit(b).oninput = () => { unit(a).value = unit(b).value === "" ? "" : show(back(+unit(b).value)); };
+};
+const dpi = () => +unit("dpi").value || 300;
+link2("kb", "mb", (v) => v / 1024, (v) => v * 1024);
+link2("px", "cm", (v) => v / dpi() * 2.54, (v) => v / 2.54 * dpi());
+link2("px2", "in", (v) => v / dpi(), (v) => v * dpi());
+unit("dpi").oninput = () => { unit("px").oninput(); unit("px2").oninput(); };
