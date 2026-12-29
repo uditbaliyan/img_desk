@@ -17,7 +17,7 @@ def field(t, o):
 
 def view(t):
     i, multi = t["id"], " multiple" if t["bulk"] else ""
-    return f'''<section id="view-{i}" class="view" data-tool="{i}" hidden>
+    return f'''<section id="view-{i}" class="view" data-tool="{i}"{" data-combine" if t.get("combine") else ""} hidden>
 <h2>{escape(t["title"])}</h2>
 <div class="drop"><label for="{i}-files">Pick, drop or paste images</label>
 <input type="file" id="{i}-files" accept="{t["inputs"]}"{multi}></div>

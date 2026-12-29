@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Image Desk</title><link rel="stylesheet" href="assets/style.css"></head>
-<body><header><h1>Image Desk</h1><p>Your files stay on this device.</p><nav><a href="#resize">Resize image</a><a href="#compress">Compress image</a><a href="#crop">Crop image</a><a href="#rotate">Rotate image</a><a href="#flip">Flip image</a><a href="#convert">Convert from JPG</a><a href="#set_dpi">Change DPI</a><a href="#border">Border and padding</a><a href="#text">Text and watermark</a><a href="#name_date">Name and date on photo</a><a href="#adjust">Adjust and filters</a><a href="#blur_area">Blur or pixelate area</a><a href="#signature">Clean signature</a><a href="#sheet">Photo print sheet</a><a href="#units">Unit converter</a></nav></header>
+<body><header><h1>Image Desk</h1><p>Your files stay on this device.</p><nav><a href="#resize">Resize image</a><a href="#compress">Compress image</a><a href="#crop">Crop image</a><a href="#rotate">Rotate image</a><a href="#flip">Flip image</a><a href="#convert">Convert from JPG</a><a href="#set_dpi">Change DPI</a><a href="#border">Border and padding</a><a href="#text">Text and watermark</a><a href="#name_date">Name and date on photo</a><a href="#adjust">Adjust and filters</a><a href="#blur_area">Blur or pixelate area</a><a href="#signature">Clean signature</a><a href="#sheet">Photo print sheet</a><a href="#passport">Passport photo</a><a href="#signature_size">Resize signature</a><a href="#to_jpg">Convert to JPG</a><a href="#photo_signature">Merge photo and signature</a><a href="#gif">Images to GIF</a><a href="#pdf">Images to PDF</a><a href="#collage">Collage</a><a href="#join">Join images</a><a href="#units">Unit converter</a></nav></header>
 <main><section id="view-resize" class="view" data-tool="resize" hidden>
 <h2>Resize image</h2>
 <div class="drop"><label for="resize-files">Pick, drop or paste images</label>
@@ -152,6 +152,94 @@
 <ul class="inputs"></ul>
 <fieldset><legend>Options</legend><p><label for="sheet-paper">Paper</label> <select id="sheet-paper" name="paper"><option>4x6 inch</option><option>A4</option></select></p><p><label for="sheet-photo">Photo size</label> <select id="sheet-photo" name="photo"><option>35x45 mm</option><option>2x2 inch</option></select></p></fieldset>
 <button type="button" class="run">Photo print sheet</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section><section id="view-passport" class="view" data-tool="passport" hidden>
+<h2>Passport photo</h2>
+<div class="drop"><label for="passport-files">Pick, drop or paste images</label>
+<input type="file" id="passport-files" accept="image/*" multiple></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend><p><label for="passport-size">Size</label> <select id="passport-size" name="size"><option>35x45 mm</option><option>2x2 inch</option></select></p><p><label for="passport-zoom">Zoom (%)</label> <input type="number" min="0" step="any" id="passport-zoom" name="zoom" value="100"></p><p><label for="passport-angle">Rotate (degrees)</label> <input type="number" min="0" step="any" id="passport-angle" name="angle" value="0"></p><p><label for="passport-dx">Move right (%, negative = left)</label> <input type="text" id="passport-dx" name="dx"></p><p><label for="passport-dy">Move down (%, negative = up)</label> <input type="text" id="passport-dy" name="dy"></p></fieldset>
+<button type="button" class="run">Passport photo</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section><section id="view-signature_size" class="view" data-tool="signature_size" hidden>
+<h2>Resize signature</h2>
+<div class="drop"><label for="signature_size-files">Pick, drop or paste images</label>
+<input type="file" id="signature_size-files" accept="image/*" multiple></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend><p><label for="signature_size-mode">Unit</label> <select id="signature_size-mode" name="mode"><option>pixels</option><option>cm</option><option>mm</option><option>inch</option></select></p><p><label for="signature_size-width">Width</label> <input type="number" min="0" step="any" id="signature_size-width" name="width" value="140"></p><p><label for="signature_size-height">Height</label> <input type="number" min="0" step="any" id="signature_size-height" name="height" value="60"></p><p><label for="signature_size-dpi">DPI (cm, mm, inch)</label> <input type="number" min="0" step="any" id="signature_size-dpi" name="dpi" value="200"></p><p><label for="signature_size-min_kb">Minimum KB</label> <input type="number" min="0" step="any" id="signature_size-min_kb" name="min_kb" value=""></p><p><label for="signature_size-max_kb">Maximum KB</label> <input type="number" min="0" step="any" id="signature_size-max_kb" name="max_kb" value=""></p></fieldset>
+<button type="button" class="run">Resize signature</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section><section id="view-to_jpg" class="view" data-tool="to_jpg" hidden>
+<h2>Convert to JPG</h2>
+<div class="drop"><label for="to_jpg-files">Pick, drop or paste images</label>
+<input type="file" id="to_jpg-files" accept="image/*,.psd,.tif,.tiff" multiple></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend></fieldset>
+<button type="button" class="run">Convert to JPG</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section><section id="view-photo_signature" class="view" data-tool="photo_signature" data-combine hidden>
+<h2>Merge photo and signature</h2>
+<div class="drop"><label for="photo_signature-files">Pick, drop or paste images</label>
+<input type="file" id="photo_signature-files" accept="image/*" multiple></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend><p><label for="photo_signature-gap">Gap (px)</label> <input type="number" min="0" step="any" id="photo_signature-gap" name="gap" value="8"></p></fieldset>
+<button type="button" class="run">Merge photo and signature</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section><section id="view-gif" class="view" data-tool="gif" data-combine hidden>
+<h2>Images to GIF</h2>
+<div class="drop"><label for="gif-files">Pick, drop or paste images</label>
+<input type="file" id="gif-files" accept="image/*" multiple></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend><p><label for="gif-delay">Delay (ms)</label> <input type="number" min="0" step="any" id="gif-delay" name="delay" value="500"></p><p><label for="gif-loop">Plays (0 = forever)</label> <input type="number" min="0" step="any" id="gif-loop" name="loop" value="0"></p><p><label for="gif-width">Width (px, optional)</label> <input type="number" min="0" step="any" id="gif-width" name="width" value=""></p></fieldset>
+<button type="button" class="run">Images to GIF</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section><section id="view-pdf" class="view" data-tool="pdf" data-combine hidden>
+<h2>Images to PDF</h2>
+<div class="drop"><label for="pdf-files">Pick, drop or paste images</label>
+<input type="file" id="pdf-files" accept="image/*" multiple></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend><p><label for="pdf-page">Page</label> <select id="pdf-page" name="page"><option>A4</option><option>Letter</option><option>fit</option></select></p><p><label for="pdf-margin">Margin (mm)</label> <input type="number" min="0" step="any" id="pdf-margin" name="margin" value="10"></p></fieldset>
+<button type="button" class="run">Images to PDF</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section><section id="view-collage" class="view" data-tool="collage" data-combine hidden>
+<h2>Collage</h2>
+<div class="drop"><label for="collage-files">Pick, drop or paste images</label>
+<input type="file" id="collage-files" accept="image/*" multiple></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend><p><label for="collage-columns">Columns</label> <input type="number" min="0" step="any" id="collage-columns" name="columns" value="2"></p><p><label for="collage-cell">Cell size (px)</label> <input type="number" min="0" step="any" id="collage-cell" name="cell" value="600"></p><p><label for="collage-gap">Gap (px)</label> <input type="number" min="0" step="any" id="collage-gap" name="gap" value="10"></p><p><label for="collage-color">Background</label> <select id="collage-color" name="color"><option>white</option><option>black</option><option>red</option><option>blue</option></select></p></fieldset>
+<button type="button" class="run">Collage</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section><section id="view-join" class="view" data-tool="join" data-combine hidden>
+<h2>Join images</h2>
+<div class="drop"><label for="join-files">Pick, drop or paste images</label>
+<input type="file" id="join-files" accept="image/*" multiple></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend><p><label for="join-direction">Direction</label> <select id="join-direction" name="direction"><option>side by side</option><option>stacked</option></select></p><p><label for="join-gap">Gap (px)</label> <input type="number" min="0" step="any" id="join-gap" name="gap" value="0"></p><p><label for="join-color">Gap colour</label> <select id="join-color" name="color"><option>white</option><option>black</option><option>red</option><option>blue</option></select></p></fieldset>
+<button type="button" class="run">Join images</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
 <progress hidden></progress><p class="status" role="status"></p>

@@ -18,6 +18,9 @@ def txt(id, label):
 def tool(id, group, title, *options, inputs="image/*"):
     return {"id": id, "group": group, "title": title, "inputs": inputs, "bulk": True, "options": list(options)}
 
+def many(*args):
+    return {**tool(*args), "combine": True}
+
 TOOLS = [
     tool("resize", "Resize", "Resize image",
          pick("preset", "Preset", "custom", *PRESETS),
@@ -53,4 +56,19 @@ TOOLS = [
          pick("background", "Background", "white", "transparent"), num("min_kb", "Minimum KB"), num("max_kb", "Maximum KB")),
     tool("sheet", "Exam and ID", "Photo print sheet", pick("paper", "Paper", "4x6 inch", "A4"),
          pick("photo", "Photo size", "35x45 mm", "2x2 inch")),
+    tool("passport", "Exam and ID", "Passport photo", pick("size", "Size", "35x45 mm", "2x2 inch"),
+         num("zoom", "Zoom (%)", 100), num("angle", "Rotate (degrees)", 0),
+         txt("dx", "Move right (%, negative = left)"), txt("dy", "Move down (%, negative = up)")),
+    tool("signature_size", "Exam and ID", "Resize signature", pick("mode", "Unit", "pixels", "cm", "mm", "inch"),
+         num("width", "Width", 140), num("height", "Height", 60), num("dpi", "DPI (cm, mm, inch)", 200),
+         num("min_kb", "Minimum KB"), num("max_kb", "Maximum KB")),
+    tool("to_jpg", "Convert", "Convert to JPG", inputs="image/*,.psd,.tif,.tiff"),
+    many("photo_signature", "Exam and ID", "Merge photo and signature", num("gap", "Gap (px)", 8)),
+    many("gif", "Convert", "Images to GIF", num("delay", "Delay (ms)", 500), num("loop", "Plays (0 = forever)", 0),
+         num("width", "Width (px, optional)")),
+    many("pdf", "Convert", "Images to PDF", pick("page", "Page", "A4", "Letter", "fit"), num("margin", "Margin (mm)", 10)),
+    many("collage", "Create", "Collage", num("columns", "Columns", 2), num("cell", "Cell size (px)", 600),
+         num("gap", "Gap (px)", 10), pick("color", "Background", "white", "black", "red", "blue")),
+    many("join", "Create", "Join images", pick("direction", "Direction", "side by side", "stacked"),
+         num("gap", "Gap (px)", 0), pick("color", "Gap colour", "white", "black", "red", "blue")),
 ]

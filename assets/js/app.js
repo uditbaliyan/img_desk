@@ -58,26 +58,29 @@ for (const view of views) {
     view.querySelectorAll("fieldset [name]").forEach((i) => { options[i.name] = i.type === "checkbox" ? i.checked : i.value; });
     say(worker ? "Working…" : "Loading the image engine (first time only, roughly 10 MB)…");
     let failed = 0;
-    for (const [n, f] of files.entries()) {
+    const combine = "combine" in view.dataset;
+    const jobs = combine ? [files[0]] : files;
+    for (const [n, f] of jobs.entries()) {
       try {
-        const data = new Uint8Array(await f.arrayBuffer());
+        const read = async (x) => new Uint8Array(await x.arrayBuffer());
+        const data = combine ? await Promise.all(files.map(read)) : await read(f);
         const [out, ext, w, h] = await call({ type: "run", tool: id, data, options });
         if (mine !== job) return;
-        const name = `${f.name.replace(/\.[^.]+$/, "")}-${w ? `${w}x${h}` : "min"}.${ext}`;
-        const file = new File([out], name, { type: `image/${{ jpg: "jpeg", svg: "svg+xml" }[ext] ?? ext}` });
+        const name = `${combine ? id : f.name.replace(/\.[^.]+$/, "")}-${w ? `${w}x${h}` : ext === "pdf" ? "pages" : "min"}.${ext}`;
+        const file = new File([out], name, { type: ext === "pdf" ? "application/pdf" : `image/${{ jpg: "jpeg", svg: "svg+xml" }[ext] ?? ext}` });
         results.push(file);
         const a = link(file, name);
         const next = el("select", { ariaLabel: `Continue with, for ${name}` }, el("option", { value: "", textContent: "Continue with…" }),
           ...views.map((v) => el("option", { value: v.dataset.tool, textContent: v.querySelector("h2").textContent })));
         next.onchange = () => { const t = next.value; if (!t) return; location.hash = t; api[t]([file]); };
-        $(".results").append(el("li", {}, el("img", { src: a.href, alt: "", width: 80 }),
-          ` ${name}, ${w ? `${w} × ${h} px, ` : ""}${size(f.size)} → ${size(file.size)} `, a, " ", next));
+        $(".results").append(el("li", {}, ext === "pdf" ? "PDF:" : el("img", { src: a.href, alt: "", width: 80 }),
+          ` ${name}, ${w ? `${w} × ${h} px, ` : ""}${size(combine ? files.reduce((s, x) => s + x.size, 0) : f.size)} → ${size(file.size)} `, a, " ", next));
       } catch (e) {
         if (mine !== job) return;
         failed++;
         $(".results").append(el("li", { textContent: `${f.name}: ${e.message}` }));
       }
-      say(`Processed ${n + 1} of ${files.length}`);
+      say(`Processed ${n + 1} of ${jobs.length}`);
     }
     setBusy(false);
     $(".zip").hidden = results.length < 2;
