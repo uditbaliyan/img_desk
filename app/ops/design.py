@@ -45,6 +45,27 @@ def text(data, o):
         draw.text((x - l, y - t), words, font=font, fill=(*rgb, alpha))
     return _done(_with(im, Image.alpha_composite(base, layer)), fmt, o)
 
+def watermark(files, o):
+    if not isinstance(files, list) or len(files) != 2:
+        raise ValueError("Choose a watermark image in the options.")
+    (im, fmt), (logo, _) = load(files[0]), load(files[1])
+    base, logo = im.convert("RGBA"), logo.convert("RGBA")
+    w = max(1, round(base.width * min(100, max(1, float(o.get("scale") or 20))) / 100))
+    logo = logo.resize((w, max(1, round(logo.height * w / logo.width))), Image.Resampling.LANCZOS)
+    alpha = min(100, max(1, float(o.get("opacity") or 50))) / 100
+    logo.putalpha(logo.getchannel("A").point(lambda v: round(v * alpha)))
+    place, m = o.get("position", "bottom-right"), 10
+    if place == "tile":
+        points = [(x, y) for y in range(m, base.height, logo.height * 2) for x in range(m, base.width, w * 2)]
+    else:
+        x = {"left": m, "right": base.width - w - m}.get(place.split("-")[-1], (base.width - w) // 2)
+        y = {"top": m, "bottom": base.height - logo.height - m}.get(place.split("-")[0], (base.height - logo.height) // 2)
+        points = [(x, y)]
+    layer = Image.new("RGBA", base.size)
+    for point in points:
+        layer.paste(logo, point)
+    return _done(_with(im, Image.alpha_composite(base, layer)), fmt, o)
+
 def name_date(data, o):
     """White strip under the photo with name and date."""
     im, fmt = load(data)

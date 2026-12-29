@@ -21,6 +21,9 @@ def tool(id, group, title, *options, inputs="image/*"):
 def many(*args):
     return {**tool(*args), "combine": True}
 
+def js(*args, **kw):
+    return {**tool(*args, **kw), "js": True}
+
 TOOLS = [
     tool("resize", "Resize", "Resize image",
          pick("preset", "Preset", "custom", *PRESETS),
@@ -63,6 +66,12 @@ TOOLS = [
          num("width", "Width", 140), num("height", "Height", 60), num("dpi", "DPI (cm, mm, inch)", 200),
          num("min_kb", "Minimum KB"), num("max_kb", "Maximum KB")),
     tool("to_jpg", "Convert", "Convert to JPG", inputs="image/*,.psd,.tif,.tiff"),
+    js("pdf_images", "Convert", "PDF to images", pick("to", "Format", "jpg", "png"), num("dpi", "DPI", 150), inputs="application/pdf"),
+    js("svg_image", "Convert", "SVG to PNG or JPG", pick("to", "Format", "png", "jpg"), num("width", "Width (px, optional)"), inputs="image/svg+xml"),
+    js("ocr", "AI", "Image to text", pick("language", "Language", "English", "Hindi", "English + Hindi")),
+    tool("watermark", "Edit", "Image watermark", {"id": "logo", "label": "Watermark image", "type": "file"},
+         num("scale", "Width (% of image)", 20), num("opacity", "Opacity (%)", 50),
+         pick("position", "Position", "bottom-right", "bottom-left", "top-left", "top-right", "center", "tile"), KEEP),
     many("photo_signature", "Exam and ID", "Merge photo and signature", num("gap", "Gap (px)", 8)),
     many("gif", "Convert", "Images to GIF", num("delay", "Delay (ms)", 500), num("loop", "Plays (0 = forever)", 0),
          num("width", "Width (px, optional)")),

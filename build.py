@@ -9,6 +9,8 @@ def field(t, o):
         c = f'<select {a}>' + "".join(f"<option>{x}</option>" for x in o["choices"]) + "</select>"
     elif o["type"] == "checkbox":
         c = f'<input type="checkbox" {a}{" checked" if o["value"] else ""}>'
+    elif o["type"] == "file":
+        c = f'<input type="file" accept="image/*" {a}>'
     elif o["type"] == "text":
         c = f'<input type="text" {a}>'
     else:
@@ -17,7 +19,7 @@ def field(t, o):
 
 def view(t):
     i, multi = t["id"], " multiple" if t["bulk"] else ""
-    return f'''<section id="view-{i}" class="view" data-tool="{i}"{" data-combine" if t.get("combine") else ""} hidden>
+    return f'''<section id="view-{i}" class="view" data-tool="{i}"{" data-combine" if t.get("combine") else ""}{" data-js" if t.get("js") else ""} hidden>
 <h2>{escape(t["title"])}</h2>
 <div class="drop"><label for="{i}-files">Pick, drop or paste images</label>
 <input type="file" id="{i}-files" accept="{t["inputs"]}"{multi}></div>
@@ -36,14 +38,43 @@ def units():
         f'<p><label for="unit-{i}">{n}</label> <input type="number" step="any" id="unit-{i}" value="{300 if i == "dpi" else ""}"></p>'
         for i, n in rows) + "</section>"
 
+def makers():
+    def num(i, n, v=""):
+        return f'<p><label for="{i}">{n}</label> <input type="number" id="{i}" value="{v}"></p>'
+    def buttons(*pairs):
+        return "".join(f'<button type="button" id="{i}">{n}</button> ' for i, n in pairs)
+    return f'''<section id="view-sigmake" class="view" hidden><h2>Signature maker</h2>
+<p>Draw in the box, or type your name. To upload a signature, use Clean signature.</p>
+<canvas id="sig-pad" width="600" height="200" style="max-width:100%;border:1px solid;background:white;touch-action:none"></canvas>
+<p><label for="sig-text">Type instead</label> <input id="sig-text"></p>
+<p><label for="sig-color">Ink</label> <select id="sig-color"><option>black</option><option>blue</option></select></p>
+{num("sig-width", "Pen width (px)", 4)}{buttons(("sig-save", "Download PNG"), ("sig-send", "Set size and KB"), ("sig-clear", "Clear"))}<p id="sig-status" role="status"></p></section>
+<section id="view-meme" class="view" hidden><h2>Meme maker</h2>
+<p><label for="meme-files">Pick, drop or paste an image</label> <input type="file" id="meme-files" accept="image/*"></p><p id="meme-status" role="status"></p>
+<canvas id="meme-canvas" width="0" height="0" style="max-width:100%;touch-action:none"></canvas>
+<p><label for="meme-list">Text box</label> <select id="meme-list"></select> {buttons(("meme-add", "Add text"), ("meme-remove", "Remove"))}</p>
+<p><label for="meme-text">Text</label> <input id="meme-text"></p>
+{num("meme-size", "Size (px)")}{num("meme-x", "Across (%)")}{num("meme-y", "Down (%)")}{buttons(("meme-save", "Download PNG"), ("meme-send", "Compress"))}</section>'''
+
+def background():
+    opts = lambda *a: "".join(f"<option>{x}</option>" for x in a)
+    return f'''<section id="view-background" class="view" hidden><h2>Remove or change background</h2>
+<p><label for="bg-files">Pick, drop or paste a photo</label> <input type="file" id="bg-files" accept="image/*"></p>
+<p id="bg-status" role="status">First use downloads about 16 MB. Your photo stays on this device.</p><button type="button" id="bg-cancel" hidden>Cancel</button>
+<p><label for="bg-fill">Background</label> <select id="bg-fill">{opts("transparent", "white", "red", "blue", "custom", "blur")}</select> <label for="bg-color">Custom colour</label> <input type="color" id="bg-color" value="#88aacc"></p>
+<p><label for="bg-brush">Brush</label> <select id="bg-brush">{opts("erase", "restore")}</select> <label for="bg-size">Size (px)</label> <input type="number" id="bg-size" value="40"></p>
+<p><label for="bg-x">Left (px)</label> <input type="number" id="bg-x"> <label for="bg-y">Top (px)</label> <input type="number" id="bg-y"> <button type="button" id="bg-dab">Brush at point</button></p>
+<canvas id="bg-canvas" width="0" height="0" style="max-width:100%;touch-action:none"></canvas>
+<p><button type="button" id="bg-save">Download PNG</button> <button type="button" id="bg-send">Make passport photo</button></p></section>'''
+
 def build():
-    nav = "".join(f'<a href="#{t["id"]}">{escape(t["title"])}</a>' for t in TOOLS) + '<a href="#units">Unit converter</a>'
+    nav = "".join(f'<a href="#{t["id"]}">{escape(t["title"])}</a>' for t in TOOLS) + '<a href="#sigmake">Signature maker</a><a href="#meme">Meme maker</a><a href="#background">Remove background</a><a href="#units">Unit converter</a>'
     Path("index.html").write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Image Desk</title><link rel="stylesheet" href="assets/style.css"></head>
 <body><header><h1>Image Desk</h1><p>Your files stay on this device.</p><nav>{nav}</nav></header>
-<main>{"".join(map(view, TOOLS))}{units()}</main>
-<script type="module" src="assets/js/app.js"></script><script type="module" src="assets/js/box.js"></script></body></html>
+<main>{"".join(map(view, TOOLS))}{makers()}{background()}{units()}</main>
+<script type="module" src="assets/js/app.js"></script><script type="module" src="assets/js/box.js"></script><script type="module" src="assets/js/make.js"></script><script type="module" src="assets/js/bg.js"></script></body></html>
 ''')
 
 if __name__ == "__main__":

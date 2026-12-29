@@ -1,3 +1,4 @@
+import * as jsops from "./jsops.js";
 let worker, pending;
 function call(msg) {
   if (!worker) {
@@ -56,25 +57,29 @@ for (const view of views) {
     const mine = ++job;
     const options = {};
     view.querySelectorAll("fieldset [name]").forEach((i) => { options[i.name] = i.type === "checkbox" ? i.checked : i.value; });
-    say(worker ? "Working…" : "Loading the image engine (first time only, roughly 10 MB)…");
+    say(worker || "js" in view.dataset ? "Working…" : "Loading the image engine (first time only, roughly 10 MB)…");
     let failed = 0;
     const combine = "combine" in view.dataset;
     const jobs = combine ? [files[0]] : files;
+    const logo = view.querySelector("fieldset input[type=file]")?.files[0];
     for (const [n, f] of jobs.entries()) {
       try {
         const read = async (x) => new Uint8Array(await x.arrayBuffer());
-        const data = combine ? await Promise.all(files.map(read)) : await read(f);
-        const [out, ext, w, h] = await call({ type: "run", tool: id, data, options });
+        const data = combine ? await Promise.all(files.map(read)) : logo ? [await read(f), await read(logo)] : await read(f);
+        const outs = "js" in view.dataset ? await jsops[id](f, options, (t) => { if (mine === job) say(t); })
+          : [await call({ type: "run", tool: id, data, options })];
         if (mine !== job) return;
-        const name = `${combine ? id : f.name.replace(/\.[^.]+$/, "")}-${w ? `${w}x${h}` : ext === "pdf" ? "pages" : "min"}.${ext}`;
-        const file = new File([out], name, { type: ext === "pdf" ? "application/pdf" : `image/${{ jpg: "jpeg", svg: "svg+xml" }[ext] ?? ext}` });
+        for (const [out, ext, w, h, part] of outs) {
+        const name = `${combine ? id : f.name.replace(/\.[^.]+$/, "")}-${part ?? (w ? `${w}x${h}` : ext === "pdf" ? "pages" : ext === "txt" ? "text" : "min")}.${ext}`;
+        const file = new File([out], name, { type: ext === "txt" ? "text/plain" : ext === "pdf" ? "application/pdf" : `image/${{ jpg: "jpeg", svg: "svg+xml" }[ext] ?? ext}` });
         results.push(file);
         const a = link(file, name);
         const next = el("select", { ariaLabel: `Continue with, for ${name}` }, el("option", { value: "", textContent: "Continue with…" }),
           ...views.map((v) => el("option", { value: v.dataset.tool, textContent: v.querySelector("h2").textContent })));
         next.onchange = () => { const t = next.value; if (!t) return; location.hash = t; api[t]([file]); };
-        $(".results").append(el("li", {}, ext === "pdf" ? "PDF:" : el("img", { src: a.href, alt: "", width: 80 }),
-          ` ${name}, ${w ? `${w} × ${h} px, ` : ""}${size(combine ? files.reduce((s, x) => s + x.size, 0) : f.size)} → ${size(file.size)} `, a, " ", next));
+        $(".results").append(el("li", {}, ext === "pdf" ? "PDF:" : ext === "txt" ? el("pre", { textContent: await out.text(), style: "white-space:pre-wrap" }) : el("img", { src: a.href, alt: "", width: 80 }),
+          ` ${name}, ${w ? `${w} × ${h} px, ` : ""}${size(combine ? files.reduce((s, x) => s + x.size, 0) : f.size)} → ${size(file.size)} `, a, " ", ext === "txt" ? "" : next));
+        }
       } catch (e) {
         if (mine !== job) return;
         failed++;
@@ -99,7 +104,7 @@ for (const view of views) {
     } catch (e) { if (mine === job) say(e.message); }
     if (mine === job) setBusy(false);
   };
-  $(".cancel").onclick = () => { job++; stop(); setBusy(false); say("Cancelled."); };
+  $(".cancel").onclick = () => { job++; stop(); jsops.stopJs(); setBusy(false); say("Cancelled."); };
   $(".reset").onclick = () => {
     if (busy) $(".cancel").click();
     clear(); files = []; first = null; view.dispatchEvent(new CustomEvent("picked", { detail: null })); picker.value = ""; $(".inputs").replaceChildren(); say("");
@@ -110,6 +115,7 @@ for (const view of views) {
 const current = () => pages.find((v) => v.id === `view-${location.hash.slice(1)}`) ?? pages[0];
 const route = () => pages.forEach((v) => { v.hidden = v !== current(); });
 addEventListener("hashchange", route);
+addEventListener("send", ({ detail }) => { location.hash = detail.tool; api[detail.tool]([detail.file]); });
 addEventListener("paste", (e) => { const f = [...e.clipboardData.files]; if (f.length) api[current().dataset.tool]?.(f); });
 addEventListener("dragover", (e) => e.preventDefault());
 addEventListener("drop", (e) => e.preventDefault());
