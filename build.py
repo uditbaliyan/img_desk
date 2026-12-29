@@ -1,0 +1,42 @@
+from html import escape
+from pathlib import Path
+from app.registry import TOOLS
+
+def field(t, o):
+    i = f'{t["id"]}-{o["id"]}'
+    a = f'id="{i}" name="{o["id"]}"'
+    if o["type"] == "select":
+        c = f'<select {a}>' + "".join(f"<option>{x}</option>" for x in o["choices"]) + "</select>"
+    elif o["type"] == "checkbox":
+        c = f'<input type="checkbox" {a}{" checked" if o["value"] else ""}>'
+    else:
+        c = f'<input type="number" min="1" step="any" {a} value="{o.get("value", "")}">'
+    return f'<p><label for="{i}">{escape(o["label"])}</label> {c}</p>'
+
+def view(t):
+    i, multi = t["id"], " multiple" if t["bulk"] else ""
+    return f'''<section id="view-{i}" class="view" data-tool="{i}" hidden>
+<h2>{escape(t["title"])}</h2>
+<div class="drop"><label for="{i}-files">Pick, drop or paste images</label>
+<input type="file" id="{i}-files" accept="{t["inputs"]}"{multi}></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend>{"".join(field(t, o) for o in t["options"])}</fieldset>
+<button type="button" class="run">{escape(t["title"])}</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section>'''
+
+def build():
+    nav = "".join(f'<a href="#{t["id"]}">{escape(t["title"])}</a>' for t in TOOLS)
+    Path("index.html").write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image Desk</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><header><h1>Image Desk</h1><p>Your files stay on this device.</p><nav>{nav}</nav></header>
+<main>{"".join(map(view, TOOLS))}</main>
+<script type="module" src="assets/js/app.js"></script></body></html>
+''')
+
+if __name__ == "__main__":
+    build()

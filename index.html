@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image Desk</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><header><h1>Image Desk</h1><p>Your files stay on this device.</p><nav><a href="#resize">Resize image</a></nav></header>
+<main><section id="view-resize" class="view" data-tool="resize" hidden>
+<h2>Resize image</h2>
+<div class="drop"><label for="resize-files">Pick, drop or paste images</label>
+<input type="file" id="resize-files" accept="image/*" multiple></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend><p><label for="resize-mode">Resize by</label> <select id="resize-mode" name="mode"><option>pixels</option><option>percent</option></select></p><p><label for="resize-width">Width (px)</label> <input type="number" min="1" step="any" id="resize-width" name="width" value=""></p><p><label for="resize-height">Height (px)</label> <input type="number" min="1" step="any" id="resize-height" name="height" value=""></p><p><label for="resize-percent">Percent</label> <input type="number" min="1" step="any" id="resize-percent" name="percent" value="50"></p><p><label for="resize-lock">Lock aspect ratio</label> <input type="checkbox" id="resize-lock" name="lock" checked></p><p><label for="resize-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="resize-keep_metadata" name="keep_metadata"></p></fieldset>
+<button type="button" class="run">Resize image</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section></main>
+<script type="module" src="assets/js/app.js"></script></body></html>
