@@ -5,7 +5,7 @@ async function init() {
   const py = await loadPyodide({ indexURL: BASE });
   await py.loadPackage("pillow");
   py.FS.mkdirTree("/home/pyodide/ops");
-  for (const f of ["__init__.py", "common.py", "resize.py", "compress.py", "edit.py"]) {
+  for (const f of ["__init__.py", "common.py", "resize.py", "compress.py", "edit.py", "design.py"]) {
     const r = await fetch(new URL(`../../app/ops/${f}`, import.meta.url));
     if (!r.ok) throw new Error(`Could not load ${f}. Reload the page.`);
     py.FS.writeFile(`/home/pyodide/ops/${f}`, await r.text());

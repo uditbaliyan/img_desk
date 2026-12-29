@@ -31,6 +31,7 @@ for (const view of views) {
     clear(); say("");
     files = [...list].slice(0, picker.multiple ? undefined : 1);
     first = null;
+    view.dispatchEvent(new CustomEvent("picked", { detail: files[0] }));
     $(".inputs").replaceChildren();
     for (const f of files) {
       let dims = "dimensions shown after processing";
@@ -98,7 +99,7 @@ for (const view of views) {
   $(".cancel").onclick = () => { job++; stop(); setBusy(false); say("Cancelled."); };
   $(".reset").onclick = () => {
     if (busy) $(".cancel").click();
-    clear(); files = []; first = null; picker.value = ""; $(".inputs").replaceChildren(); say("");
+    clear(); files = []; first = null; view.dispatchEvent(new CustomEvent("picked", { detail: null })); picker.value = ""; $(".inputs").replaceChildren(); say("");
     view.querySelectorAll("fieldset [name]").forEach((i) => { i.value = i.defaultValue ?? i.value; if (i.type === "checkbox") i.checked = i.defaultChecked; if (i.tagName === "SELECT") i.selectedIndex = 0; });
   };
 }

@@ -9,6 +9,8 @@ def field(t, o):
         c = f'<select {a}>' + "".join(f"<option>{x}</option>" for x in o["choices"]) + "</select>"
     elif o["type"] == "checkbox":
         c = f'<input type="checkbox" {a}{" checked" if o["value"] else ""}>'
+    elif o["type"] == "text":
+        c = f'<input type="text" {a}>'
     else:
         c = f'<input type="number" min="0" step="any" {a} value="{o.get("value", "")}">'
     return f'<p><label for="{i}">{escape(o["label"])}</label> {c}</p>'
@@ -41,7 +43,7 @@ def build():
 <title>Image Desk</title><link rel="stylesheet" href="assets/style.css"></head>
 <body><header><h1>Image Desk</h1><p>Your files stay on this device.</p><nav>{nav}</nav></header>
 <main>{"".join(map(view, TOOLS))}{units()}</main>
-<script type="module" src="assets/js/app.js"></script></body></html>
+<script type="module" src="assets/js/app.js"></script><script type="module" src="assets/js/box.js"></script></body></html>
 ''')
 
 if __name__ == "__main__":

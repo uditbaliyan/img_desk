@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Image Desk</title><link rel="stylesheet" href="assets/style.css"></head>
-<body><header><h1>Image Desk</h1><p>Your files stay on this device.</p><nav><a href="#resize">Resize image</a><a href="#compress">Compress image</a><a href="#crop">Crop image</a><a href="#rotate">Rotate image</a><a href="#flip">Flip image</a><a href="#convert">Convert from JPG</a><a href="#set_dpi">Change DPI</a><a href="#units">Unit converter</a></nav></header>
+<body><header><h1>Image Desk</h1><p>Your files stay on this device.</p><nav><a href="#resize">Resize image</a><a href="#compress">Compress image</a><a href="#crop">Crop image</a><a href="#rotate">Rotate image</a><a href="#flip">Flip image</a><a href="#convert">Convert from JPG</a><a href="#set_dpi">Change DPI</a><a href="#border">Border and padding</a><a href="#text">Text and watermark</a><a href="#name_date">Name and date on photo</a><a href="#adjust">Adjust and filters</a><a href="#blur_area">Blur or pixelate area</a><a href="#signature">Clean signature</a><a href="#sheet">Photo print sheet</a><a href="#units">Unit converter</a></nav></header>
 <main><section id="view-resize" class="view" data-tool="resize" hidden>
 <h2>Resize image</h2>
 <div class="drop"><label for="resize-files">Pick, drop or paste images</label>
@@ -79,5 +79,82 @@
 <button type="button" class="reset">Start over</button>
 <progress hidden></progress><p class="status" role="status"></p>
 <ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section><section id="view-border" class="view" data-tool="border" hidden>
+<h2>Border and padding</h2>
+<div class="drop"><label for="border-files">Pick, drop or paste images</label>
+<input type="file" id="border-files" accept="image/*" multiple></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend><p><label for="border-size">Width (px)</label> <input type="number" min="0" step="any" id="border-size" name="size" value="20"></p><p><label for="border-color">Colour</label> <select id="border-color" name="color"><option>white</option><option>black</option><option>red</option><option>blue</option></select></p><p><label for="border-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="border-keep_metadata" name="keep_metadata"></p></fieldset>
+<button type="button" class="run">Border and padding</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section><section id="view-text" class="view" data-tool="text" hidden>
+<h2>Text and watermark</h2>
+<div class="drop"><label for="text-files">Pick, drop or paste images</label>
+<input type="file" id="text-files" accept="image/*" multiple></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend><p><label for="text-text">Text</label> <input type="text" id="text-text" name="text"></p><p><label for="text-size">Font size (px)</label> <input type="number" min="0" step="any" id="text-size" name="size" value="32"></p><p><label for="text-color">Colour</label> <select id="text-color" name="color"><option>white</option><option>black</option><option>red</option><option>blue</option></select></p><p><label for="text-opacity">Opacity (%)</label> <input type="number" min="0" step="any" id="text-opacity" name="opacity" value="100"></p><p><label for="text-position">Position</label> <select id="text-position" name="position"><option>bottom-right</option><option>bottom-left</option><option>top-left</option><option>top-right</option><option>center</option><option>tile</option></select></p><p><label for="text-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="text-keep_metadata" name="keep_metadata"></p></fieldset>
+<button type="button" class="run">Text and watermark</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section><section id="view-name_date" class="view" data-tool="name_date" hidden>
+<h2>Name and date on photo</h2>
+<div class="drop"><label for="name_date-files">Pick, drop or paste images</label>
+<input type="file" id="name_date-files" accept="image/*" multiple></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend><p><label for="name_date-name">Name</label> <input type="text" id="name_date-name" name="name"></p><p><label for="name_date-date">Date</label> <input type="text" id="name_date-date" name="date"></p><p><label for="name_date-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="name_date-keep_metadata" name="keep_metadata"></p></fieldset>
+<button type="button" class="run">Name and date on photo</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section><section id="view-adjust" class="view" data-tool="adjust" hidden>
+<h2>Adjust and filters</h2>
+<div class="drop"><label for="adjust-files">Pick, drop or paste images</label>
+<input type="file" id="adjust-files" accept="image/*" multiple></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend><p><label for="adjust-brightness">Brightness (%)</label> <input type="number" min="0" step="any" id="adjust-brightness" name="brightness" value="100"></p><p><label for="adjust-contrast">Contrast (%)</label> <input type="number" min="0" step="any" id="adjust-contrast" name="contrast" value="100"></p><p><label for="adjust-saturation">Saturation (%)</label> <input type="number" min="0" step="any" id="adjust-saturation" name="saturation" value="100"></p><p><label for="adjust-sharpness">Sharpness (%)</label> <input type="number" min="0" step="any" id="adjust-sharpness" name="sharpness" value="100"></p><p><label for="adjust-filter">Filter</label> <select id="adjust-filter" name="filter"><option>none</option><option>grayscale</option><option>sepia</option><option>invert</option></select></p><p><label for="adjust-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="adjust-keep_metadata" name="keep_metadata"></p></fieldset>
+<button type="button" class="run">Adjust and filters</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section><section id="view-blur_area" class="view" data-tool="blur_area" hidden>
+<h2>Blur or pixelate area</h2>
+<div class="drop"><label for="blur_area-files">Pick, drop or paste images</label>
+<input type="file" id="blur_area-files" accept="image/*" multiple></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend><p><label for="blur_area-style">Style</label> <select id="blur_area-style" name="style"><option>blur</option><option>pixelate</option></select></p><p><label for="blur_area-x">Left (px)</label> <input type="number" min="0" step="any" id="blur_area-x" name="x" value="0"></p><p><label for="blur_area-y">Top (px)</label> <input type="number" min="0" step="any" id="blur_area-y" name="y" value="0"></p><p><label for="blur_area-width">Width (px)</label> <input type="number" min="0" step="any" id="blur_area-width" name="width" value=""></p><p><label for="blur_area-height">Height (px)</label> <input type="number" min="0" step="any" id="blur_area-height" name="height" value=""></p><p><label for="blur_area-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="blur_area-keep_metadata" name="keep_metadata"></p></fieldset>
+<button type="button" class="run">Blur or pixelate area</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section><section id="view-signature" class="view" data-tool="signature" hidden>
+<h2>Clean signature</h2>
+<div class="drop"><label for="signature-files">Pick, drop or paste images</label>
+<input type="file" id="signature-files" accept="image/*" multiple></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend><p><label for="signature-threshold">Ink threshold (1 to 255)</label> <input type="number" min="0" step="any" id="signature-threshold" name="threshold" value="150"></p><p><label for="signature-background">Background</label> <select id="signature-background" name="background"><option>white</option><option>transparent</option></select></p><p><label for="signature-min_kb">Minimum KB</label> <input type="number" min="0" step="any" id="signature-min_kb" name="min_kb" value=""></p><p><label for="signature-max_kb">Maximum KB</label> <input type="number" min="0" step="any" id="signature-max_kb" name="max_kb" value=""></p></fieldset>
+<button type="button" class="run">Clean signature</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section><section id="view-sheet" class="view" data-tool="sheet" hidden>
+<h2>Photo print sheet</h2>
+<div class="drop"><label for="sheet-files">Pick, drop or paste images</label>
+<input type="file" id="sheet-files" accept="image/*" multiple></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend><p><label for="sheet-paper">Paper</label> <select id="sheet-paper" name="paper"><option>4x6 inch</option><option>A4</option></select></p><p><label for="sheet-photo">Photo size</label> <select id="sheet-photo" name="photo"><option>35x45 mm</option><option>2x2 inch</option></select></p></fieldset>
+<button type="button" class="run">Photo print sheet</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
 </section><section id="view-units" class="view" hidden><h2>Unit converter</h2><p><label for="unit-kb">KB</label> <input type="number" step="any" id="unit-kb" value=""></p><p><label for="unit-mb">MB</label> <input type="number" step="any" id="unit-mb" value=""></p><p><label for="unit-dpi">DPI</label> <input type="number" step="any" id="unit-dpi" value="300"></p><p><label for="unit-px">Pixels</label> <input type="number" step="any" id="unit-px" value=""></p><p><label for="unit-cm">cm</label> <input type="number" step="any" id="unit-cm" value=""></p><p><label for="unit-px2">Pixels</label> <input type="number" step="any" id="unit-px2" value=""></p><p><label for="unit-in">inch</label> <input type="number" step="any" id="unit-in" value=""></p></section></main>
-<script type="module" src="assets/js/app.js"></script></body></html>
+<script type="module" src="assets/js/app.js"></script><script type="module" src="assets/js/box.js"></script></body></html>

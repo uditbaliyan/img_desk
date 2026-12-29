@@ -12,6 +12,9 @@ def check(id, label, value=False):
 
 KEEP = check("keep_metadata", "Keep EXIF metadata")
 
+def txt(id, label):
+    return {"id": id, "label": label, "type": "text", "value": ""}
+
 def tool(id, group, title, *options, inputs="image/*"):
     return {"id": id, "group": group, "title": title, "inputs": inputs, "bulk": True, "options": list(options)}
 
@@ -36,4 +39,18 @@ TOOLS = [
     tool("flip", "Edit", "Flip image", pick("direction", "Direction", "horizontal", "vertical"), KEEP),
     tool("convert", "Convert", "Convert from JPG", pick("to", "To", "png", "gif", "webp"), KEEP, inputs="image/jpeg"),
     tool("set_dpi", "Resize", "Change DPI", num("dpi", "DPI", 300), inputs="image/jpeg,image/png"),
+    tool("border", "Edit", "Border and padding", num("size", "Width (px)", 20), pick("color", "Colour", "white", "black", "red", "blue"), KEEP),
+    tool("text", "Edit", "Text and watermark", txt("text", "Text"), num("size", "Font size (px)", 32),
+         pick("color", "Colour", "white", "black", "red", "blue"), num("opacity", "Opacity (%)", 100),
+         pick("position", "Position", "bottom-right", "bottom-left", "top-left", "top-right", "center", "tile"), KEEP),
+    tool("name_date", "Exam and ID", "Name and date on photo", txt("name", "Name"), txt("date", "Date"), KEEP),
+    tool("adjust", "Edit", "Adjust and filters", num("brightness", "Brightness (%)", 100), num("contrast", "Contrast (%)", 100),
+         num("saturation", "Saturation (%)", 100), num("sharpness", "Sharpness (%)", 100),
+         pick("filter", "Filter", "none", "grayscale", "sepia", "invert"), KEEP),
+    tool("blur_area", "Edit", "Blur or pixelate area", pick("style", "Style", "blur", "pixelate"),
+         num("x", "Left (px)", 0), num("y", "Top (px)", 0), num("width", "Width (px)"), num("height", "Height (px)"), KEEP),
+    tool("signature", "Exam and ID", "Clean signature", num("threshold", "Ink threshold (1 to 255)", 150),
+         pick("background", "Background", "white", "transparent"), num("min_kb", "Minimum KB"), num("max_kb", "Maximum KB")),
+    tool("sheet", "Exam and ID", "Photo print sheet", pick("paper", "Paper", "4x6 inch", "A4"),
+         pick("photo", "Photo size", "35x45 mm", "2x2 inch")),
 ]
