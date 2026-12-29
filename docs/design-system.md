@@ -175,12 +175,3 @@ motion:
 - **Don't** add sign-in, pricing, ads, upload-to-cloud, testimonials, or invented statistics.
 - **Don't** use gradients, glassmorphism, stock illustrations, or decorative animation.
 
-## Components
-
-Component implementations live as individual HTML sticker sheet files in `components/`.
-
-- **Badge** → `@components/badge.html` — `badge-success`, `badge-warning`
-- **Button** → `@components/button.html` — `button-primary`, `button-secondary`, `button-icon`, `button-with-icon`
-- **Card** → `@components/card.html` — `card-elevated`, `card-action`, `card-interactive`
-- **Chip** → `@components/chip.html` — `chip-action`, `chip-filter`, `chip-input`, `chip-with-icon`
-- **Searchbar** → `@components/searchbar.html` — `searchbar-standard`
