@@ -1,315 +1,457 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Image Desk</title><link rel="stylesheet" href="assets/style.css"></head>
-<body><header><h1>Image Desk</h1><p>Your files stay on this device.</p><nav><a href="#resize">Resize image</a><a href="#compress">Compress image</a><a href="#crop">Crop image</a><a href="#rotate">Rotate image</a><a href="#flip">Flip image</a><a href="#convert">Convert from JPG</a><a href="#set_dpi">Change DPI</a><a href="#border">Border and padding</a><a href="#text">Text and watermark</a><a href="#name_date">Name and date on photo</a><a href="#adjust">Adjust and filters</a><a href="#enhance">Enhance photo</a><a href="#blur_area">Blur or pixelate area</a><a href="#signature">Clean signature</a><a href="#sheet">Photo print sheet</a><a href="#passport">Passport photo</a><a href="#signature_size">Resize signature</a><a href="#to_jpg">Convert to JPG</a><a href="#pdf_images">PDF to images</a><a href="#svg_image">SVG to PNG or JPG</a><a href="#heic">HEIC to JPG or PNG</a><a href="#ocr">Image to text</a><a href="#watermark">Image watermark</a><a href="#photo_signature">Merge photo and signature</a><a href="#gif">Images to GIF</a><a href="#pdf">Images to PDF</a><a href="#collage">Collage</a><a href="#join">Join images</a><a href="#sigmake">Signature maker</a><a href="#meme">Meme maker</a><a href="#background">Remove background</a><a href="#faces">Blur faces</a><a href="#handwriting">Text to handwriting</a><a href="#units">Unit converter</a></nav></header>
-<main><section id="view-resize" class="view" data-tool="resize" hidden>
+<title>Image Desk</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Red+Hat+Text:wght@600&display=swap"><link rel="stylesheet" href="assets/style.css"></head>
+<body><header><div class="bar"><a class="brand" href="#home">Image Desk</a><p class="privacy">Your files stay on this device.</p><details id="menu"><summary>All tools</summary><nav><div><h3>Resize</h3><a href="#resize">Resize image</a><a href="#set_dpi">Change DPI</a></div><div><h3>Compress</h3><a href="#compress">Compress image</a></div><div><h3>Edit</h3><a href="#crop">Crop image</a><a href="#rotate">Rotate image</a><a href="#flip">Flip image</a><a href="#border">Border and padding</a><a href="#text">Text and watermark</a><a href="#adjust">Adjust and filters</a><a href="#enhance">Enhance photo</a><a href="#blur_area">Blur or pixelate area</a><a href="#watermark">Image watermark</a></div><div><h3>Convert</h3><a href="#convert">Convert from JPG</a><a href="#to_jpg">Convert to JPG</a><a href="#pdf_images">PDF to images</a><a href="#svg_image">SVG to PNG or JPG</a><a href="#heic">HEIC to JPG or PNG</a><a href="#gif">Images to GIF</a><a href="#pdf">Images to PDF</a><a href="#units">Unit converter</a></div><div><h3>Exam and ID</h3><a href="#name_date">Name and date on photo</a><a href="#signature">Clean signature</a><a href="#sheet">Photo print sheet</a><a href="#passport">Passport photo</a><a href="#signature_size">Resize signature</a><a href="#photo_signature">Merge photo and signature</a><a href="#sigmake">Signature maker</a></div><div><h3>AI</h3><a href="#ocr">Image to text</a><a href="#background">Remove background</a><a href="#faces">Blur faces</a></div><div><h3>Create</h3><a href="#collage">Collage</a><a href="#join">Join images</a><a href="#meme">Meme maker</a><a href="#handwriting">Text to handwriting</a></div></nav></details><button type="button" id="theme">Dark mode</button></div></header>
+<main><section id="view-home" class="view"><h2>Every image tool, right on your device</h2>
+<input type="search" id="search" placeholder="Search tools" aria-label="Search tools">
+<div class="group"><h3>Resize</h3><div class="grid"><a class="card" href="#resize">Resize image</a><a class="card" href="#set_dpi">Change DPI</a></div></div><div class="group"><h3>Compress</h3><div class="grid"><a class="card" href="#compress">Compress image</a></div></div><div class="group"><h3>Edit</h3><div class="grid"><a class="card" href="#crop">Crop image</a><a class="card" href="#rotate">Rotate image</a><a class="card" href="#flip">Flip image</a><a class="card" href="#border">Border and padding</a><a class="card" href="#text">Text and watermark</a><a class="card" href="#adjust">Adjust and filters</a><a class="card" href="#enhance">Enhance photo</a><a class="card" href="#blur_area">Blur or pixelate area</a><a class="card" href="#watermark">Image watermark</a></div></div><div class="group"><h3>Convert</h3><div class="grid"><a class="card" href="#convert">Convert from JPG</a><a class="card" href="#to_jpg">Convert to JPG</a><a class="card" href="#pdf_images">PDF to images</a><a class="card" href="#svg_image">SVG to PNG or JPG</a><a class="card" href="#heic">HEIC to JPG or PNG</a><a class="card" href="#gif">Images to GIF</a><a class="card" href="#pdf">Images to PDF</a><a class="card" href="#units">Unit converter</a></div></div><div class="group"><h3>Exam and ID</h3><div class="grid"><a class="card" href="#name_date">Name and date on photo</a><a class="card" href="#signature">Clean signature</a><a class="card" href="#sheet">Photo print sheet</a><a class="card" href="#passport">Passport photo</a><a class="card" href="#signature_size">Resize signature</a><a class="card" href="#photo_signature">Merge photo and signature</a><a class="card" href="#sigmake">Signature maker</a></div></div><div class="group"><h3>AI</h3><div class="grid"><a class="card" href="#ocr">Image to text</a><a class="card" href="#background">Remove background</a><a class="card" href="#faces">Blur faces</a></div></div><div class="group"><h3>Create</h3><div class="grid"><a class="card" href="#collage">Collage</a><a class="card" href="#join">Join images</a><a class="card" href="#meme">Meme maker</a><a class="card" href="#handwriting">Text to handwriting</a></div></div><p id="no-match" hidden>No tool matches. Try a shorter word.</p></section><section id="view-resize" class="view" data-tool="resize" hidden>
 <h2>Resize image</h2>
+<div class="preview">
 <div class="drop"><label for="resize-files">Pick, drop or paste images</label>
 <input type="file" id="resize-files" accept="image/*" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="resize-preset">Preset</label> <select id="resize-preset" name="preset"><option>custom</option><option>Instagram post 1080x1080 px</option><option>Instagram story 1080x1920 px</option><option>YouTube thumbnail 1280x720 px</option><option>600x600 px</option><option>2x2 inch</option><option>3x4 inch</option><option>4x6 inch</option><option>35x45 mm</option><option>6x2 cm</option><option>50x20 mm</option></select></p><p><label for="resize-mode">Unit</label> <select id="resize-mode" name="mode"><option>pixels</option><option>percent</option><option>cm</option><option>mm</option><option>inch</option></select></p><p><label for="resize-width">Width</label> <input type="number" min="0" step="any" id="resize-width" name="width" value=""></p><p><label for="resize-height">Height</label> <input type="number" min="0" step="any" id="resize-height" name="height" value=""></p><p><label for="resize-percent">Percent</label> <input type="number" min="0" step="any" id="resize-percent" name="percent" value="50"></p><p><label for="resize-dpi">DPI (cm, mm, inch)</label> <input type="number" min="0" step="any" id="resize-dpi" name="dpi" value="300"></p><p><label for="resize-fit">When both sides are given</label> <select id="resize-fit" name="fit"><option>inside</option><option>crop</option><option>pad</option><option>stretch</option></select></p><p><label for="resize-max_kb">Maximum KB (optional)</label> <input type="number" min="0" step="any" id="resize-max_kb" name="max_kb" value=""></p><p><label for="resize-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="resize-keep_metadata" name="keep_metadata"></p></fieldset>
 <button type="button" class="run">Resize image</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-compress" class="view" data-tool="compress" hidden>
 <h2>Compress image</h2>
+<div class="preview">
 <div class="drop"><label for="compress-files">Pick, drop or paste images</label>
 <input type="file" id="compress-files" accept="image/*" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="compress-quality">Quality (5 to 95)</label> <input type="number" min="0" step="any" id="compress-quality" name="quality" value="75"></p><p><label for="compress-target">Target KB</label> <select id="compress-target" name="target"><option>none</option><option>5</option><option>10</option><option>20</option><option>50</option><option>100</option><option>200</option><option>500</option><option>1024</option><option>2048</option><option>20-50</option></select></p><p><label for="compress-target_kb">Custom maximum KB</label> <input type="number" min="0" step="any" id="compress-target_kb" name="target_kb" value=""></p><p><label for="compress-min_kb">Increase to at least KB</label> <input type="number" min="0" step="any" id="compress-min_kb" name="min_kb" value=""></p><p><label for="compress-scale">Allow scaling down</label> <input type="checkbox" id="compress-scale" name="scale" checked></p><p><label for="compress-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="compress-keep_metadata" name="keep_metadata"></p></fieldset>
 <button type="button" class="run">Compress image</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-crop" class="view" data-tool="crop" hidden>
 <h2>Crop image</h2>
+<div class="preview">
 <div class="drop"><label for="crop-files">Pick, drop or paste images</label>
 <input type="file" id="crop-files" accept="image/*" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="crop-ratio">Ratio (centred)</label> <select id="crop-ratio" name="ratio"><option>free</option><option>1:1</option><option>4:3</option><option>3:4</option><option>16:9</option><option>9:16</option></select></p><p><label for="crop-x">Left (px)</label> <input type="number" min="0" step="any" id="crop-x" name="x" value="0"></p><p><label for="crop-y">Top (px)</label> <input type="number" min="0" step="any" id="crop-y" name="y" value="0"></p><p><label for="crop-width">Width (px)</label> <input type="number" min="0" step="any" id="crop-width" name="width" value=""></p><p><label for="crop-height">Height (px)</label> <input type="number" min="0" step="any" id="crop-height" name="height" value=""></p><p><label for="crop-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="crop-keep_metadata" name="keep_metadata"></p></fieldset>
 <button type="button" class="run">Crop image</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-rotate" class="view" data-tool="rotate" hidden>
 <h2>Rotate image</h2>
+<div class="preview">
 <div class="drop"><label for="rotate-files">Pick, drop or paste images</label>
 <input type="file" id="rotate-files" accept="image/*" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="rotate-angle">Degrees clockwise</label> <select id="rotate-angle" name="angle"><option>90</option><option>180</option><option>270</option></select></p><p><label for="rotate-only">Rotate</label> <select id="rotate-only" name="only"><option>all</option><option>landscape</option><option>portrait</option></select></p><p><label for="rotate-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="rotate-keep_metadata" name="keep_metadata"></p></fieldset>
 <button type="button" class="run">Rotate image</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-flip" class="view" data-tool="flip" hidden>
 <h2>Flip image</h2>
+<div class="preview">
 <div class="drop"><label for="flip-files">Pick, drop or paste images</label>
 <input type="file" id="flip-files" accept="image/*" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="flip-direction">Direction</label> <select id="flip-direction" name="direction"><option>horizontal</option><option>vertical</option></select></p><p><label for="flip-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="flip-keep_metadata" name="keep_metadata"></p></fieldset>
 <button type="button" class="run">Flip image</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-convert" class="view" data-tool="convert" hidden>
 <h2>Convert from JPG</h2>
+<div class="preview">
 <div class="drop"><label for="convert-files">Pick, drop or paste images</label>
 <input type="file" id="convert-files" accept="image/jpeg" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="convert-to">To</label> <select id="convert-to" name="to"><option>png</option><option>gif</option><option>webp</option></select></p><p><label for="convert-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="convert-keep_metadata" name="keep_metadata"></p></fieldset>
 <button type="button" class="run">Convert from JPG</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-set_dpi" class="view" data-tool="set_dpi" hidden>
 <h2>Change DPI</h2>
+<div class="preview">
 <div class="drop"><label for="set_dpi-files">Pick, drop or paste images</label>
 <input type="file" id="set_dpi-files" accept="image/jpeg,image/png" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="set_dpi-dpi">DPI</label> <input type="number" min="0" step="any" id="set_dpi-dpi" name="dpi" value="300"></p></fieldset>
 <button type="button" class="run">Change DPI</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-border" class="view" data-tool="border" hidden>
 <h2>Border and padding</h2>
+<div class="preview">
 <div class="drop"><label for="border-files">Pick, drop or paste images</label>
 <input type="file" id="border-files" accept="image/*" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="border-size">Width (px)</label> <input type="number" min="0" step="any" id="border-size" name="size" value="20"></p><p><label for="border-color">Colour</label> <select id="border-color" name="color"><option>white</option><option>black</option><option>red</option><option>blue</option></select></p><p><label for="border-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="border-keep_metadata" name="keep_metadata"></p></fieldset>
 <button type="button" class="run">Border and padding</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-text" class="view" data-tool="text" hidden>
 <h2>Text and watermark</h2>
+<div class="preview">
 <div class="drop"><label for="text-files">Pick, drop or paste images</label>
 <input type="file" id="text-files" accept="image/*" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="text-text">Text</label> <input type="text" id="text-text" name="text"></p><p><label for="text-size">Font size (px)</label> <input type="number" min="0" step="any" id="text-size" name="size" value="32"></p><p><label for="text-color">Colour</label> <select id="text-color" name="color"><option>white</option><option>black</option><option>red</option><option>blue</option></select></p><p><label for="text-opacity">Opacity (%)</label> <input type="number" min="0" step="any" id="text-opacity" name="opacity" value="100"></p><p><label for="text-position">Position</label> <select id="text-position" name="position"><option>bottom-right</option><option>bottom-left</option><option>top-left</option><option>top-right</option><option>center</option><option>tile</option></select></p><p><label for="text-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="text-keep_metadata" name="keep_metadata"></p></fieldset>
 <button type="button" class="run">Text and watermark</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-name_date" class="view" data-tool="name_date" hidden>
 <h2>Name and date on photo</h2>
+<div class="preview">
 <div class="drop"><label for="name_date-files">Pick, drop or paste images</label>
 <input type="file" id="name_date-files" accept="image/*" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="name_date-name">Name</label> <input type="text" id="name_date-name" name="name"></p><p><label for="name_date-date">Date</label> <input type="text" id="name_date-date" name="date"></p><p><label for="name_date-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="name_date-keep_metadata" name="keep_metadata"></p></fieldset>
 <button type="button" class="run">Name and date on photo</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-adjust" class="view" data-tool="adjust" hidden>
 <h2>Adjust and filters</h2>
+<div class="preview">
 <div class="drop"><label for="adjust-files">Pick, drop or paste images</label>
 <input type="file" id="adjust-files" accept="image/*" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="adjust-brightness">Brightness (%)</label> <input type="number" min="0" step="any" id="adjust-brightness" name="brightness" value="100"></p><p><label for="adjust-contrast">Contrast (%)</label> <input type="number" min="0" step="any" id="adjust-contrast" name="contrast" value="100"></p><p><label for="adjust-saturation">Saturation (%)</label> <input type="number" min="0" step="any" id="adjust-saturation" name="saturation" value="100"></p><p><label for="adjust-sharpness">Sharpness (%)</label> <input type="number" min="0" step="any" id="adjust-sharpness" name="sharpness" value="100"></p><p><label for="adjust-filter">Filter</label> <select id="adjust-filter" name="filter"><option>none</option><option>grayscale</option><option>sepia</option><option>invert</option></select></p><p><label for="adjust-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="adjust-keep_metadata" name="keep_metadata"></p></fieldset>
 <button type="button" class="run">Adjust and filters</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-enhance" class="view" data-tool="enhance" hidden>
 <h2>Enhance photo</h2>
+<div class="preview">
 <div class="drop"><label for="enhance-files">Pick, drop or paste images</label>
 <input type="file" id="enhance-files" accept="image/*" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="enhance-denoise">Denoise (0 to 3)</label> <input type="number" min="0" step="any" id="enhance-denoise" name="denoise" value="1"></p><p><label for="enhance-sharpen">Sharpen (0 to 300)</label> <input type="number" min="0" step="any" id="enhance-sharpen" name="sharpen" value="80"></p><p><label for="enhance-levels">Auto levels</label> <input type="checkbox" id="enhance-levels" name="levels" checked></p><p><label for="enhance-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="enhance-keep_metadata" name="keep_metadata"></p></fieldset>
 <button type="button" class="run">Enhance photo</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-blur_area" class="view" data-tool="blur_area" hidden>
 <h2>Blur or pixelate area</h2>
+<div class="preview">
 <div class="drop"><label for="blur_area-files">Pick, drop or paste images</label>
 <input type="file" id="blur_area-files" accept="image/*" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="blur_area-style">Style</label> <select id="blur_area-style" name="style"><option>blur</option><option>pixelate</option></select></p><p><label for="blur_area-x">Left (px)</label> <input type="number" min="0" step="any" id="blur_area-x" name="x" value="0"></p><p><label for="blur_area-y">Top (px)</label> <input type="number" min="0" step="any" id="blur_area-y" name="y" value="0"></p><p><label for="blur_area-width">Width (px)</label> <input type="number" min="0" step="any" id="blur_area-width" name="width" value=""></p><p><label for="blur_area-height">Height (px)</label> <input type="number" min="0" step="any" id="blur_area-height" name="height" value=""></p><p><label for="blur_area-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="blur_area-keep_metadata" name="keep_metadata"></p></fieldset>
 <button type="button" class="run">Blur or pixelate area</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-signature" class="view" data-tool="signature" hidden>
 <h2>Clean signature</h2>
+<div class="preview">
 <div class="drop"><label for="signature-files">Pick, drop or paste images</label>
 <input type="file" id="signature-files" accept="image/*" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="signature-threshold">Ink threshold (1 to 255)</label> <input type="number" min="0" step="any" id="signature-threshold" name="threshold" value="150"></p><p><label for="signature-background">Background</label> <select id="signature-background" name="background"><option>white</option><option>transparent</option></select></p><p><label for="signature-min_kb">Minimum KB</label> <input type="number" min="0" step="any" id="signature-min_kb" name="min_kb" value=""></p><p><label for="signature-max_kb">Maximum KB</label> <input type="number" min="0" step="any" id="signature-max_kb" name="max_kb" value=""></p></fieldset>
 <button type="button" class="run">Clean signature</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-sheet" class="view" data-tool="sheet" hidden>
 <h2>Photo print sheet</h2>
+<div class="preview">
 <div class="drop"><label for="sheet-files">Pick, drop or paste images</label>
 <input type="file" id="sheet-files" accept="image/*" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="sheet-paper">Paper</label> <select id="sheet-paper" name="paper"><option>4x6 inch</option><option>A4</option></select></p><p><label for="sheet-photo">Photo size</label> <select id="sheet-photo" name="photo"><option>35x45 mm</option><option>2x2 inch</option></select></p></fieldset>
 <button type="button" class="run">Photo print sheet</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-passport" class="view" data-tool="passport" hidden>
 <h2>Passport photo</h2>
+<div class="preview">
 <div class="drop"><label for="passport-files">Pick, drop or paste images</label>
 <input type="file" id="passport-files" accept="image/*" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="passport-size">Size</label> <select id="passport-size" name="size"><option>35x45 mm</option><option>2x2 inch</option></select></p><p><label for="passport-zoom">Zoom (%)</label> <input type="number" min="0" step="any" id="passport-zoom" name="zoom" value="100"></p><p><label for="passport-angle">Rotate (degrees)</label> <input type="number" min="0" step="any" id="passport-angle" name="angle" value="0"></p><p><label for="passport-dx">Move right (%, negative = left)</label> <input type="text" id="passport-dx" name="dx"></p><p><label for="passport-dy">Move down (%, negative = up)</label> <input type="text" id="passport-dy" name="dy"></p></fieldset>
 <button type="button" class="run">Passport photo</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-signature_size" class="view" data-tool="signature_size" hidden>
 <h2>Resize signature</h2>
+<div class="preview">
 <div class="drop"><label for="signature_size-files">Pick, drop or paste images</label>
 <input type="file" id="signature_size-files" accept="image/*" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="signature_size-mode">Unit</label> <select id="signature_size-mode" name="mode"><option>pixels</option><option>cm</option><option>mm</option><option>inch</option></select></p><p><label for="signature_size-width">Width</label> <input type="number" min="0" step="any" id="signature_size-width" name="width" value="140"></p><p><label for="signature_size-height">Height</label> <input type="number" min="0" step="any" id="signature_size-height" name="height" value="60"></p><p><label for="signature_size-dpi">DPI (cm, mm, inch)</label> <input type="number" min="0" step="any" id="signature_size-dpi" name="dpi" value="200"></p><p><label for="signature_size-min_kb">Minimum KB</label> <input type="number" min="0" step="any" id="signature_size-min_kb" name="min_kb" value=""></p><p><label for="signature_size-max_kb">Maximum KB</label> <input type="number" min="0" step="any" id="signature_size-max_kb" name="max_kb" value=""></p></fieldset>
 <button type="button" class="run">Resize signature</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-to_jpg" class="view" data-tool="to_jpg" hidden>
 <h2>Convert to JPG</h2>
+<div class="preview">
 <div class="drop"><label for="to_jpg-files">Pick, drop or paste images</label>
 <input type="file" id="to_jpg-files" accept="image/*,.psd,.tif,.tiff" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend></fieldset>
 <button type="button" class="run">Convert to JPG</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-pdf_images" class="view" data-tool="pdf_images" data-js hidden>
 <h2>PDF to images</h2>
+<div class="preview">
 <div class="drop"><label for="pdf_images-files">Pick, drop or paste images</label>
 <input type="file" id="pdf_images-files" accept="application/pdf" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="pdf_images-to">Format</label> <select id="pdf_images-to" name="to"><option>jpg</option><option>png</option></select></p><p><label for="pdf_images-dpi">DPI</label> <input type="number" min="0" step="any" id="pdf_images-dpi" name="dpi" value="150"></p></fieldset>
 <button type="button" class="run">PDF to images</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-svg_image" class="view" data-tool="svg_image" data-js hidden>
 <h2>SVG to PNG or JPG</h2>
+<div class="preview">
 <div class="drop"><label for="svg_image-files">Pick, drop or paste images</label>
 <input type="file" id="svg_image-files" accept="image/svg+xml" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="svg_image-to">Format</label> <select id="svg_image-to" name="to"><option>png</option><option>jpg</option></select></p><p><label for="svg_image-width">Width (px, optional)</label> <input type="number" min="0" step="any" id="svg_image-width" name="width" value=""></p></fieldset>
 <button type="button" class="run">SVG to PNG or JPG</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-heic" class="view" data-tool="heic" data-js hidden>
 <h2>HEIC to JPG or PNG</h2>
+<div class="preview">
 <div class="drop"><label for="heic-files">Pick, drop or paste images</label>
 <input type="file" id="heic-files" accept=".heic,.heif" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="heic-to">Format</label> <select id="heic-to" name="to"><option>jpg</option><option>png</option></select></p></fieldset>
 <button type="button" class="run">HEIC to JPG or PNG</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-ocr" class="view" data-tool="ocr" data-js hidden>
 <h2>Image to text</h2>
+<div class="preview">
 <div class="drop"><label for="ocr-files">Pick, drop or paste images</label>
 <input type="file" id="ocr-files" accept="image/*" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="ocr-language">Language</label> <select id="ocr-language" name="language"><option>English</option><option>Hindi</option><option>English + Hindi</option></select></p></fieldset>
 <button type="button" class="run">Image to text</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-watermark" class="view" data-tool="watermark" hidden>
 <h2>Image watermark</h2>
+<div class="preview">
 <div class="drop"><label for="watermark-files">Pick, drop or paste images</label>
 <input type="file" id="watermark-files" accept="image/*" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="watermark-logo">Watermark image</label> <input type="file" accept="image/*" id="watermark-logo" name="logo"></p><p><label for="watermark-scale">Width (% of image)</label> <input type="number" min="0" step="any" id="watermark-scale" name="scale" value="20"></p><p><label for="watermark-opacity">Opacity (%)</label> <input type="number" min="0" step="any" id="watermark-opacity" name="opacity" value="50"></p><p><label for="watermark-position">Position</label> <select id="watermark-position" name="position"><option>bottom-right</option><option>bottom-left</option><option>top-left</option><option>top-right</option><option>center</option><option>tile</option></select></p><p><label for="watermark-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="watermark-keep_metadata" name="keep_metadata"></p></fieldset>
 <button type="button" class="run">Image watermark</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-photo_signature" class="view" data-tool="photo_signature" data-combine hidden>
 <h2>Merge photo and signature</h2>
+<div class="preview">
 <div class="drop"><label for="photo_signature-files">Pick, drop or paste images</label>
 <input type="file" id="photo_signature-files" accept="image/*" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="photo_signature-gap">Gap (px)</label> <input type="number" min="0" step="any" id="photo_signature-gap" name="gap" value="8"></p></fieldset>
 <button type="button" class="run">Merge photo and signature</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-gif" class="view" data-tool="gif" data-combine hidden>
 <h2>Images to GIF</h2>
+<div class="preview">
 <div class="drop"><label for="gif-files">Pick, drop or paste images</label>
 <input type="file" id="gif-files" accept="image/*" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="gif-delay">Delay (ms)</label> <input type="number" min="0" step="any" id="gif-delay" name="delay" value="500"></p><p><label for="gif-loop">Plays (0 = forever)</label> <input type="number" min="0" step="any" id="gif-loop" name="loop" value="0"></p><p><label for="gif-width">Width (px, optional)</label> <input type="number" min="0" step="any" id="gif-width" name="width" value=""></p></fieldset>
 <button type="button" class="run">Images to GIF</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-pdf" class="view" data-tool="pdf" data-combine hidden>
 <h2>Images to PDF</h2>
+<div class="preview">
 <div class="drop"><label for="pdf-files">Pick, drop or paste images</label>
 <input type="file" id="pdf-files" accept="image/*" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="pdf-page">Page</label> <select id="pdf-page" name="page"><option>A4</option><option>Letter</option><option>fit</option></select></p><p><label for="pdf-margin">Margin (mm)</label> <input type="number" min="0" step="any" id="pdf-margin" name="margin" value="10"></p></fieldset>
 <button type="button" class="run">Images to PDF</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-collage" class="view" data-tool="collage" data-combine hidden>
 <h2>Collage</h2>
+<div class="preview">
 <div class="drop"><label for="collage-files">Pick, drop or paste images</label>
 <input type="file" id="collage-files" accept="image/*" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="collage-columns">Columns</label> <input type="number" min="0" step="any" id="collage-columns" name="columns" value="2"></p><p><label for="collage-cell">Cell size (px)</label> <input type="number" min="0" step="any" id="collage-cell" name="cell" value="600"></p><p><label for="collage-gap">Gap (px)</label> <input type="number" min="0" step="any" id="collage-gap" name="gap" value="10"></p><p><label for="collage-color">Background</label> <select id="collage-color" name="color"><option>white</option><option>black</option><option>red</option><option>blue</option></select></p></fieldset>
 <button type="button" class="run">Collage</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-join" class="view" data-tool="join" data-combine hidden>
 <h2>Join images</h2>
+<div class="preview">
 <div class="drop"><label for="join-files">Pick, drop or paste images</label>
 <input type="file" id="join-files" accept="image/*" multiple></div>
 <ul class="inputs"></ul>
+<p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</div>
+<div class="panel">
 <fieldset><legend>Options</legend><p><label for="join-direction">Direction</label> <select id="join-direction" name="direction"><option>side by side</option><option>stacked</option></select></p><p><label for="join-gap">Gap (px)</label> <input type="number" min="0" step="any" id="join-gap" name="gap" value="0"></p><p><label for="join-color">Gap colour</label> <select id="join-color" name="color"><option>white</option><option>black</option><option>red</option><option>blue</option></select></p></fieldset>
 <button type="button" class="run">Join images</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+<progress hidden></progress>
+</div>
 </section><section id="view-sigmake" class="view" hidden><h2>Signature maker</h2>
 <p>Draw in the box, or type your name. To upload a signature, use Clean signature.</p>
 <canvas id="sig-pad" width="600" height="200" style="max-width:100%;border:1px solid;background:white;touch-action:none"></canvas>
@@ -336,4 +478,4 @@
 <p><label for="hw-text">Text</label><br><textarea id="hw-text" rows="8" cols="50"></textarea></p>
 <p><label for="hw-paper">Paper</label> <select id="hw-paper"><option>ruled</option><option>plain</option></select> <label for="hw-size">Size (px)</label> <input type="number" id="hw-size" value="42"> <label for="hw-ink">Ink</label> <input type="color" id="hw-ink" value="#1a237e"></p>
 <p><button type="button" id="hw-run">Make pages</button> <button type="button" id="hw-pdf">Continue to PDF</button></p><p id="hw-status" role="status"></p><div id="hw-pages"></div></section><section id="view-units" class="view" hidden><h2>Unit converter</h2><p><label for="unit-kb">KB</label> <input type="number" step="any" id="unit-kb" value=""></p><p><label for="unit-mb">MB</label> <input type="number" step="any" id="unit-mb" value=""></p><p><label for="unit-dpi">DPI</label> <input type="number" step="any" id="unit-dpi" value="300"></p><p><label for="unit-px">Pixels</label> <input type="number" step="any" id="unit-px" value=""></p><p><label for="unit-cm">cm</label> <input type="number" step="any" id="unit-cm" value=""></p><p><label for="unit-px2">Pixels</label> <input type="number" step="any" id="unit-px2" value=""></p><p><label for="unit-in">inch</label> <input type="number" step="any" id="unit-in" value=""></p></section></main>
-<script type="module" src="assets/js/app.js"></script><script type="module" src="assets/js/box.js"></script><script type="module" src="assets/js/make.js"></script><script type="module" src="assets/js/bg.js"></script><script type="module" src="assets/js/handwriting.js"></script><script type="module" src="assets/js/faces.js"></script></body></html>
+<script type="module" src="assets/js/ui.js"></script><script type="module" src="assets/js/app.js"></script><script type="module" src="assets/js/box.js"></script><script type="module" src="assets/js/make.js"></script><script type="module" src="assets/js/bg.js"></script><script type="module" src="assets/js/handwriting.js"></script><script type="module" src="assets/js/faces.js"></script></body></html>

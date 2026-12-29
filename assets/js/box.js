@@ -3,7 +3,7 @@ for (const view of document.querySelectorAll('[data-tool="crop"], [data-tool="bl
   const canvas = document.createElement("canvas");
   canvas.style.cssText = "max-width:100%;touch-action:none;cursor:crosshair";
   canvas.hidden = true;
-  view.querySelector("fieldset").before(canvas);
+  view.querySelector(".inputs").before(canvas);
   const ctx = canvas.getContext("2d");
   const field = (n) => view.querySelector(`[name="${n}"]`);
   let image, start, job = 0;
