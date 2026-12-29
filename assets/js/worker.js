@@ -13,9 +13,9 @@ async function init() {
   py.runPython(`
 import ops
 def run(tool, data, options):
-    return ops.OPS[tool](bytes(data.to_py()), options.to_py())
+    return ops.OPS[tool](bytes(data), options)
 def zipped(files):
-    return ops.make_zip([(n, d) for n, d in files.to_py()])
+    return ops.make_zip(files)
 `);
   return py;
 }
