@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>States &amp; Errors — Image Desk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'organize': '#D9480F',
+        'convert': '#1D63D8',
+        'edit': '#8B3FD1',
+        'secure': '#0B7D62',
+        'optimize': '#A86200',
+        'light-primary': '#4B3FD1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECEAFB',
+        'light-on-primary-container': '#241B7A',
+        'light-background': '#F5F5FA',
+        'light-on-background': '#23232E',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F5F5FA',
+        'light-surface-container': '#ECECF3',
+        'light-on-surface': '#23232E',
+        'light-on-surface-variant': '#5A5A6B',
+        'light-outline': '#DEDEE8',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#7A0008',
+        'light-success': '#157A48',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#D8F3E5',
+        'light-on-success-container': '#0B4628',
+        'light-warning': '#8C5000',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFE4C2',
+        'light-on-warning-container': '#4A2800',
+        'dark-primary': '#A89FFF',
+        'dark-on-primary': '#17123F',
+        'dark-primary-container': '#2D256B',
+        'dark-on-primary-container': '#ECEAFB',
+        'dark-background': '#121218',
+        'dark-on-background': '#ECECF3',
+        'dark-surface': '#1C1C25',
+        'dark-surface-container-low': '#17171F',
+        'dark-surface-container': '#252532',
+        'dark-on-surface': '#ECECF3',
+        'dark-on-surface-variant': '#B4B4C4',
+        'dark-outline': '#34343F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#7A0008',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#74D9A3',
+        'dark-on-success': '#07381F',
+        'dark-success-container': '#0F4D2E',
+        'dark-on-success-container': '#D8F3E5',
+        'dark-warning': '#FFB86B',
+        'dark-on-warning': '#4A2800',
+        'dark-warning-container': '#6B3D00',
+        'dark-on-warning-container': '#FFE4C2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'xxl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'heading': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'small': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['40px', { lineHeight: '1.15', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-mobile': ['28px', { lineHeight: '1.2', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'heading': ['24px', { lineHeight: '1.3', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title': ['17px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['14px', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline dark:border-dark-outline">
+      <div class="max-w-[1200px] mx-auto px-lg min-h-16 py-sm flex flex-wrap items-center justify-between gap-md">
+        <div class="flex flex-wrap items-center gap-lg">
+          <a href="../index.html" class="inline-flex items-center gap-sm min-h-[44px] rounded-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span>
+            </span>
+            <span data-design-text-token="title" class="font-title text-title text-light-on-surface dark:text-dark-on-surface">Image Desk</span>
+          </a>
+
+          <nav aria-label="Primary" class="flex flex-wrap items-center gap-xs">
+            <a href="../pages/compress_image_empty.html" class="inline-flex items-center min-h-[44px] px-md rounded-sm font-title text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low">Compress</a>
+            <a href="../pages/resize_image.html" class="inline-flex items-center min-h-[44px] px-md rounded-sm font-title text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low">Resize</a>
+            <a href="../pages/passport_photo.html" class="inline-flex items-center min-h-[44px] px-md rounded-sm font-title text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low">Passport photo</a>
+            <a href="../index.html#group-convert" class="inline-flex items-center min-h-[44px] px-md rounded-sm font-title text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low">Convert</a>
+          </nav>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-sm">
+          <button id="all-tools-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-expanded="false" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm rounded-sm bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container dark:bg-dark-surface-container-low dark:text-dark-on-surface dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">apps</span>
+            <span data-design-text-token="label-lg" class="font-title text-label-lg">All tools</span>
+          </button>
+
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs min-h-[36px] px-md py-xs rounded-full bg-light-success-container text-light-on-success-container dark:bg-dark-success-container dark:text-dark-on-success-container border border-light-outline dark:border-dark-outline">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Engine ready</span>
+          </span>
+
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Switch to dark mode" aria-pressed="false" class="inline-flex items-center justify-center w-11 h-11 rounded-sm bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container dark:bg-dark-surface-container-low dark:text-dark-on-surface dark:hover:bg-dark-surface-container">
+            <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-lg py-xl space-y-lg">
+
+      <div class="space-y-xs">
+        <h1 data-design-text-token="heading" class="font-heading text-heading text-light-on-surface dark:text-dark-on-surface">
+          Loading, progress &amp; error states
+        </h1>
+        <p data-design-text-token="body" class="font-body text-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Every state explains what happened and offers a clear next step or fix.
+        </p>
+      </div>
+
+      <!-- Progress & Engine States Grid -->
+      <section aria-label="Progress and engine states" class="grid grid-cols-1 md:grid-cols-2 gap-md">
+
+        <!-- 1. Model download with size, progress, Cancel -->
+        <div class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-lg space-y-sm">
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">downloading</span>
+              <h2 class="font-title text-title">Downloading background model</h2>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">26.8 / 42 MB (64%)</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+            <div class="h-full w-[64%] bg-light-primary dark:bg-dark-primary rounded-full"></div>
+          </div>
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-small text-small text-light-on-surface-variant">Cached in browser after first download.</span>
+            <button type="button" class="inline-flex items-center min-h-[44px] px-md rounded-sm bg-light-surface text-light-on-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface dark:border-dark-outline font-title text-label-sm">
+              Cancel
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Processing 3 of 8 -->
+        <div class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-lg space-y-sm">
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">autorenew</span>
+              <h2 class="font-title text-title">Processing 3 of 8</h2>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">38%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+            <div class="h-full w-[38%] bg-light-primary dark:bg-dark-primary rounded-full"></div>
+          </div>
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-small text-small text-light-on-surface-variant">Compressing applicant_headshot.jpg to 50 KB…</span>
+            <button type="button" class="inline-flex items-center min-h-[44px] px-md rounded-sm bg-light-surface text-light-on-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface dark:border-dark-outline font-title text-label-sm">
+              Cancel
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Engine loading & slow -->
+        <div class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-lg space-y-sm">
+          <div class="flex flex-wrap items-center gap-sm">
+            <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">hourglass_top</span>
+              <span>Engine loading…</span>
+            </span>
+            <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+              <span>Taking longer than usual</span>
+            </span>
+          </div>
+          <p class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Starting Python + Pillow in this browser. First load may take a few seconds on slower connections.
+          </p>
+        </div>
+
+        <!-- 4. Engine failed -->
+        <div class="rounded-md bg-light-error-container text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container border border-light-outline dark:border-dark-outline p-lg space-y-sm">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">error</span>
+            <h2 class="font-title text-title">Engine failed to start</h2>
+          </div>
+          <p class="font-small text-small">WebAssembly could not initialize in this tab. Reload the page or check browser extensions blocking scripts.</p>
+          <button type="button" class="inline-flex items-center min-h-[44px] px-md rounded-sm bg-light-surface text-light-on-surface border border-light-outline font-title text-label-sm">
+            Retry engine
+          </button>
+        </div>
+
+      </section>
+
+      <!-- Error Cards with Fixes -->
+      <section aria-label="Error states with fixes" class="grid grid-cols-1 md:grid-cols-2 gap-md">
+
+        <!-- Unsupported format -->
+        <div class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-lg space-y-sm">
+          <div class="flex items-center gap-sm text-light-error dark:text-dark-error">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">broken_image</span>
+            <h2 class="font-title text-title">Unsupported format (.RAW)</h2>
+          </div>
+          <p class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            This tool accepts JPG, PNG, WebP, or GIF. Convert the file to JPG first or choose a different image.
+          </p>
+          <button type="button" class="inline-flex items-center min-h-[44px] px-md rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline font-title text-label-sm">
+            Choose another image
+          </button>
+        </div>
+
+        <!-- Image too large -->
+        <div class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-lg space-y-sm">
+          <div class="flex items-center gap-sm text-light-error dark:text-dark-error">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_size_select_large</span>
+            <h2 class="font-title text-title">Image too large (68 MB)</h2>
+          </div>
+          <p class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Files over 50 MB may stall mobile browsers. Resize dimensions first or compress to JPG before editing.
+          </p>
+          <a href="../pages/resize_image.html" class="inline-flex items-center min-h-[44px] px-md rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline font-title text-label-sm">
+            Open Resize tool
+          </a>
+        </div>
+
+        <!-- No face found -->
+        <div class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-lg space-y-sm">
+          <div class="flex items-center gap-sm text-light-warning dark:text-dark-warning">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">face_retouching_off</span>
+            <h2 class="font-title text-title">No face found</h2>
+          </div>
+          <p class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Auto-detection could not find a clear face in this photo. Draw a blur box manually where needed.
+          </p>
+          <a href="../pages/blur_face.html" class="inline-flex items-center min-h-[44px] px-md rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline font-title text-label-sm">
+            Add a box by hand
+          </a>
+        </div>
+
+        <!-- Not enough memory -->
+        <div class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-lg space-y-sm">
+          <div class="flex items-center gap-sm text-light-error dark:text-dark-error">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">memory</span>
+            <h2 class="font-title text-title">Not enough memory</h2>
+          </div>
+          <p class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Running the AI model on an 8K image exceeded available tab memory. Close other tabs or resize under 2000 px first.
+          </p>
+          <button type="button" class="inline-flex items-center min-h-[44px] px-md rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline font-title text-label-sm">
+            Resize to 2000 px &amp; retry
+          </button>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface">
+      <div class="max-w-[1200px] mx-auto px-lg py-lg flex items-center justify-between gap-md">
+        <p data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Image Desk — Static browser toolbox.
+        </p>
+        <nav aria-label="Footer" class="flex items-center gap-lg">
+          <a href="#source-code" class="inline-flex items-center min-h-[44px] font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Source code</a>
+          <a href="#docs" class="inline-flex items-center min-h-[44px] font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Docs</a>
+          <a href="#privacy" class="inline-flex items-center min-h-[44px] font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Privacy</a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      themeToggle.addEventListener('click', function () {
+        const isDark = !root.classList.contains('dark');
+        root.classList.toggle('dark', isDark);
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+        themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      });
+    })();
+  </script>
+
+
+</body></html>

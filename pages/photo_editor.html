@@ -1,0 +1,351 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo editor — Image Desk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'organize': '#D9480F',
+        'convert': '#1D63D8',
+        'edit': '#8B3FD1',
+        'secure': '#0B7D62',
+        'optimize': '#A86200',
+        'light-primary': '#4B3FD1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECEAFB',
+        'light-on-primary-container': '#241B7A',
+        'light-background': '#F5F5FA',
+        'light-on-background': '#23232E',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F5F5FA',
+        'light-surface-container': '#ECECF3',
+        'light-on-surface': '#23232E',
+        'light-on-surface-variant': '#5A5A6B',
+        'light-outline': '#DEDEE8',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#7A0008',
+        'light-success': '#157A48',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#D8F3E5',
+        'light-on-success-container': '#0B4628',
+        'light-warning': '#8C5000',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFE4C2',
+        'light-on-warning-container': '#4A2800',
+        'dark-primary': '#A89FFF',
+        'dark-on-primary': '#17123F',
+        'dark-primary-container': '#2D256B',
+        'dark-on-primary-container': '#ECEAFB',
+        'dark-background': '#121218',
+        'dark-on-background': '#ECECF3',
+        'dark-surface': '#1C1C25',
+        'dark-surface-container-low': '#17171F',
+        'dark-surface-container': '#252532',
+        'dark-on-surface': '#ECECF3',
+        'dark-on-surface-variant': '#B4B4C4',
+        'dark-outline': '#34343F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#7A0008',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#74D9A3',
+        'dark-on-success': '#07381F',
+        'dark-success-container': '#0F4D2E',
+        'dark-on-success-container': '#D8F3E5',
+        'dark-warning': '#FFB86B',
+        'dark-on-warning': '#4A2800',
+        'dark-warning-container': '#6B3D00',
+        'dark-on-warning-container': '#FFE4C2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'xxl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'heading': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'small': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['40px', { lineHeight: '1.15', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-mobile': ['28px', { lineHeight: '1.2', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'heading': ['24px', { lineHeight: '1.3', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title': ['17px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['14px', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline dark:border-dark-outline">
+      <div class="max-w-[1200px] mx-auto px-lg min-h-16 py-sm flex flex-wrap items-center justify-between gap-md">
+        <div class="flex flex-wrap items-center gap-lg">
+          <a href="../index.html" class="inline-flex items-center gap-sm min-h-[44px] rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span>
+            </span>
+            <span data-design-text-token="title" class="font-title text-title text-light-on-surface dark:text-dark-on-surface">Image Desk</span>
+          </a>
+
+          <nav aria-label="Primary" class="flex flex-wrap items-center gap-xs">
+            <a href="../pages/compress_image_empty.html" class="inline-flex items-center min-h-[44px] px-md rounded-sm font-title text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface dark:hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Compress</span>
+            </a>
+            <a href="../pages/resize_image.html" class="inline-flex items-center min-h-[44px] px-md rounded-sm font-title text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface dark:hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Resize</span>
+            </a>
+            <a href="../pages/passport_photo.html" class="inline-flex items-center min-h-[44px] px-md rounded-sm font-title text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface dark:hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Passport photo</span>
+            </a>
+            <a href="../index.html#group-convert" class="inline-flex items-center min-h-[44px] px-md rounded-sm font-title text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface dark:hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Convert</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-sm">
+          <button id="all-tools-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-expanded="false" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm rounded-sm bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container dark:bg-dark-surface-container-low dark:text-dark-on-surface dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">apps</span>
+            <span data-design-text-token="label-lg" class="font-title text-label-lg">All tools</span>
+          </button>
+
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs min-h-[36px] px-md py-xs rounded-full bg-light-success-container text-light-on-success-container dark:bg-dark-success-container dark:text-dark-on-success-container border border-light-outline dark:border-dark-outline">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Engine ready</span>
+          </span>
+
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Switch to dark mode" aria-pressed="false" class="inline-flex items-center justify-center w-11 h-11 rounded-sm bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container dark:bg-dark-surface-container-low dark:text-dark-on-surface dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-lg py-lg space-y-md">
+
+      <!-- Breadcrumb & Canvas Action Bar (Undo, Redo, Zoom, Reset) -->
+      <div class="flex flex-wrap items-center justify-between gap-md">
+        <div class="space-y-xs">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <a href="../index.html" class="hover:text-light-on-surface dark:hover:text-dark-on-surface font-small text-small">Home</a>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+            <a href="../index.html#group-edit" class="hover:text-light-on-surface dark:hover:text-dark-on-surface font-small text-small">Edit</a>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+            <span aria-current="page" class="text-light-on-surface dark:text-dark-on-surface font-small text-small">Photo editor</span>
+          </nav>
+          <h1 data-design-text-token="heading" class="font-heading text-heading text-light-on-surface dark:text-dark-on-surface">
+            Photo editor
+          </h1>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-xs">
+          <button type="button" aria-label="Undo" class="inline-flex items-center justify-center w-11 h-11 rounded-sm bg-light-surface text-light-on-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface dark:border-dark-outline">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">undo</span>
+          </button>
+          <button type="button" aria-label="Redo" class="inline-flex items-center justify-center w-11 h-11 rounded-sm bg-light-surface text-light-on-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface dark:border-dark-outline">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">redo</span>
+          </button>
+          <span class="inline-flex items-center min-h-[44px] px-md rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-label text-label-sm tabular-nums">
+            Zoom 100%
+          </span>
+          <button type="button" class="inline-flex items-center min-h-[44px] px-md rounded-sm bg-light-surface text-light-on-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface dark:border-dark-outline font-title text-label-lg">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- 3-Column Editor Workspace: Left Tool Rail + Centre Canvas + Right Properties Panel -->
+      <div class="grid grid-cols-1 lg:grid-cols-[96px_1fr_300px] gap-md items-start">
+
+        <!-- Left Tool Rail -->
+        <nav aria-label="Editor tools" class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-xs flex lg:flex-col gap-xs overflow-x-auto">
+          <button type="button" aria-pressed="false" class="flex flex-col items-center justify-center gap-xs min-h-[56px] px-sm py-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container-low font-label text-label-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">crop</span>
+            <span>Crop</span>
+          </button>
+          <button type="button" aria-pressed="true" class="flex flex-col items-center justify-center gap-xs min-h-[56px] px-sm py-xs rounded-sm bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+            <span>Adjust</span>
+          </button>
+          <button type="button" aria-pressed="false" class="flex flex-col items-center justify-center gap-xs min-h-[56px] px-sm py-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container-low font-label text-label-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_fix_high</span>
+            <span>Filters</span>
+          </button>
+          <button type="button" aria-pressed="false" class="flex flex-col items-center justify-center gap-xs min-h-[56px] px-sm py-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container-low font-label text-label-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">title</span>
+            <span>Text</span>
+          </button>
+          <button type="button" aria-pressed="false" class="flex flex-col items-center justify-center gap-xs min-h-[56px] px-sm py-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container-low font-label text-label-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shapes</span>
+            <span>Shapes</span>
+          </button>
+          <button type="button" aria-pressed="false" class="flex flex-col items-center justify-center gap-xs min-h-[56px] px-sm py-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container-low font-label text-label-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mood</span>
+            <span>Stickers</span>
+          </button>
+          <button type="button" aria-pressed="false" class="flex flex-col items-center justify-center gap-xs min-h-[56px] px-sm py-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container-low font-label text-label-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">filter_frames</span>
+            <span>Frame</span>
+          </button>
+        </nav>
+
+        <!-- Centre Canvas -->
+        <section aria-label="Editor canvas" class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-md space-y-sm">
+          <div class="w-full aspect-[4/3] rounded-sm overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline flex items-center justify-center">
+            <img src="../assets/img/photo_editor-image_1.png" alt="Ceramic mug being edited on canvas" class="w-full h-full object-cover">
+          </div>
+          <div class="flex items-center justify-between font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+            <span>ceramic_mug_desk.jpg</span>
+            <span>1920 × 1440 px</span>
+          </div>
+        </section>
+
+        <!-- Right Properties Panel: Adjust + Layers + Download -->
+        <aside aria-label="Properties and layers" class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-md space-y-md">
+          <div class="space-y-sm">
+            <h2 data-design-text-token="title" class="font-title text-title text-light-on-surface dark:text-dark-on-surface">Adjust</h2>
+            <div class="space-y-xs">
+              <div class="flex justify-between font-label text-label-sm">
+                <label for="ed-bright">Brightness</label>
+                <span class="tabular-nums">+8</span>
+              </div>
+              <input id="ed-bright" type="range" min="-100" max="100" value="8" class="w-full accent-light-primary dark:accent-dark-primary">
+            </div>
+            <div class="space-y-xs">
+              <div class="flex justify-between font-label text-label-sm">
+                <label for="ed-contrast">Contrast</label>
+                <span class="tabular-nums">+12</span>
+              </div>
+              <input id="ed-contrast" type="range" min="-100" max="100" value="12" class="w-full accent-light-primary dark:accent-dark-primary">
+            </div>
+          </div>
+
+          <!-- Layers List -->
+          <div class="space-y-xs pt-sm border-t border-light-outline dark:border-dark-outline">
+            <h3 data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Layers</h3>
+            <ul class="space-y-xs">
+              <li class="flex items-center justify-between px-sm py-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline font-small text-small">
+                <span class="inline-flex items-center gap-xs"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">title</span>Caption text</span>
+                <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">visibility</span>
+              </li>
+              <li class="flex items-center justify-between px-sm py-xs rounded-sm bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container font-small text-small">
+                <span class="inline-flex items-center gap-xs"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">image</span>Base image</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Download with Format and Quality -->
+          <div class="space-y-sm pt-sm border-t border-light-outline dark:border-dark-outline">
+            <div class="grid grid-cols-2 gap-xs">
+              <div class="space-y-xs">
+                <label for="ed-format" class="block font-label text-label-sm">Format</label>
+                <select id="ed-format" class="w-full min-h-[44px] px-sm rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-body text-body">
+                  <option value="jpg" selected>JPG</option>
+                  <option value="png">PNG</option>
+                  <option value="webp">WebP</option>
+                </select>
+              </div>
+              <div class="space-y-xs">
+                <label for="ed-quality" class="block font-label text-label-sm">Quality</label>
+                <input id="ed-quality" type="number" value="90" min="10" max="100" class="w-full min-h-[44px] px-sm rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-body text-body tabular-nums">
+              </div>
+            </div>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded-sm bg-light-primary text-light-on-primary hover:bg-light-on-primary-container dark:bg-dark-primary dark:text-dark-on-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg" class="font-title text-label-lg">Download</span>
+            </button>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface">
+      <div class="max-w-[1200px] mx-auto px-lg py-lg flex items-center justify-between gap-md">
+        <p data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Image Desk — Static browser toolbox.
+        </p>
+        <nav aria-label="Footer" class="flex items-center gap-lg">
+          <a href="#source-code" class="inline-flex items-center min-h-[44px] font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface">Source code</a>
+          <a href="#docs" class="inline-flex items-center min-h-[44px] font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface">Docs</a>
+          <a href="#privacy" class="inline-flex items-center min-h-[44px] font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface">Privacy</a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      themeToggle.addEventListener('click', function () {
+        const isDark = !root.classList.contains('dark');
+        root.classList.toggle('dark', isDark);
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+        themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      });
+    })();
+  </script>
+
+
+</body></html>

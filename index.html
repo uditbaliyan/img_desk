@@ -1,339 +1,857 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Image Desk</title><link rel="stylesheet" href="assets/style.css"></head>
-<body><header><h1>Image Desk</h1><p>Your files stay on this device.</p><nav><a href="#resize">Resize image</a><a href="#compress">Compress image</a><a href="#crop">Crop image</a><a href="#rotate">Rotate image</a><a href="#flip">Flip image</a><a href="#convert">Convert from JPG</a><a href="#set_dpi">Change DPI</a><a href="#border">Border and padding</a><a href="#text">Text and watermark</a><a href="#name_date">Name and date on photo</a><a href="#adjust">Adjust and filters</a><a href="#enhance">Enhance photo</a><a href="#blur_area">Blur or pixelate area</a><a href="#signature">Clean signature</a><a href="#sheet">Photo print sheet</a><a href="#passport">Passport photo</a><a href="#signature_size">Resize signature</a><a href="#to_jpg">Convert to JPG</a><a href="#pdf_images">PDF to images</a><a href="#svg_image">SVG to PNG or JPG</a><a href="#heic">HEIC to JPG or PNG</a><a href="#ocr">Image to text</a><a href="#watermark">Image watermark</a><a href="#photo_signature">Merge photo and signature</a><a href="#gif">Images to GIF</a><a href="#pdf">Images to PDF</a><a href="#collage">Collage</a><a href="#join">Join images</a><a href="#sigmake">Signature maker</a><a href="#meme">Meme maker</a><a href="#background">Remove background</a><a href="#faces">Blur faces</a><a href="#handwriting">Text to handwriting</a><a href="#units">Unit converter</a></nav></header>
-<main><section id="view-resize" class="view" data-tool="resize" hidden>
-<h2>Resize image</h2>
-<div class="drop"><label for="resize-files">Pick, drop or paste images</label>
-<input type="file" id="resize-files" accept="image/*" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="resize-preset">Preset</label> <select id="resize-preset" name="preset"><option>custom</option><option>Instagram post 1080x1080 px</option><option>Instagram story 1080x1920 px</option><option>YouTube thumbnail 1280x720 px</option><option>600x600 px</option><option>2x2 inch</option><option>3x4 inch</option><option>4x6 inch</option><option>35x45 mm</option><option>6x2 cm</option><option>50x20 mm</option></select></p><p><label for="resize-mode">Unit</label> <select id="resize-mode" name="mode"><option>pixels</option><option>percent</option><option>cm</option><option>mm</option><option>inch</option></select></p><p><label for="resize-width">Width</label> <input type="number" min="0" step="any" id="resize-width" name="width" value=""></p><p><label for="resize-height">Height</label> <input type="number" min="0" step="any" id="resize-height" name="height" value=""></p><p><label for="resize-percent">Percent</label> <input type="number" min="0" step="any" id="resize-percent" name="percent" value="50"></p><p><label for="resize-dpi">DPI (cm, mm, inch)</label> <input type="number" min="0" step="any" id="resize-dpi" name="dpi" value="300"></p><p><label for="resize-fit">When both sides are given</label> <select id="resize-fit" name="fit"><option>inside</option><option>crop</option><option>pad</option><option>stretch</option></select></p><p><label for="resize-max_kb">Maximum KB (optional)</label> <input type="number" min="0" step="any" id="resize-max_kb" name="max_kb" value=""></p><p><label for="resize-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="resize-keep_metadata" name="keep_metadata"></p></fieldset>
-<button type="button" class="run">Resize image</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-compress" class="view" data-tool="compress" hidden>
-<h2>Compress image</h2>
-<div class="drop"><label for="compress-files">Pick, drop or paste images</label>
-<input type="file" id="compress-files" accept="image/*" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="compress-quality">Quality (5 to 95)</label> <input type="number" min="0" step="any" id="compress-quality" name="quality" value="75"></p><p><label for="compress-target">Target KB</label> <select id="compress-target" name="target"><option>none</option><option>5</option><option>10</option><option>20</option><option>50</option><option>100</option><option>200</option><option>500</option><option>1024</option><option>2048</option><option>20-50</option></select></p><p><label for="compress-target_kb">Custom maximum KB</label> <input type="number" min="0" step="any" id="compress-target_kb" name="target_kb" value=""></p><p><label for="compress-min_kb">Increase to at least KB</label> <input type="number" min="0" step="any" id="compress-min_kb" name="min_kb" value=""></p><p><label for="compress-scale">Allow scaling down</label> <input type="checkbox" id="compress-scale" name="scale" checked></p><p><label for="compress-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="compress-keep_metadata" name="keep_metadata"></p></fieldset>
-<button type="button" class="run">Compress image</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-crop" class="view" data-tool="crop" hidden>
-<h2>Crop image</h2>
-<div class="drop"><label for="crop-files">Pick, drop or paste images</label>
-<input type="file" id="crop-files" accept="image/*" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="crop-ratio">Ratio (centred)</label> <select id="crop-ratio" name="ratio"><option>free</option><option>1:1</option><option>4:3</option><option>3:4</option><option>16:9</option><option>9:16</option></select></p><p><label for="crop-x">Left (px)</label> <input type="number" min="0" step="any" id="crop-x" name="x" value="0"></p><p><label for="crop-y">Top (px)</label> <input type="number" min="0" step="any" id="crop-y" name="y" value="0"></p><p><label for="crop-width">Width (px)</label> <input type="number" min="0" step="any" id="crop-width" name="width" value=""></p><p><label for="crop-height">Height (px)</label> <input type="number" min="0" step="any" id="crop-height" name="height" value=""></p><p><label for="crop-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="crop-keep_metadata" name="keep_metadata"></p></fieldset>
-<button type="button" class="run">Crop image</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-rotate" class="view" data-tool="rotate" hidden>
-<h2>Rotate image</h2>
-<div class="drop"><label for="rotate-files">Pick, drop or paste images</label>
-<input type="file" id="rotate-files" accept="image/*" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="rotate-angle">Degrees clockwise</label> <select id="rotate-angle" name="angle"><option>90</option><option>180</option><option>270</option></select></p><p><label for="rotate-only">Rotate</label> <select id="rotate-only" name="only"><option>all</option><option>landscape</option><option>portrait</option></select></p><p><label for="rotate-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="rotate-keep_metadata" name="keep_metadata"></p></fieldset>
-<button type="button" class="run">Rotate image</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-flip" class="view" data-tool="flip" hidden>
-<h2>Flip image</h2>
-<div class="drop"><label for="flip-files">Pick, drop or paste images</label>
-<input type="file" id="flip-files" accept="image/*" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="flip-direction">Direction</label> <select id="flip-direction" name="direction"><option>horizontal</option><option>vertical</option></select></p><p><label for="flip-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="flip-keep_metadata" name="keep_metadata"></p></fieldset>
-<button type="button" class="run">Flip image</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-convert" class="view" data-tool="convert" hidden>
-<h2>Convert from JPG</h2>
-<div class="drop"><label for="convert-files">Pick, drop or paste images</label>
-<input type="file" id="convert-files" accept="image/jpeg" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="convert-to">To</label> <select id="convert-to" name="to"><option>png</option><option>gif</option><option>webp</option></select></p><p><label for="convert-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="convert-keep_metadata" name="keep_metadata"></p></fieldset>
-<button type="button" class="run">Convert from JPG</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-set_dpi" class="view" data-tool="set_dpi" hidden>
-<h2>Change DPI</h2>
-<div class="drop"><label for="set_dpi-files">Pick, drop or paste images</label>
-<input type="file" id="set_dpi-files" accept="image/jpeg,image/png" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="set_dpi-dpi">DPI</label> <input type="number" min="0" step="any" id="set_dpi-dpi" name="dpi" value="300"></p></fieldset>
-<button type="button" class="run">Change DPI</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-border" class="view" data-tool="border" hidden>
-<h2>Border and padding</h2>
-<div class="drop"><label for="border-files">Pick, drop or paste images</label>
-<input type="file" id="border-files" accept="image/*" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="border-size">Width (px)</label> <input type="number" min="0" step="any" id="border-size" name="size" value="20"></p><p><label for="border-color">Colour</label> <select id="border-color" name="color"><option>white</option><option>black</option><option>red</option><option>blue</option></select></p><p><label for="border-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="border-keep_metadata" name="keep_metadata"></p></fieldset>
-<button type="button" class="run">Border and padding</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-text" class="view" data-tool="text" hidden>
-<h2>Text and watermark</h2>
-<div class="drop"><label for="text-files">Pick, drop or paste images</label>
-<input type="file" id="text-files" accept="image/*" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="text-text">Text</label> <input type="text" id="text-text" name="text"></p><p><label for="text-size">Font size (px)</label> <input type="number" min="0" step="any" id="text-size" name="size" value="32"></p><p><label for="text-color">Colour</label> <select id="text-color" name="color"><option>white</option><option>black</option><option>red</option><option>blue</option></select></p><p><label for="text-opacity">Opacity (%)</label> <input type="number" min="0" step="any" id="text-opacity" name="opacity" value="100"></p><p><label for="text-position">Position</label> <select id="text-position" name="position"><option>bottom-right</option><option>bottom-left</option><option>top-left</option><option>top-right</option><option>center</option><option>tile</option></select></p><p><label for="text-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="text-keep_metadata" name="keep_metadata"></p></fieldset>
-<button type="button" class="run">Text and watermark</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-name_date" class="view" data-tool="name_date" hidden>
-<h2>Name and date on photo</h2>
-<div class="drop"><label for="name_date-files">Pick, drop or paste images</label>
-<input type="file" id="name_date-files" accept="image/*" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="name_date-name">Name</label> <input type="text" id="name_date-name" name="name"></p><p><label for="name_date-date">Date</label> <input type="text" id="name_date-date" name="date"></p><p><label for="name_date-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="name_date-keep_metadata" name="keep_metadata"></p></fieldset>
-<button type="button" class="run">Name and date on photo</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-adjust" class="view" data-tool="adjust" hidden>
-<h2>Adjust and filters</h2>
-<div class="drop"><label for="adjust-files">Pick, drop or paste images</label>
-<input type="file" id="adjust-files" accept="image/*" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="adjust-brightness">Brightness (%)</label> <input type="number" min="0" step="any" id="adjust-brightness" name="brightness" value="100"></p><p><label for="adjust-contrast">Contrast (%)</label> <input type="number" min="0" step="any" id="adjust-contrast" name="contrast" value="100"></p><p><label for="adjust-saturation">Saturation (%)</label> <input type="number" min="0" step="any" id="adjust-saturation" name="saturation" value="100"></p><p><label for="adjust-sharpness">Sharpness (%)</label> <input type="number" min="0" step="any" id="adjust-sharpness" name="sharpness" value="100"></p><p><label for="adjust-filter">Filter</label> <select id="adjust-filter" name="filter"><option>none</option><option>grayscale</option><option>sepia</option><option>invert</option></select></p><p><label for="adjust-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="adjust-keep_metadata" name="keep_metadata"></p></fieldset>
-<button type="button" class="run">Adjust and filters</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-enhance" class="view" data-tool="enhance" hidden>
-<h2>Enhance photo</h2>
-<div class="drop"><label for="enhance-files">Pick, drop or paste images</label>
-<input type="file" id="enhance-files" accept="image/*" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="enhance-denoise">Denoise (0 to 3)</label> <input type="number" min="0" step="any" id="enhance-denoise" name="denoise" value="1"></p><p><label for="enhance-sharpen">Sharpen (0 to 300)</label> <input type="number" min="0" step="any" id="enhance-sharpen" name="sharpen" value="80"></p><p><label for="enhance-levels">Auto levels</label> <input type="checkbox" id="enhance-levels" name="levels" checked></p><p><label for="enhance-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="enhance-keep_metadata" name="keep_metadata"></p></fieldset>
-<button type="button" class="run">Enhance photo</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-blur_area" class="view" data-tool="blur_area" hidden>
-<h2>Blur or pixelate area</h2>
-<div class="drop"><label for="blur_area-files">Pick, drop or paste images</label>
-<input type="file" id="blur_area-files" accept="image/*" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="blur_area-style">Style</label> <select id="blur_area-style" name="style"><option>blur</option><option>pixelate</option></select></p><p><label for="blur_area-x">Left (px)</label> <input type="number" min="0" step="any" id="blur_area-x" name="x" value="0"></p><p><label for="blur_area-y">Top (px)</label> <input type="number" min="0" step="any" id="blur_area-y" name="y" value="0"></p><p><label for="blur_area-width">Width (px)</label> <input type="number" min="0" step="any" id="blur_area-width" name="width" value=""></p><p><label for="blur_area-height">Height (px)</label> <input type="number" min="0" step="any" id="blur_area-height" name="height" value=""></p><p><label for="blur_area-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="blur_area-keep_metadata" name="keep_metadata"></p></fieldset>
-<button type="button" class="run">Blur or pixelate area</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-signature" class="view" data-tool="signature" hidden>
-<h2>Clean signature</h2>
-<div class="drop"><label for="signature-files">Pick, drop or paste images</label>
-<input type="file" id="signature-files" accept="image/*" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="signature-threshold">Ink threshold (1 to 255)</label> <input type="number" min="0" step="any" id="signature-threshold" name="threshold" value="150"></p><p><label for="signature-background">Background</label> <select id="signature-background" name="background"><option>white</option><option>transparent</option></select></p><p><label for="signature-min_kb">Minimum KB</label> <input type="number" min="0" step="any" id="signature-min_kb" name="min_kb" value=""></p><p><label for="signature-max_kb">Maximum KB</label> <input type="number" min="0" step="any" id="signature-max_kb" name="max_kb" value=""></p></fieldset>
-<button type="button" class="run">Clean signature</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-sheet" class="view" data-tool="sheet" hidden>
-<h2>Photo print sheet</h2>
-<div class="drop"><label for="sheet-files">Pick, drop or paste images</label>
-<input type="file" id="sheet-files" accept="image/*" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="sheet-paper">Paper</label> <select id="sheet-paper" name="paper"><option>4x6 inch</option><option>A4</option></select></p><p><label for="sheet-photo">Photo size</label> <select id="sheet-photo" name="photo"><option>35x45 mm</option><option>2x2 inch</option></select></p></fieldset>
-<button type="button" class="run">Photo print sheet</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-passport" class="view" data-tool="passport" hidden>
-<h2>Passport photo</h2>
-<div class="drop"><label for="passport-files">Pick, drop or paste images</label>
-<input type="file" id="passport-files" accept="image/*" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="passport-size">Size</label> <select id="passport-size" name="size"><option>35x45 mm</option><option>2x2 inch</option></select></p><p><label for="passport-zoom">Zoom (%)</label> <input type="number" min="0" step="any" id="passport-zoom" name="zoom" value="100"></p><p><label for="passport-angle">Rotate (degrees)</label> <input type="number" min="0" step="any" id="passport-angle" name="angle" value="0"></p><p><label for="passport-dx">Move right (%, negative = left)</label> <input type="text" id="passport-dx" name="dx"></p><p><label for="passport-dy">Move down (%, negative = up)</label> <input type="text" id="passport-dy" name="dy"></p></fieldset>
-<button type="button" class="run">Passport photo</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-signature_size" class="view" data-tool="signature_size" hidden>
-<h2>Resize signature</h2>
-<div class="drop"><label for="signature_size-files">Pick, drop or paste images</label>
-<input type="file" id="signature_size-files" accept="image/*" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="signature_size-mode">Unit</label> <select id="signature_size-mode" name="mode"><option>pixels</option><option>cm</option><option>mm</option><option>inch</option></select></p><p><label for="signature_size-width">Width</label> <input type="number" min="0" step="any" id="signature_size-width" name="width" value="140"></p><p><label for="signature_size-height">Height</label> <input type="number" min="0" step="any" id="signature_size-height" name="height" value="60"></p><p><label for="signature_size-dpi">DPI (cm, mm, inch)</label> <input type="number" min="0" step="any" id="signature_size-dpi" name="dpi" value="200"></p><p><label for="signature_size-min_kb">Minimum KB</label> <input type="number" min="0" step="any" id="signature_size-min_kb" name="min_kb" value=""></p><p><label for="signature_size-max_kb">Maximum KB</label> <input type="number" min="0" step="any" id="signature_size-max_kb" name="max_kb" value=""></p></fieldset>
-<button type="button" class="run">Resize signature</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-to_jpg" class="view" data-tool="to_jpg" hidden>
-<h2>Convert to JPG</h2>
-<div class="drop"><label for="to_jpg-files">Pick, drop or paste images</label>
-<input type="file" id="to_jpg-files" accept="image/*,.psd,.tif,.tiff" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend></fieldset>
-<button type="button" class="run">Convert to JPG</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-pdf_images" class="view" data-tool="pdf_images" data-js hidden>
-<h2>PDF to images</h2>
-<div class="drop"><label for="pdf_images-files">Pick, drop or paste images</label>
-<input type="file" id="pdf_images-files" accept="application/pdf" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="pdf_images-to">Format</label> <select id="pdf_images-to" name="to"><option>jpg</option><option>png</option></select></p><p><label for="pdf_images-dpi">DPI</label> <input type="number" min="0" step="any" id="pdf_images-dpi" name="dpi" value="150"></p></fieldset>
-<button type="button" class="run">PDF to images</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-svg_image" class="view" data-tool="svg_image" data-js hidden>
-<h2>SVG to PNG or JPG</h2>
-<div class="drop"><label for="svg_image-files">Pick, drop or paste images</label>
-<input type="file" id="svg_image-files" accept="image/svg+xml" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="svg_image-to">Format</label> <select id="svg_image-to" name="to"><option>png</option><option>jpg</option></select></p><p><label for="svg_image-width">Width (px, optional)</label> <input type="number" min="0" step="any" id="svg_image-width" name="width" value=""></p></fieldset>
-<button type="button" class="run">SVG to PNG or JPG</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-heic" class="view" data-tool="heic" data-js hidden>
-<h2>HEIC to JPG or PNG</h2>
-<div class="drop"><label for="heic-files">Pick, drop or paste images</label>
-<input type="file" id="heic-files" accept=".heic,.heif" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="heic-to">Format</label> <select id="heic-to" name="to"><option>jpg</option><option>png</option></select></p></fieldset>
-<button type="button" class="run">HEIC to JPG or PNG</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-ocr" class="view" data-tool="ocr" data-js hidden>
-<h2>Image to text</h2>
-<div class="drop"><label for="ocr-files">Pick, drop or paste images</label>
-<input type="file" id="ocr-files" accept="image/*" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="ocr-language">Language</label> <select id="ocr-language" name="language"><option>English</option><option>Hindi</option><option>English + Hindi</option></select></p></fieldset>
-<button type="button" class="run">Image to text</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-watermark" class="view" data-tool="watermark" hidden>
-<h2>Image watermark</h2>
-<div class="drop"><label for="watermark-files">Pick, drop or paste images</label>
-<input type="file" id="watermark-files" accept="image/*" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="watermark-logo">Watermark image</label> <input type="file" accept="image/*" id="watermark-logo" name="logo"></p><p><label for="watermark-scale">Width (% of image)</label> <input type="number" min="0" step="any" id="watermark-scale" name="scale" value="20"></p><p><label for="watermark-opacity">Opacity (%)</label> <input type="number" min="0" step="any" id="watermark-opacity" name="opacity" value="50"></p><p><label for="watermark-position">Position</label> <select id="watermark-position" name="position"><option>bottom-right</option><option>bottom-left</option><option>top-left</option><option>top-right</option><option>center</option><option>tile</option></select></p><p><label for="watermark-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="watermark-keep_metadata" name="keep_metadata"></p></fieldset>
-<button type="button" class="run">Image watermark</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-photo_signature" class="view" data-tool="photo_signature" data-combine hidden>
-<h2>Merge photo and signature</h2>
-<div class="drop"><label for="photo_signature-files">Pick, drop or paste images</label>
-<input type="file" id="photo_signature-files" accept="image/*" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="photo_signature-gap">Gap (px)</label> <input type="number" min="0" step="any" id="photo_signature-gap" name="gap" value="8"></p></fieldset>
-<button type="button" class="run">Merge photo and signature</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-gif" class="view" data-tool="gif" data-combine hidden>
-<h2>Images to GIF</h2>
-<div class="drop"><label for="gif-files">Pick, drop or paste images</label>
-<input type="file" id="gif-files" accept="image/*" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="gif-delay">Delay (ms)</label> <input type="number" min="0" step="any" id="gif-delay" name="delay" value="500"></p><p><label for="gif-loop">Plays (0 = forever)</label> <input type="number" min="0" step="any" id="gif-loop" name="loop" value="0"></p><p><label for="gif-width">Width (px, optional)</label> <input type="number" min="0" step="any" id="gif-width" name="width" value=""></p></fieldset>
-<button type="button" class="run">Images to GIF</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-pdf" class="view" data-tool="pdf" data-combine hidden>
-<h2>Images to PDF</h2>
-<div class="drop"><label for="pdf-files">Pick, drop or paste images</label>
-<input type="file" id="pdf-files" accept="image/*" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="pdf-page">Page</label> <select id="pdf-page" name="page"><option>A4</option><option>Letter</option><option>fit</option></select></p><p><label for="pdf-margin">Margin (mm)</label> <input type="number" min="0" step="any" id="pdf-margin" name="margin" value="10"></p></fieldset>
-<button type="button" class="run">Images to PDF</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-collage" class="view" data-tool="collage" data-combine hidden>
-<h2>Collage</h2>
-<div class="drop"><label for="collage-files">Pick, drop or paste images</label>
-<input type="file" id="collage-files" accept="image/*" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="collage-columns">Columns</label> <input type="number" min="0" step="any" id="collage-columns" name="columns" value="2"></p><p><label for="collage-cell">Cell size (px)</label> <input type="number" min="0" step="any" id="collage-cell" name="cell" value="600"></p><p><label for="collage-gap">Gap (px)</label> <input type="number" min="0" step="any" id="collage-gap" name="gap" value="10"></p><p><label for="collage-color">Background</label> <select id="collage-color" name="color"><option>white</option><option>black</option><option>red</option><option>blue</option></select></p></fieldset>
-<button type="button" class="run">Collage</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-join" class="view" data-tool="join" data-combine hidden>
-<h2>Join images</h2>
-<div class="drop"><label for="join-files">Pick, drop or paste images</label>
-<input type="file" id="join-files" accept="image/*" multiple></div>
-<ul class="inputs"></ul>
-<fieldset><legend>Options</legend><p><label for="join-direction">Direction</label> <select id="join-direction" name="direction"><option>side by side</option><option>stacked</option></select></p><p><label for="join-gap">Gap (px)</label> <input type="number" min="0" step="any" id="join-gap" name="gap" value="0"></p><p><label for="join-color">Gap colour</label> <select id="join-color" name="color"><option>white</option><option>black</option><option>red</option><option>blue</option></select></p></fieldset>
-<button type="button" class="run">Join images</button>
-<button type="button" class="cancel" hidden>Cancel</button>
-<button type="button" class="reset">Start over</button>
-<progress hidden></progress><p class="status" role="status"></p>
-<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
-</section><section id="view-sigmake" class="view" hidden><h2>Signature maker</h2>
-<p>Draw in the box, or type your name. To upload a signature, use Clean signature.</p>
-<canvas id="sig-pad" width="600" height="200" style="max-width:100%;border:1px solid;background:white;touch-action:none"></canvas>
-<p><label for="sig-text">Type instead</label> <input id="sig-text"></p>
-<p><label for="sig-color">Ink</label> <select id="sig-color"><option>black</option><option>blue</option></select></p>
-<p><label for="sig-width">Pen width (px)</label> <input type="number" id="sig-width" value="4"></p><button type="button" id="sig-save">Download PNG</button> <button type="button" id="sig-send">Set size and KB</button> <button type="button" id="sig-clear">Clear</button> <p id="sig-status" role="status"></p></section>
-<section id="view-meme" class="view" hidden><h2>Meme maker</h2>
-<p><label for="meme-files">Pick, drop or paste an image</label> <input type="file" id="meme-files" accept="image/*"></p><p id="meme-status" role="status"></p>
-<canvas id="meme-canvas" width="0" height="0" style="max-width:100%;touch-action:none"></canvas>
-<p><label for="meme-list">Text box</label> <select id="meme-list"></select> <button type="button" id="meme-add">Add text</button> <button type="button" id="meme-remove">Remove</button> </p>
-<p><label for="meme-text">Text</label> <input id="meme-text"></p>
-<p><label for="meme-size">Size (px)</label> <input type="number" id="meme-size" value=""></p><p><label for="meme-x">Across (%)</label> <input type="number" id="meme-x" value=""></p><p><label for="meme-y">Down (%)</label> <input type="number" id="meme-y" value=""></p><button type="button" id="meme-save">Download PNG</button> <button type="button" id="meme-send">Compress</button> </section><section id="view-background" class="view" hidden><h2>Remove or change background</h2>
-<p><label for="bg-files">Pick, drop or paste a photo</label> <input type="file" id="bg-files" accept="image/*"></p>
-<p id="bg-status" role="status">First use downloads about 16 MB. Your photo stays on this device.</p><button type="button" id="bg-cancel" hidden>Cancel</button>
-<p><label for="bg-fill">Background</label> <select id="bg-fill"><option>transparent</option><option>white</option><option>red</option><option>blue</option><option>custom</option><option>blur</option></select> <label for="bg-color">Custom colour</label> <input type="color" id="bg-color" value="#88aacc"></p>
-<p><label for="bg-brush">Brush</label> <select id="bg-brush"><option>erase</option><option>restore</option></select> <label for="bg-size">Size (px)</label> <input type="number" id="bg-size" value="40"></p>
-<p><label for="bg-x">Left (px)</label> <input type="number" id="bg-x"> <label for="bg-y">Top (px)</label> <input type="number" id="bg-y"> <button type="button" id="bg-dab">Brush at point</button></p>
-<canvas id="bg-canvas" width="0" height="0" style="max-width:100%;touch-action:none"></canvas>
-<p><button type="button" id="bg-save">Download PNG</button> <button type="button" id="bg-send">Make passport photo</button></p></section><section id="view-faces" class="view" hidden><h2>Blur faces</h2>
-<p><label for="face-file">Photo</label> <input type="file" id="face-file" accept="image/*"></p><p id="face-status" role="status"></p><button type="button" id="face-cancel" hidden>Cancel</button>
-<canvas id="face-canvas" width="0" height="0" style="max-width:100%;touch-action:none"></canvas>
-<ul id="face-list"></ul><p>Drag to add a box (number plates), or use numbers: <input id="face-box" aria-label="left,top,width,height" placeholder="left,top,width,height"> <button type="button" id="face-add">Add box</button></p>
-<p><button type="button" id="face-save">Download PNG</button></p></section><section id="view-handwriting" class="view" hidden><h2>Text to handwriting</h2>
-<p><label for="hw-text">Text</label><br><textarea id="hw-text" rows="8" cols="50"></textarea></p>
-<p><label for="hw-paper">Paper</label> <select id="hw-paper"><option>ruled</option><option>plain</option></select> <label for="hw-size">Size (px)</label> <input type="number" id="hw-size" value="42"> <label for="hw-ink">Ink</label> <input type="color" id="hw-ink" value="#1a237e"></p>
-<p><button type="button" id="hw-run">Make pages</button> <button type="button" id="hw-pdf">Continue to PDF</button></p><p id="hw-status" role="status"></p><div id="hw-pages"></div></section><section id="view-units" class="view" hidden><h2>Unit converter</h2><p><label for="unit-kb">KB</label> <input type="number" step="any" id="unit-kb" value=""></p><p><label for="unit-mb">MB</label> <input type="number" step="any" id="unit-mb" value=""></p><p><label for="unit-dpi">DPI</label> <input type="number" step="any" id="unit-dpi" value="300"></p><p><label for="unit-px">Pixels</label> <input type="number" step="any" id="unit-px" value=""></p><p><label for="unit-cm">cm</label> <input type="number" step="any" id="unit-cm" value=""></p><p><label for="unit-px2">Pixels</label> <input type="number" step="any" id="unit-px2" value=""></p><p><label for="unit-in">inch</label> <input type="number" step="any" id="unit-in" value=""></p></section></main>
-<script type="module" src="assets/js/app.js"></script><script type="module" src="assets/js/box.js"></script><script type="module" src="assets/js/make.js"></script><script type="module" src="assets/js/bg.js"></script><script type="module" src="assets/js/handwriting.js"></script><script type="module" src="assets/js/faces.js"></script></body></html>
+<!DOCTYPE html><html lang="en"><head><script>if(innerWidth<768)location.replace('pages/image_desk_home_mobile'+(matchMedia('(prefers-color-scheme: dark)').matches?'_dark':'')+'.html')</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Desk — Every image tool, right on your device</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'organize': '#D9480F',
+        'convert': '#1D63D8',
+        'edit': '#8B3FD1',
+        'secure': '#0B7D62',
+        'optimize': '#A86200',
+        'light-primary': '#4B3FD1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECEAFB',
+        'light-on-primary-container': '#241B7A',
+        'light-background': '#F5F5FA',
+        'light-on-background': '#23232E',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F5F5FA',
+        'light-surface-container': '#ECECF3',
+        'light-on-surface': '#23232E',
+        'light-on-surface-variant': '#5A5A6B',
+        'light-outline': '#DEDEE8',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#7A0008',
+        'light-success': '#157A48',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#D8F3E5',
+        'light-on-success-container': '#0B4628',
+        'light-warning': '#8C5000',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFE4C2',
+        'light-on-warning-container': '#4A2800',
+        'dark-primary': '#A89FFF',
+        'dark-on-primary': '#17123F',
+        'dark-primary-container': '#2D256B',
+        'dark-on-primary-container': '#ECEAFB',
+        'dark-background': '#121218',
+        'dark-on-background': '#ECECF3',
+        'dark-surface': '#1C1C25',
+        'dark-surface-container-low': '#17171F',
+        'dark-surface-container': '#252532',
+        'dark-on-surface': '#ECECF3',
+        'dark-on-surface-variant': '#B4B4C4',
+        'dark-outline': '#34343F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#7A0008',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#74D9A3',
+        'dark-on-success': '#07381F',
+        'dark-success-container': '#0F4D2E',
+        'dark-on-success-container': '#D8F3E5',
+        'dark-warning': '#FFB86B',
+        'dark-on-warning': '#4A2800',
+        'dark-warning-container': '#6B3D00',
+        'dark-on-warning-container': '#FFE4C2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'xxl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'heading': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'small': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['40px', { lineHeight: '1.15', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-mobile': ['28px', { lineHeight: '1.2', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'heading': ['24px', { lineHeight: '1.3', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title': ['17px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['14px', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline dark:border-dark-outline">
+      <div class="max-w-[1200px] mx-auto px-lg min-h-16 py-sm flex flex-wrap items-center justify-between gap-md">
+        <div class="flex flex-wrap items-center gap-lg">
+          <a href="#top" class="inline-flex items-center gap-sm min-h-[44px] rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span>
+            </span>
+            <span data-design-text-token="title" class="font-title text-title text-light-on-surface dark:text-dark-on-surface">Image Desk</span>
+          </a>
+
+          <nav aria-label="Primary" class="flex flex-wrap items-center gap-xs">
+            <a href="#group-compress" class="inline-flex items-center min-h-[44px] px-md rounded-sm font-title text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface dark:hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+              <span data-design-text-token="label-lg">Compress</span>
+            </a>
+            <a href="#group-resize" class="inline-flex items-center min-h-[44px] px-md rounded-sm font-title text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface dark:hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+              <span data-design-text-token="label-lg">Resize</span>
+            </a>
+            <a href="#group-exam" class="inline-flex items-center min-h-[44px] px-md rounded-sm font-title text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface dark:hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+              <span data-design-text-token="label-lg">Passport photo</span>
+            </a>
+            <a href="#group-convert" class="inline-flex items-center min-h-[44px] px-md rounded-sm font-title text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface dark:hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+              <span data-design-text-token="label-lg">Convert</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-sm">
+          <!-- All tools menu button -->
+          <div class="relative">
+            <button id="all-tools-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-expanded="false" aria-controls="all-tools-menu" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm rounded-sm bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container dark:bg-dark-surface-container-low dark:text-dark-on-surface dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">apps</span>
+              <span data-design-text-token="label-lg" class="font-title text-label-lg">All tools</span>
+            </button>
+          </div>
+
+          <!-- Engine status pill -->
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs min-h-[36px] px-md py-xs rounded-full bg-light-success-container text-light-on-success-container dark:bg-dark-success-container dark:text-dark-on-success-container">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Engine ready</span>
+          </span>
+
+          <!-- Light/Dark toggle -->
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Switch to dark mode" aria-pressed="false" class="inline-flex items-center justify-center w-11 h-11 rounded-sm bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container dark:bg-dark-surface-container-low dark:text-dark-on-surface dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+            <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- All Tools Mega-menu -->
+      <div id="all-tools-menu" hidden class="border-t border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container-low">
+        <div class="max-w-[1200px] mx-auto px-lg py-lg grid grid-cols-4 gap-lg">
+          <div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-sm">Compress &amp; Resize</p>
+            <ul class="space-y-xs">
+              <li><a href="#group-compress" class="font-body text-body text-light-on-surface dark:text-dark-on-surface hover:underline" data-design-text-token="body">Compress</a></li>
+              <li><a href="#group-compress" class="font-body text-body text-light-on-surface dark:text-dark-on-surface hover:underline" data-design-text-token="body">Increase size</a></li>
+              <li><a href="#group-compress" class="font-body text-body text-light-on-surface dark:text-dark-on-surface hover:underline" data-design-text-token="body">Bulk compress</a></li>
+              <li><a href="#group-resize" class="font-body text-body text-light-on-surface dark:text-dark-on-surface hover:underline" data-design-text-token="body">Resize &amp; Change DPI</a></li>
+            </ul>
+          </div>
+          <div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-sm">Exam and ID</p>
+            <ul class="space-y-xs">
+              <li><a href="#group-exam" class="font-body text-body text-light-on-surface dark:text-dark-on-surface hover:underline" data-design-text-token="body">Passport photo</a></li>
+              <li><a href="#group-exam" class="font-body text-body text-light-on-surface dark:text-dark-on-surface hover:underline" data-design-text-token="body">Print sheet</a></li>
+              <li><a href="#group-exam" class="font-body text-body text-light-on-surface dark:text-dark-on-surface hover:underline" data-design-text-token="body">Signature resize &amp; cleaner</a></li>
+              <li><a href="#group-exam" class="font-body text-body text-light-on-surface dark:text-dark-on-surface hover:underline" data-design-text-token="body">Name and date &amp; Photo + signature</a></li>
+            </ul>
+          </div>
+          <div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-sm">Edit &amp; Create</p>
+            <ul class="space-y-xs">
+              <li><a href="#group-edit" class="font-body text-body text-light-on-surface dark:text-dark-on-surface hover:underline" data-design-text-token="body">Crop, Rotate, Flip</a></li>
+              <li><a href="#group-edit" class="font-body text-body text-light-on-surface dark:text-dark-on-surface hover:underline" data-design-text-token="body">Photo editor &amp; Meme maker</a></li>
+              <li><a href="#group-create" class="font-body text-body text-light-on-surface dark:text-dark-on-surface hover:underline" data-design-text-token="body">Collage &amp; Join images</a></li>
+              <li><a href="#group-create" class="font-body text-body text-light-on-surface dark:text-dark-on-surface hover:underline" data-design-text-token="body">Text to handwriting &amp; LaTeX</a></li>
+            </ul>
+          </div>
+          <div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-sm">Convert &amp; AI</p>
+            <ul class="space-y-xs">
+              <li><a href="#group-convert" class="font-body text-body text-light-on-surface dark:text-dark-on-surface hover:underline" data-design-text-token="body">To JPG, From JPG, Animated GIF</a></li>
+              <li><a href="#group-convert" class="font-body text-body text-light-on-surface dark:text-dark-on-surface hover:underline" data-design-text-token="body">Image to PDF &amp; Unit converter</a></li>
+              <li><a href="#group-ai" class="font-body text-body text-light-on-surface dark:text-dark-on-surface hover:underline" data-design-text-token="body">Remove background &amp; Blur face</a></li>
+              <li><a href="#group-ai" class="font-body text-body text-light-on-surface dark:text-dark-on-surface hover:underline" data-design-text-token="body">Upscale, Enhance, Image to text</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 max-w-[1200px] w-full mx-auto px-lg py-xl space-y-xxl">
+
+      <!-- Compact Hero: Headline + Search on left, Drop area on right -->
+      <section aria-labelledby="hero-heading" class="grid grid-cols-12 gap-xl items-center">
+        <div class="col-span-7 space-y-md">
+          <div class="space-y-sm">
+            <h1 id="hero-heading" data-design-text-token="display" class="font-display text-display text-light-on-surface dark:text-dark-on-surface text-balance">
+              Every image tool, right on your device
+            </h1>
+            <p data-design-text-token="body" class="font-body text-body text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
+              Free. Your images never leave this browser.
+            </p>
+          </div>
+
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="return false;" class="relative flex items-center w-full max-w-lg min-h-[48px] rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline px-md gap-sm focus-within:outline focus-within:outline-2 focus-within:outline-light-primary dark:focus-within:outline-dark-primary">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">search</span>
+            <label for="tool-search" class="sr-only">Search image tools</label>
+            <input id="tool-search" type="search" aria-label="Search image tools" placeholder="Search tools (e.g. 50 KB, passport, crop, PDF)..." class="w-full min-h-[44px] bg-transparent border-0 p-0 font-body text-body text-light-on-surface placeholder:text-light-on-surface-variant dark:text-dark-on-surface dark:placeholder:text-dark-on-surface-variant focus:ring-0">
+            <kbd class="inline-flex items-center justify-center min-w-[24px] h-6 px-xs rounded-sm bg-light-surface-container text-light-on-surface-variant dark:bg-dark-surface-container dark:text-dark-on-surface-variant font-label text-label-sm shrink-0" aria-hidden="true">/</kbd>
+          </form>
+        </div>
+
+        <div class="col-span-5">
+          <label for="hero-file-input" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col items-center justify-center text-center p-lg min-h-[168px] rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline border-2 border-dashed border-light-outline dark:border-dark-outline cursor-pointer transition-colors duration-state-change ease-state-change focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-light-primary dark:focus-within:outline-dark-primary">
+            <input id="hero-file-input" type="file" accept="image/*" class="sr-only">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container mb-sm">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">upload_file</span>
+            </span>
+            <span data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">
+              Drop an image to see what you can do
+            </span>
+            <span data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant mt-xs">
+              JPG, PNG, WebP, GIF, or paste from clipboard
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Quick Tiles (4 columns) -->
+      <section aria-label="Quick tools" class="grid grid-cols-4 gap-md items-stretch">
+        <a href="#group-compress" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex items-center gap-md p-md h-full rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+          <span class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-sm bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">compress</span>
+          </span>
+          <div class="min-w-0">
+            <h2 data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Compress to KB</h2>
+            <p data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Hit an exact KB limit</p>
+          </div>
+        </a>
+
+        <a href="#group-resize" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex items-center gap-md p-md h-full rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+          <span class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-sm bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">aspect_ratio</span>
+          </span>
+          <div class="min-w-0">
+            <h2 data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Resize</h2>
+            <p data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Pixels, percent, cm, inch</p>
+          </div>
+        </a>
+
+        <a href="#group-exam" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex items-center gap-md p-md h-full rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+          <span class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-sm bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+          </span>
+          <div class="min-w-0">
+            <h2 data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Passport photo</h2>
+            <p data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Head guides &amp; exam specs</p>
+          </div>
+        </a>
+
+        <a href="#group-ai" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex items-center gap-md p-md h-full rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+          <span class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-sm bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_fix_high</span>
+          </span>
+          <div class="min-w-0">
+            <h2 data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Remove background</h2>
+            <p data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant text-balance">Transparent or solid fill</p>
+          </div>
+        </a>
+      </section>
+
+      <!-- Popular sizes row -->
+      <section aria-labelledby="popular-sizes-heading" class="flex flex-wrap items-center gap-sm">
+        <h2 id="popular-sizes-heading" data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant mr-xs">
+          Popular sizes
+        </h2>
+        <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary tabular-nums">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">20 KB</span>
+        </button>
+        <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary tabular-nums">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">50 KB</span>
+        </button>
+        <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary tabular-nums">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">100 KB</span>
+        </button>
+        <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary tabular-nums">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">200 KB</span>
+        </button>
+        <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary tabular-nums">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">35x45 mm</span>
+        </button>
+        <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary tabular-nums">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">2x2 inch</span>
+        </button>
+        <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary tabular-nums">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Signature 140x60</span>
+        </button>
+      </section>
+
+      <!-- Filter chips + Grouped Tool Cards -->
+      <section aria-labelledby="all-tools-heading" class="space-y-lg">
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <h2 id="all-tools-heading" data-design-text-token="heading" class="font-heading text-heading text-light-on-surface dark:text-dark-on-surface">
+            Tools
+          </h2>
+          <div role="group" aria-label="Filter tools by category" class="flex flex-wrap items-center gap-sm">
+            <button type="button" data-filter="all" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="filter-chip inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">All</span>
+            </button>
+            <button type="button" data-filter="compress" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface-variant hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Compress</span>
+            </button>
+            <button type="button" data-filter="resize" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface-variant hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Resize</span>
+            </button>
+            <button type="button" data-filter="exam" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface-variant hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Exam and ID</span>
+            </button>
+            <button type="button" data-filter="edit" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface-variant hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Edit</span>
+            </button>
+            <button type="button" data-filter="convert" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface-variant hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Convert</span>
+            </button>
+            <button type="button" data-filter="create" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface-variant hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Create</span>
+            </button>
+            <button type="button" data-filter="ai" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface-variant hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">AI</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="tool-groups" class="space-y-xl">
+
+          <!-- Group 1: Compress -->
+          <div id="group-compress" data-group="compress" class="tool-group space-y-md">
+            <h3 data-design-text-token="title" class="font-title text-title text-light-on-surface dark:text-dark-on-surface">Compress</h3>
+            <div class="grid grid-cols-4 gap-md items-stretch">
+              <a href="pages/compress_image_empty.html" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="compress kb mb target size">
+                <span class="material-symbols-outlined text-[20px] text-optimize mt-0.5 shrink-0" aria-hidden="true">compress</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Compress</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Target KB or MB size</div>
+                </div>
+              </a>
+              <a href="app.html#compress" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="increase size kb minimum">
+                <span class="material-symbols-outlined text-[20px] text-optimize mt-0.5 shrink-0" aria-hidden="true">expand</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Increase size</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Raise KB to meet form minimums</div>
+                </div>
+              </a>
+              <a href="pages/compress_image_bulk.html" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="bulk compress zip multiple">
+                <span class="material-symbols-outlined text-[20px] text-optimize mt-0.5 shrink-0" aria-hidden="true">folder_zip</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Bulk compress</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Batch shrink and download ZIP</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Group 2: Resize -->
+          <div id="group-resize" data-group="resize" class="tool-group space-y-md">
+            <h3 data-design-text-token="title" class="font-title text-title text-light-on-surface dark:text-dark-on-surface">Resize</h3>
+            <div class="grid grid-cols-4 gap-md items-stretch">
+              <a href="pages/resize_image.html" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="resize pixels percent cm mm inch">
+                <span class="material-symbols-outlined text-[20px] text-organize mt-0.5 shrink-0" aria-hidden="true">aspect_ratio</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Resize</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Pixels, percent, cm, mm, inch</div>
+                </div>
+              </a>
+              <a href="app.html#set_dpi" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="change dpi 300 print resolution">
+                <span class="material-symbols-outlined text-[20px] text-organize mt-0.5 shrink-0" aria-hidden="true">high_quality</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Change DPI</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Set 72, 150, 300, or 600 DPI</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Group 3: Exam and ID -->
+          <div id="group-exam" data-group="exam" class="tool-group space-y-md">
+            <h3 data-design-text-token="title" class="font-title text-title text-light-on-surface dark:text-dark-on-surface">Exam and ID</h3>
+            <div class="grid grid-cols-4 gap-md items-stretch">
+              <a href="pages/passport_photo.html" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="passport photo 35x45 2x2 visa id">
+                <span class="material-symbols-outlined text-[20px] text-secure mt-0.5 shrink-0" aria-hidden="true">badge</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Passport photo</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">35x45 mm, 2x2 inch, head guides</div>
+                </div>
+              </a>
+              <a href="pages/print_sheet.html" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="print sheet 4x6 a4 copies cut lines">
+                <span class="material-symbols-outlined text-[20px] text-secure mt-0.5 shrink-0" aria-hidden="true">grid_view</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Print sheet</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">4x6 inch and A4 with cut lines</div>
+                </div>
+              </a>
+              <a href="pages/signature_tool.html" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="signature resize 140x60 upsc gate">
+                <span class="material-symbols-outlined text-[20px] text-secure mt-0.5 shrink-0" aria-hidden="true">draw</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Signature resize</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">140x60 px and 10–20 KB presets</div>
+                </div>
+              </a>
+              <a href="pages/signature_tool.html" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="signature cleaner threshold transparent white">
+                <span class="material-symbols-outlined text-[20px] text-secure mt-0.5 shrink-0" aria-hidden="true">ink_eraser</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Signature cleaner</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Remove paper shadows cleanly</div>
+                </div>
+              </a>
+              <a href="app.html#sigmake" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="signature maker draw type">
+                <span class="material-symbols-outlined text-[20px] text-secure mt-0.5 shrink-0" aria-hidden="true">signature</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Signature maker</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Draw or type a crisp signature</div>
+                </div>
+              </a>
+              <a href="app.html#name_date" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="name and date on photo exam">
+                <span class="material-symbols-outlined text-[20px] text-secure mt-0.5 shrink-0" aria-hidden="true">calendar_today</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Name and date</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Add name and date strip on photo</div>
+                </div>
+              </a>
+              <a href="app.html#photo_signature" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="photo signature merge combine">
+                <span class="material-symbols-outlined text-[20px] text-secure mt-0.5 shrink-0" aria-hidden="true">view_agenda</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Photo + signature</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Merge photo and signature in one</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Group 4: Edit -->
+          <div id="group-edit" data-group="edit" class="tool-group space-y-md">
+            <h3 data-design-text-token="title" class="font-title text-title text-light-on-surface dark:text-dark-on-surface">Edit</h3>
+            <div class="grid grid-cols-4 gap-md items-stretch">
+              <a href="pages/crop_image.html" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="crop ratio 1:1 4:5 16:9">
+                <span class="material-symbols-outlined text-[20px] text-edit mt-0.5 shrink-0" aria-hidden="true">crop</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Crop</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Free or locked aspect ratios</div>
+                </div>
+              </a>
+              <a href="pages/rotate_and_flip.html" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="rotate bulk 90 angle">
+                <span class="material-symbols-outlined text-[20px] text-edit mt-0.5 shrink-0" aria-hidden="true">rotate_right</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Rotate</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Single or bulk orientation</div>
+                </div>
+              </a>
+              <a href="pages/rotate_and_flip.html" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="flip mirror horizontal vertical">
+                <span class="material-symbols-outlined text-[20px] text-edit mt-0.5 shrink-0" aria-hidden="true">flip</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Flip</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Mirror horizontally or vertically</div>
+                </div>
+              </a>
+              <a href="app.html#border" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="border frame margin">
+                <span class="material-symbols-outlined text-[20px] text-edit mt-0.5 shrink-0" aria-hidden="true">border_outer</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Border</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Add solid color frames</div>
+                </div>
+              </a>
+              <a href="app.html#text" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="add text caption label">
+                <span class="material-symbols-outlined text-[20px] text-edit mt-0.5 shrink-0" aria-hidden="true">title</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Add text</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Place labels and captions</div>
+                </div>
+              </a>
+              <a href="app.html#watermark" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="watermark stamp opacity">
+                <span class="material-symbols-outlined text-[20px] text-edit mt-0.5 shrink-0" aria-hidden="true">branding_watermark</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Watermark</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Stamp text or logo overlay</div>
+                </div>
+              </a>
+              <a href="pages/photo_editor.html" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="adjust brightness contrast saturation">
+                <span class="material-symbols-outlined text-[20px] text-edit mt-0.5 shrink-0" aria-hidden="true">tune</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Adjust</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Brightness and contrast</div>
+                </div>
+              </a>
+              <a href="app.html#blur_area" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="blur area redact censor">
+                <span class="material-symbols-outlined text-[20px] text-edit mt-0.5 shrink-0" aria-hidden="true">blur_on</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Blur area</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Hide sensitive regions</div>
+                </div>
+              </a>
+              <a href="pages/photo_editor.html" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="photo editor layers filters shapes">
+                <span class="material-symbols-outlined text-[20px] text-edit mt-0.5 shrink-0" aria-hidden="true">photo_filter</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Photo editor</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Layers, filters, and shapes</div>
+                </div>
+              </a>
+              <a href="pages/meme_maker.html" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="meme maker top bottom text">
+                <span class="material-symbols-outlined text-[20px] text-edit mt-0.5 shrink-0" aria-hidden="true">sentiment_satisfied</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Meme maker</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Templates and outlined text</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Group 5: Convert -->
+          <div id="group-convert" data-group="convert" class="tool-group space-y-md">
+            <h3 data-design-text-token="title" class="font-title text-title text-light-on-surface dark:text-dark-on-surface">Convert</h3>
+            <div class="grid grid-cols-4 gap-md items-stretch">
+              <a href="app.html#to_jpg" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="to jpg png webp jpeg">
+                <span class="material-symbols-outlined text-[20px] text-convert mt-0.5 shrink-0" aria-hidden="true">transform</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">To JPG</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">PNG, WebP, or GIF to JPG</div>
+                </div>
+              </a>
+              <a href="app.html#convert" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="from jpg png gif webp">
+                <span class="material-symbols-outlined text-[20px] text-convert mt-0.5 shrink-0" aria-hidden="true">swap_horiz</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">From JPG</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Save as PNG, WebP, or GIF</div>
+                </div>
+              </a>
+              <a href="app.html#gif" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="animated gif frames loop">
+                <span class="material-symbols-outlined text-[20px] text-convert mt-0.5 shrink-0" aria-hidden="true">gif_box</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Animated GIF</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Combine frames into a GIF</div>
+                </div>
+              </a>
+              <a href="app.html#pdf" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="image to pdf document">
+                <span class="material-symbols-outlined text-[20px] text-convert mt-0.5 shrink-0" aria-hidden="true">picture_as_pdf</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Image to PDF</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Pack one or more images to PDF</div>
+                </div>
+              </a>
+              <a href="app.html#units" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="unit converter kb mb pixel cm inch">
+                <span class="material-symbols-outlined text-[20px] text-convert mt-0.5 shrink-0" aria-hidden="true">straighten</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Unit converter</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">KB/MB and pixel/cm math</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Group 6: Create -->
+          <div id="group-create" data-group="create" class="tool-group space-y-md">
+            <h3 data-design-text-token="title" class="font-title text-title text-light-on-surface dark:text-dark-on-surface">Create</h3>
+            <div class="grid grid-cols-4 gap-md items-stretch">
+              <a href="pages/collage_maker.html" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="collage grid layout">
+                <span class="material-symbols-outlined text-[20px] text-edit mt-0.5 shrink-0" aria-hidden="true">dashboard</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Collage</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Multi-cell layouts and spacing</div>
+                </div>
+              </a>
+              <a href="app.html#join" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="join images stitch vertical horizontal">
+                <span class="material-symbols-outlined text-[20px] text-edit mt-0.5 shrink-0" aria-hidden="true">view_column</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Join images</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Stitch side-by-side or stacked</div>
+                </div>
+              </a>
+              <a href="app.html#handwriting" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="text to handwriting notes paper">
+                <span class="material-symbols-outlined text-[20px] text-edit mt-0.5 shrink-0" aria-hidden="true">stylus_note</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Text to handwriting</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Render notes on ruled pages</div>
+                </div>
+              </a>
+              <a href="#latex-to-image" class="tool-card flex items-start gap-md p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="latex to image math equation">
+                <span class="material-symbols-outlined text-[20px] text-edit mt-0.5 shrink-0" aria-hidden="true">functions</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">LaTeX to image</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Export equations as PNG</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Group 7: AI -->
+          <div id="group-ai" data-group="ai" class="tool-group space-y-md">
+            <div class="flex items-center gap-sm">
+              <h3 data-design-text-token="title" class="font-title text-title text-light-on-surface dark:text-dark-on-surface">AI</h3>
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-warning-container text-light-on-warning-container dark:bg-dark-warning-container dark:text-dark-on-warning-container">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">download</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Downloads a model</span>
+              </span>
+            </div>
+            <div class="grid grid-cols-4 gap-md items-stretch">
+              <a href="pages/remove_background.html" class="tool-card flex flex-col justify-between gap-sm p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="remove background transparent cutout ai">
+                <div class="flex items-start gap-md">
+                  <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary mt-0.5 shrink-0" aria-hidden="true">auto_fix_high</span>
+                  <div class="min-w-0">
+                    <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Remove background</div>
+                    <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Transparent or solid backdrop</div>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-xs self-start px-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant dark:bg-dark-surface-container dark:text-dark-on-surface-variant">
+                  <span class="material-symbols-outlined text-[12px]" aria-hidden="true">download</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Downloads a model</span>
+                </span>
+              </a>
+              <a href="#blur-background" class="tool-card flex flex-col justify-between gap-sm p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="blur background portrait depth ai">
+                <div class="flex items-start gap-md">
+                  <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary mt-0.5 shrink-0" aria-hidden="true">lens_blur</span>
+                  <div class="min-w-0">
+                    <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Blur background</div>
+                    <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Soften backdrop behind subject</div>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-xs self-start px-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant dark:bg-dark-surface-container dark:text-dark-on-surface-variant">
+                  <span class="material-symbols-outlined text-[12px]" aria-hidden="true">download</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Downloads a model</span>
+                </span>
+              </a>
+              <a href="pages/blur_face.html" class="tool-card flex flex-col justify-between gap-sm p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="blur face privacy pixelate detect ai">
+                <div class="flex items-start gap-md">
+                  <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary mt-0.5 shrink-0" aria-hidden="true">face_retouching_off</span>
+                  <div class="min-w-0">
+                    <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Blur face</div>
+                    <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Detect and blur or pixelate faces</div>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-xs self-start px-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant dark:bg-dark-surface-container dark:text-dark-on-surface-variant">
+                  <span class="material-symbols-outlined text-[12px]" aria-hidden="true">download</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Downloads a model</span>
+                </span>
+              </a>
+              <a href="#upscale" class="tool-card flex flex-col justify-between gap-sm p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="upscale super resolution 2x 4x ai">
+                <div class="flex items-start gap-md">
+                  <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary mt-0.5 shrink-0" aria-hidden="true">zoom_out_map</span>
+                  <div class="min-w-0">
+                    <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Upscale</div>
+                    <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Enlarge low-res images cleanly</div>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-xs self-start px-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant dark:bg-dark-surface-container dark:text-dark-on-surface-variant">
+                  <span class="material-symbols-outlined text-[12px]" aria-hidden="true">download</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Downloads a model</span>
+                </span>
+              </a>
+              <a href="app.html#enhance" class="tool-card flex flex-col justify-between gap-sm p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="enhance denoise sharpen ai">
+                <div class="flex items-start gap-md">
+                  <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary mt-0.5 shrink-0" aria-hidden="true">auto_awesome</span>
+                  <div class="min-w-0">
+                    <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Enhance</div>
+                    <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Clean grain and sharpen details</div>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-xs self-start px-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant dark:bg-dark-surface-container dark:text-dark-on-surface-variant">
+                  <span class="material-symbols-outlined text-[12px]" aria-hidden="true">download</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Downloads a model</span>
+                </span>
+              </a>
+              <a href="app.html#ocr" class="tool-card flex flex-col justify-between gap-sm p-md rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-search="image to text ocr extract copy ai">
+                <div class="flex items-start gap-md">
+                  <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary mt-0.5 shrink-0" aria-hidden="true">document_scanner</span>
+                  <div class="min-w-0">
+                    <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Image to text</div>
+                    <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Extract text locally with OCR</div>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-xs self-start px-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant dark:bg-dark-surface-container dark:text-dark-on-surface-variant">
+                  <span class="material-symbols-outlined text-[12px]" aria-hidden="true">download</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Downloads a model</span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <p id="no-tools-message" hidden data-design-text-token="body" class="font-body text-body text-light-on-surface-variant dark:text-dark-on-surface-variant py-lg">
+          No tools match your search. Try &#34;KB&#34;, &#34;passport&#34;, or &#34;PDF&#34;.
+        </p>
+      </section>
+
+      <!-- Slim workflow strip -->
+      <section aria-label="How it works" class="rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline px-lg py-md flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">1. Choose image</span>
+        </div>
+        <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">arrow_forward</span>
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">2. Adjust</span>
+        </div>
+        <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">arrow_forward</span>
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">download</span>
+          <span data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">3. Download</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface">
+      <div class="max-w-[1200px] mx-auto px-lg py-lg flex items-center justify-between gap-md">
+        <p data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Image Desk — Static browser toolbox.
+        </p>
+        <nav aria-label="Footer" class="flex items-center gap-lg">
+          <a href="#source-code" class="inline-flex items-center min-h-[44px] font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-design-text-token="label-sm">Source code</a>
+          <a href="#docs" class="inline-flex items-center min-h-[44px] font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-design-text-token="label-sm">Docs</a>
+          <a href="#privacy" class="inline-flex items-center min-h-[44px] font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary" data-design-text-token="label-sm">Privacy</a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const allToolsBtn = document.getElementById('all-tools-btn');
+      const allToolsMenu = document.getElementById('all-tools-menu');
+      const searchInput = document.getElementById('tool-search');
+      const filterChips = document.querySelectorAll('.filter-chip');
+      const toolGroups = document.querySelectorAll('.tool-group');
+      const noToolsMessage = document.getElementById('no-tools-message');
+
+      function applyTheme(isDark) {
+        root.classList.toggle('dark', isDark);
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+        themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      }
+
+      themeToggle.addEventListener('click', function () {
+        const isDark = !root.classList.contains('dark');
+        applyTheme(isDark);
+        try { localStorage.setItem('imagedesk-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+
+      allToolsBtn.addEventListener('click', function () {
+        const expanded = allToolsBtn.getAttribute('aria-expanded') === 'true';
+        allToolsBtn.setAttribute('aria-expanded', String(!expanded));
+        allToolsMenu.hidden = expanded;
+      });
+
+      let activeFilter = 'all';
+
+      function filterTools() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        let visibleGroups = 0;
+
+        toolGroups.forEach(function (group) {
+          const groupKey = group.getAttribute('data-group');
+          const matchesGroup = activeFilter === 'all' || activeFilter === groupKey;
+          if (!matchesGroup) {
+            group.hidden = true;
+            return;
+          }
+
+          let visibleCards = 0;
+          group.querySelectorAll('.tool-card').forEach(function (card) {
+            const text = (card.textContent + ' ' + (card.getAttribute('data-search') || '')).toLowerCase();
+            const show = !query || text.includes(query);
+            card.hidden = !show;
+            if (show) visibleCards += 1;
+          });
+
+          group.hidden = visibleCards === 0;
+          if (visibleCards > 0) visibleGroups += 1;
+        });
+
+        noToolsMessage.hidden = visibleGroups > 0;
+      }
+
+      filterChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeFilter = chip.getAttribute('data-filter');
+          filterChips.forEach(function (c) {
+            const selected = c === chip;
+            c.setAttribute('aria-pressed', String(selected));
+            c.classList.toggle('bg-light-primary', selected);
+            c.classList.toggle('text-light-on-primary', selected);
+            c.classList.toggle('dark:bg-dark-primary', selected);
+            c.classList.toggle('dark:text-dark-on-primary', selected);
+            c.classList.toggle('bg-light-surface', !selected);
+            c.classList.toggle('border', !selected);
+            c.classList.toggle('border-light-outline', !selected);
+            c.classList.toggle('text-light-on-surface-variant', !selected);
+            c.classList.toggle('dark:bg-dark-surface', !selected);
+            c.classList.toggle('dark:border-dark-outline', !selected);
+            c.classList.toggle('dark:text-dark-on-surface-variant', !selected);
+          });
+          filterTools();
+        });
+      });
+
+      searchInput.addEventListener('input', filterTools);
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === '/' && document.activeElement !== searchInput && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+          event.preventDefault();
+          searchInput.focus();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

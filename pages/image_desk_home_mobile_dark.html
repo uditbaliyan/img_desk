@@ -1,0 +1,249 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Desk — Home (Mobile Dark)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'organize': '#D9480F',
+        'convert': '#1D63D8',
+        'edit': '#8B3FD1',
+        'secure': '#0B7D62',
+        'optimize': '#A86200',
+        'light-primary': '#4B3FD1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECEAFB',
+        'light-on-primary-container': '#241B7A',
+        'light-background': '#F5F5FA',
+        'light-on-background': '#23232E',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F5F5FA',
+        'light-surface-container': '#ECECF3',
+        'light-on-surface': '#23232E',
+        'light-on-surface-variant': '#5A5A6B',
+        'light-outline': '#DEDEE8',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#7A0008',
+        'light-success': '#157A48',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#D8F3E5',
+        'light-on-success-container': '#0B4628',
+        'light-warning': '#8C5000',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFE4C2',
+        'light-on-warning-container': '#4A2800',
+        'dark-primary': '#A89FFF',
+        'dark-on-primary': '#17123F',
+        'dark-primary-container': '#2D256B',
+        'dark-on-primary-container': '#ECEAFB',
+        'dark-background': '#121218',
+        'dark-on-background': '#ECECF3',
+        'dark-surface': '#1C1C25',
+        'dark-surface-container-low': '#17171F',
+        'dark-surface-container': '#252532',
+        'dark-on-surface': '#ECECF3',
+        'dark-on-surface-variant': '#B4B4C4',
+        'dark-outline': '#34343F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#7A0008',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#74D9A3',
+        'dark-on-success': '#07381F',
+        'dark-success-container': '#0F4D2E',
+        'dark-on-success-container': '#D8F3E5',
+        'dark-warning': '#FFB86B',
+        'dark-on-warning': '#4A2800',
+        'dark-warning-container': '#6B3D00',
+        'dark-on-warning-container': '#FFE4C2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'xxl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'heading': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'small': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['40px', { lineHeight: '1.15', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-mobile': ['28px', { lineHeight: '1.2', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'heading': ['24px', { lineHeight: '1.3', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title': ['17px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['14px', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Mobile Header (Dark) -->
+    <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline">
+      <div class="px-md min-h-14 py-xs flex items-center justify-between gap-sm">
+        <a href="#top" class="inline-flex items-center gap-sm min-h-[44px]">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-dark-primary text-dark-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_library</span>
+          </span>
+          <span data-design-text-token="title" class="font-title text-title text-dark-on-surface">Image Desk</span>
+        </a>
+
+        <div class="flex items-center gap-xs">
+          <span role="status" class="inline-flex items-center gap-xs min-h-[32px] px-sm rounded-full bg-dark-success-container text-dark-on-success-container border border-dark-outline font-label text-label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+            <span>Ready</span>
+          </span>
+          <button type="button" aria-label="Switch to light mode" class="inline-flex items-center justify-center w-11 h-11 rounded-sm bg-dark-surface-container-low text-dark-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">light_mode</span>
+          </button>
+          <button type="button" aria-label="All tools menu" class="inline-flex items-center justify-center w-11 h-11 rounded-sm bg-dark-surface-container-low text-dark-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 px-md py-lg space-y-lg">
+
+      <!-- Hero -->
+      <section class="space-y-md">
+        <div class="space-y-xs">
+          <h1 data-design-text-token="display-mobile" class="font-display text-display-mobile text-dark-on-surface">
+            Every image tool, right on your device
+          </h1>
+          <p data-design-text-token="body" class="font-body text-body text-dark-on-surface-variant">
+            Free. Your images never leave this browser.
+          </p>
+        </div>
+
+        <label class="flex items-center gap-sm min-h-[44px] px-md rounded-full bg-dark-surface border border-dark-outline">
+          <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search 30+ tools…" class="flex-1 bg-transparent border-none p-0 font-body text-body text-dark-on-surface placeholder:text-dark-on-surface-variant focus:ring-0">
+        </label>
+
+        <div class="rounded-md bg-dark-surface border-2 border-dashed border-dark-outline p-md text-center space-y-xs">
+          <span class="material-symbols-outlined text-[24px] text-dark-primary" aria-hidden="true">upload_file</span>
+          <p class="font-title text-label-lg text-dark-on-surface">Drop an image to see what you can do</p>
+          <p class="font-small text-small text-dark-on-surface-variant">JPG, PNG, WebP, GIF · Stays on device</p>
+        </div>
+      </section>
+
+      <!-- Quick Tiles -->
+      <section aria-label="Quick tools" class="grid grid-cols-2 gap-sm">
+        <a href="../pages/compress_image_mobile.html" class="rounded-md bg-dark-surface border border-dark-outline p-md space-y-xs">
+          <span class="material-symbols-outlined text-[22px] text-optimize" aria-hidden="true">compress</span>
+          <p class="font-title text-label-lg text-dark-on-surface">Compress to KB</p>
+        </a>
+        <a href="../pages/resize_image.html" class="rounded-md bg-dark-surface border border-dark-outline p-md space-y-xs">
+          <span class="material-symbols-outlined text-[22px] text-organize" aria-hidden="true">aspect_ratio</span>
+          <p class="font-title text-label-lg text-dark-on-surface">Resize</p>
+        </a>
+        <a href="../pages/passport_photo.html" class="rounded-md bg-dark-surface border border-dark-outline p-md space-y-xs">
+          <span class="material-symbols-outlined text-[22px] text-secure" aria-hidden="true">badge</span>
+          <p class="font-title text-label-lg text-dark-on-surface">Passport photo</p>
+        </a>
+        <a href="../pages/remove_background.html" class="rounded-md bg-dark-surface border border-dark-outline p-md space-y-xs">
+          <span class="material-symbols-outlined text-[22px] text-edit" aria-hidden="true">auto_fix_high</span>
+          <p class="font-title text-label-lg text-dark-on-surface">Remove bg</p>
+        </a>
+      </section>
+
+      <!-- Popular sizes -->
+      <section class="space-y-xs">
+        <h2 class="font-title text-title text-dark-on-surface">Popular sizes</h2>
+        <div class="flex flex-wrap gap-xs">
+          <span class="inline-flex items-center min-h-[36px] px-md rounded-full bg-dark-surface border border-dark-outline font-label text-label-sm tabular-nums">20 KB</span>
+          <span class="inline-flex items-center min-h-[36px] px-md rounded-full bg-dark-surface border border-dark-outline font-label text-label-sm tabular-nums">50 KB</span>
+          <span class="inline-flex items-center min-h-[36px] px-md rounded-full bg-dark-surface border border-dark-outline font-label text-label-sm tabular-nums">100 KB</span>
+          <span class="inline-flex items-center min-h-[36px] px-md rounded-full bg-dark-surface border border-dark-outline font-label text-label-sm tabular-nums">35x45 mm</span>
+          <span class="inline-flex items-center min-h-[36px] px-md rounded-full bg-dark-surface border border-dark-outline font-label text-label-sm tabular-nums">2x2 inch</span>
+        </div>
+      </section>
+
+      <!-- Grouped tool cards (1 column) -->
+      <section class="space-y-sm">
+        <h2 class="font-title text-title text-dark-on-surface">Compress</h2>
+        <div class="space-y-xs">
+          <a href="../pages/compress_image_mobile.html" class="block rounded-md bg-dark-surface border border-dark-outline p-md">
+            <p class="font-title text-label-lg text-dark-on-surface">Compress</p>
+            <p class="font-small text-small text-dark-on-surface-variant">Shrink to an exact KB or MB target.</p>
+          </a>
+          <a href="../app.html#compress" class="block rounded-md bg-dark-surface border border-dark-outline p-md">
+            <p class="font-title text-label-lg text-dark-on-surface">Increase size</p>
+            <p class="font-small text-small text-dark-on-surface-variant">Raise KB to meet minimum upload limits.</p>
+          </a>
+          <a href="../pages/compress_image_bulk.html" class="block rounded-md bg-dark-surface border border-dark-outline p-md">
+            <p class="font-title text-label-lg text-dark-on-surface">Bulk compress</p>
+            <p class="font-small text-small text-dark-on-surface-variant">Compress multiple images and export ZIP.</p>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-dark-outline bg-dark-surface px-md py-lg space-y-sm">
+      <p class="font-small text-small text-dark-on-surface-variant">Choose image, Adjust, Download.</p>
+      <nav aria-label="Footer" class="flex items-center gap-lg">
+        <a href="#source-code" class="inline-flex items-center min-h-[44px] font-label text-label-sm text-dark-on-surface-variant">Source code</a>
+        <a href="#docs" class="inline-flex items-center min-h-[44px] font-label text-label-sm text-dark-on-surface-variant">Docs</a>
+        <a href="#privacy" class="inline-flex items-center min-h-[44px] font-label text-label-sm text-dark-on-surface-variant">Privacy</a>
+      </nav>
+    </footer>
+
+  </div>
+
+
+</body></html>

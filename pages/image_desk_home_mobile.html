@@ -1,0 +1,571 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Desk — Every image tool, right on your device</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'organize': '#D9480F',
+        'convert': '#1D63D8',
+        'edit': '#8B3FD1',
+        'secure': '#0B7D62',
+        'optimize': '#A86200',
+        'light-primary': '#4B3FD1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECEAFB',
+        'light-on-primary-container': '#241B7A',
+        'light-background': '#F5F5FA',
+        'light-on-background': '#23232E',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F5F5FA',
+        'light-surface-container': '#ECECF3',
+        'light-on-surface': '#23232E',
+        'light-on-surface-variant': '#5A5A6B',
+        'light-outline': '#DEDEE8',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#7A0008',
+        'light-success': '#157A48',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#D8F3E5',
+        'light-on-success-container': '#0B4628',
+        'light-warning': '#8C5000',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFE4C2',
+        'light-on-warning-container': '#4A2800',
+        'dark-primary': '#A89FFF',
+        'dark-on-primary': '#17123F',
+        'dark-primary-container': '#2D256B',
+        'dark-on-primary-container': '#ECEAFB',
+        'dark-background': '#121218',
+        'dark-on-background': '#ECECF3',
+        'dark-surface': '#1C1C25',
+        'dark-surface-container-low': '#17171F',
+        'dark-surface-container': '#252532',
+        'dark-on-surface': '#ECECF3',
+        'dark-on-surface-variant': '#B4B4C4',
+        'dark-outline': '#34343F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#7A0008',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#74D9A3',
+        'dark-on-success': '#07381F',
+        'dark-success-container': '#0F4D2E',
+        'dark-on-success-container': '#D8F3E5',
+        'dark-warning': '#FFB86B',
+        'dark-on-warning': '#4A2800',
+        'dark-warning-container': '#6B3D00',
+        'dark-on-warning-container': '#FFE4C2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'xxl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'heading': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'small': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['40px', { lineHeight: '1.15', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-mobile': ['28px', { lineHeight: '1.2', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'heading': ['24px', { lineHeight: '1.3', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title': ['17px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['14px', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Mobile Header -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline dark:border-dark-outline">
+      <div class="px-md h-16 flex items-center justify-between gap-sm">
+        <a href="#top" class="inline-flex items-center gap-sm min-h-[44px] rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span>
+          </span>
+          <span data-design-text-token="title" class="font-title text-title text-light-on-surface dark:text-dark-on-surface">Image Desk</span>
+        </a>
+
+        <div class="flex items-center gap-xs">
+          <!-- Engine status pill -->
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-1.5 rounded-full bg-light-success-container text-light-on-success-container dark:bg-dark-success-container dark:text-dark-on-success-container">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Ready</span>
+          </span>
+
+          <!-- Light/Dark toggle -->
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Switch to dark mode" aria-pressed="false" class="inline-flex items-center justify-center w-11 h-11 rounded-sm bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container dark:bg-dark-surface-container-low dark:text-dark-on-surface dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+            <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <!-- All tools menu button -->
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="All tools menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="inline-flex items-center justify-center w-11 h-11 rounded-sm bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container dark:bg-dark-surface-container-low dark:text-dark-on-surface dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Quick Links Bar -->
+      <nav aria-label="Primary" class="px-md pb-sm flex items-center gap-xs overflow-x-auto">
+        <a href="../index.html#group-compress" class="inline-flex items-center min-h-[44px] px-md rounded-full bg-light-surface-container-low text-light-on-surface dark:bg-dark-surface-container-low dark:text-dark-on-surface font-label text-label-sm shrink-0">
+          <span data-design-text-token="label-sm">Compress</span>
+        </a>
+        <a href="../index.html#group-resize" class="inline-flex items-center min-h-[44px] px-md rounded-full bg-light-surface-container-low text-light-on-surface dark:bg-dark-surface-container-low dark:text-dark-on-surface font-label text-label-sm shrink-0">
+          <span data-design-text-token="label-sm">Resize</span>
+        </a>
+        <a href="../index.html#group-exam" class="inline-flex items-center min-h-[44px] px-md rounded-full bg-light-surface-container-low text-light-on-surface dark:bg-dark-surface-container-low dark:text-dark-on-surface font-label text-label-sm shrink-0">
+          <span data-design-text-token="label-sm">Passport photo</span>
+        </a>
+        <a href="../index.html#group-convert" class="inline-flex items-center min-h-[44px] px-md rounded-full bg-light-surface-container-low text-light-on-surface dark:bg-dark-surface-container-low dark:text-dark-on-surface font-label text-label-sm shrink-0">
+          <span data-design-text-token="label-sm">Convert</span>
+        </a>
+      </nav>
+
+      <!-- Mobile All tools drawer -->
+      <div id="mobile-nav-drawer" hidden class="border-t border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container-low px-md py-md space-y-sm">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">All tool groups</p>
+        <div class="grid grid-cols-2 gap-xs">
+          <a href="../index.html#group-compress" class="inline-flex items-center min-h-[44px] px-sm rounded-sm bg-light-surface-container text-light-on-surface dark:bg-dark-surface-container dark:text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">Compress</a>
+          <a href="../index.html#group-resize" class="inline-flex items-center min-h-[44px] px-sm rounded-sm bg-light-surface-container text-light-on-surface dark:bg-dark-surface-container dark:text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">Resize</a>
+          <a href="../index.html#group-exam" class="inline-flex items-center min-h-[44px] px-sm rounded-sm bg-light-surface-container text-light-on-surface dark:bg-dark-surface-container dark:text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">Exam and ID</a>
+          <a href="../index.html#group-edit" class="inline-flex items-center min-h-[44px] px-sm rounded-sm bg-light-surface-container text-light-on-surface dark:bg-dark-surface-container dark:text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">Edit</a>
+          <a href="../index.html#group-convert" class="inline-flex items-center min-h-[44px] px-sm rounded-sm bg-light-surface-container text-light-on-surface dark:bg-dark-surface-container dark:text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">Convert</a>
+          <a href="../index.html#group-create" class="inline-flex items-center min-h-[44px] px-sm rounded-sm bg-light-surface-container text-light-on-surface dark:bg-dark-surface-container dark:text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">Create</a>
+          <a href="../index.html#group-ai" class="inline-flex items-center min-h-[44px] px-sm rounded-sm bg-light-surface-container text-light-on-surface dark:bg-dark-surface-container dark:text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">AI tools</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 w-full px-md py-lg space-y-xl">
+
+      <!-- Compact Hero -->
+      <section aria-labelledby="hero-heading-mobile" class="space-y-md">
+        <div class="space-y-xs">
+          <h1 id="hero-heading-mobile" data-design-text-token="display-mobile" class="font-display text-display-mobile text-light-on-surface dark:text-dark-on-surface text-balance">
+            Every image tool, right on your device
+          </h1>
+          <p data-design-text-token="body" class="font-body text-body text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            Free. Your images never leave this browser.
+          </p>
+        </div>
+
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="return false;" class="relative flex items-center w-full min-h-[48px] rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline px-md gap-sm focus-within:outline focus-within:outline-2 focus-within:outline-light-primary dark:focus-within:outline-dark-primary">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">search</span>
+          <label for="tool-search-mobile" class="sr-only">Search image tools</label>
+          <input id="tool-search-mobile" type="search" aria-label="Search image tools" placeholder="Search tools (e.g. 50 KB, passport)..." class="w-full min-h-[44px] bg-transparent border-0 p-0 font-body text-body text-light-on-surface placeholder:text-light-on-surface-variant dark:text-dark-on-surface dark:placeholder:text-dark-on-surface-variant focus:ring-0">
+          <kbd class="inline-flex items-center justify-center min-w-[24px] h-6 px-xs rounded-sm bg-light-surface-container text-light-on-surface-variant dark:bg-dark-surface-container dark:text-dark-on-surface-variant font-label text-label-sm shrink-0" aria-hidden="true">/</kbd>
+        </form>
+
+        <label for="hero-file-input-mobile" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex items-center gap-md p-md min-h-[84px] rounded-md bg-light-surface hover:bg-light-surface-container border border-light-outline dark:bg-dark-surface dark:hover:bg-dark-surface-container dark:border-dark-outline border-2 border-dashed border-light-outline dark:border-dark-outline cursor-pointer transition-colors duration-state-change ease-state-change">
+          <input id="hero-file-input-mobile" type="file" accept="image/*" class="sr-only">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">upload_file</span>
+          </span>
+          <div class="min-w-0">
+            <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Drop an image to see what you can do</div>
+            <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Tap to choose from device</div>
+          </div>
+        </label>
+      </section>
+
+      <!-- Quick Tiles (2x2 on mobile for thumb reach) -->
+      <section aria-label="Quick tools" class="grid grid-cols-2 gap-sm items-stretch">
+        <a href="../index.html#group-compress" class="flex flex-col gap-sm p-md rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compress</span>
+          </span>
+          <span data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Compress to KB</span>
+        </a>
+        <a href="../index.html#group-resize" class="flex flex-col gap-sm p-md rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">aspect_ratio</span>
+          </span>
+          <span data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Resize</span>
+        </a>
+        <a href="../index.html#group-exam" class="flex flex-col gap-sm p-md rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+          </span>
+          <span data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Passport photo</span>
+        </a>
+        <a href="../index.html#group-ai" class="flex flex-col gap-sm p-md rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_fix_high</span>
+          </span>
+          <span data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Remove background</span>
+        </a>
+      </section>
+
+      <!-- Popular sizes -->
+      <section aria-labelledby="popular-sizes-mobile" class="space-y-sm">
+        <h2 id="popular-sizes-mobile" data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Popular sizes
+        </h2>
+        <div class="flex flex-wrap gap-sm">
+          <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface dark:border-dark-outline tabular-nums"><span data-design-text-token="label-sm" class="font-label text-label-sm">20 KB</span></button>
+          <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface dark:border-dark-outline tabular-nums"><span data-design-text-token="label-sm" class="font-label text-label-sm">50 KB</span></button>
+          <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface dark:border-dark-outline tabular-nums"><span data-design-text-token="label-sm" class="font-label text-label-sm">100 KB</span></button>
+          <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface dark:border-dark-outline tabular-nums"><span data-design-text-token="label-sm" class="font-label text-label-sm">200 KB</span></button>
+          <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface dark:border-dark-outline tabular-nums"><span data-design-text-token="label-sm" class="font-label text-label-sm">35x45 mm</span></button>
+          <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface dark:border-dark-outline tabular-nums"><span data-design-text-token="label-sm" class="font-label text-label-sm">2x2 inch</span></button>
+          <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface dark:border-dark-outline tabular-nums"><span data-design-text-token="label-sm" class="font-label text-label-sm">Signature 140x60</span></button>
+        </div>
+      </section>
+
+      <!-- Filter chips + 1-column Tool Groups -->
+      <section aria-labelledby="tools-heading-mobile" class="space-y-md">
+        <h2 id="tools-heading-mobile" data-design-text-token="heading" class="font-heading text-heading text-light-on-surface dark:text-dark-on-surface">
+          Tools
+        </h2>
+
+        <div role="group" aria-label="Filter tools by category" class="flex items-center gap-xs overflow-x-auto pb-xs">
+          <button type="button" data-filter="all" aria-pressed="true" class="filter-chip inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary shrink-0"><span data-design-text-token="label-sm" class="font-label text-label-sm">All</span></button>
+          <button type="button" data-filter="compress" aria-pressed="false" class="filter-chip inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface-variant dark:border-dark-outline shrink-0"><span data-design-text-token="label-sm" class="font-label text-label-sm">Compress</span></button>
+          <button type="button" data-filter="resize" aria-pressed="false" class="filter-chip inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface-variant dark:border-dark-outline shrink-0"><span data-design-text-token="label-sm" class="font-label text-label-sm">Resize</span></button>
+          <button type="button" data-filter="exam" aria-pressed="false" class="filter-chip inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface-variant dark:border-dark-outline shrink-0"><span data-design-text-token="label-sm" class="font-label text-label-sm">Exam and ID</span></button>
+          <button type="button" data-filter="edit" aria-pressed="false" class="filter-chip inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface-variant dark:border-dark-outline shrink-0"><span data-design-text-token="label-sm" class="font-label text-label-sm">Edit</span></button>
+          <button type="button" data-filter="convert" aria-pressed="false" class="filter-chip inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface-variant dark:border-dark-outline shrink-0"><span data-design-text-token="label-sm" class="font-label text-label-sm">Convert</span></button>
+          <button type="button" data-filter="create" aria-pressed="false" class="filter-chip inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface-variant dark:border-dark-outline shrink-0"><span data-design-text-token="label-sm" class="font-label text-label-sm">Create</span></button>
+          <button type="button" data-filter="ai" aria-pressed="false" class="filter-chip inline-flex items-center justify-center min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline dark:bg-dark-surface dark:text-dark-on-surface-variant dark:border-dark-outline shrink-0"><span data-design-text-token="label-sm" class="font-label text-label-sm">AI</span></button>
+        </div>
+
+        <div class="space-y-lg">
+          <!-- Compress -->
+          <div id="group-compress" data-group="compress" class="tool-group space-y-sm">
+            <h3 data-design-text-token="title" class="font-title text-title text-light-on-surface dark:text-dark-on-surface">Compress</h3>
+            <div class="grid grid-cols-1 gap-sm">
+              <a href="../pages/compress_image_empty.html" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="compress kb mb">
+                <span class="material-symbols-outlined text-[20px] text-optimize shrink-0" aria-hidden="true">compress</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Compress</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Target KB or MB size</div>
+                </div>
+              </a>
+              <a href="../app.html#compress" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="increase size kb">
+                <span class="material-symbols-outlined text-[20px] text-optimize shrink-0" aria-hidden="true">expand</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Increase size</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Raise KB to meet form minimums</div>
+                </div>
+              </a>
+              <a href="../pages/compress_image_bulk.html" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="bulk compress zip">
+                <span class="material-symbols-outlined text-[20px] text-optimize shrink-0" aria-hidden="true">folder_zip</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Bulk compress</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Batch shrink and download ZIP</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Resize -->
+          <div id="group-resize" data-group="resize" class="tool-group space-y-sm">
+            <h3 data-design-text-token="title" class="font-title text-title text-light-on-surface dark:text-dark-on-surface">Resize</h3>
+            <div class="grid grid-cols-1 gap-sm">
+              <a href="../pages/resize_image.html" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="resize pixels percent cm mm inch">
+                <span class="material-symbols-outlined text-[20px] text-organize shrink-0" aria-hidden="true">aspect_ratio</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Resize</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Pixels, percent, cm, mm, inch</div>
+                </div>
+              </a>
+              <a href="../app.html#set_dpi" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="change dpi">
+                <span class="material-symbols-outlined text-[20px] text-organize shrink-0" aria-hidden="true">high_quality</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Change DPI</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Set 72, 150, 300, or 600 DPI</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Exam and ID -->
+          <div id="group-exam" data-group="exam" class="tool-group space-y-sm">
+            <h3 data-design-text-token="title" class="font-title text-title text-light-on-surface dark:text-dark-on-surface">Exam and ID</h3>
+            <div class="grid grid-cols-1 gap-sm">
+              <a href="../pages/passport_photo.html" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="passport photo 35x45 2x2">
+                <span class="material-symbols-outlined text-[20px] text-secure shrink-0" aria-hidden="true">badge</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Passport photo</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">35x45 mm, 2x2 inch, head guides</div>
+                </div>
+              </a>
+              <a href="../pages/print_sheet.html" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="print sheet 4x6 a4">
+                <span class="material-symbols-outlined text-[20px] text-secure shrink-0" aria-hidden="true">grid_view</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Print sheet</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">4x6 inch and A4 with cut lines</div>
+                </div>
+              </a>
+              <a href="../pages/signature_tool.html" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="signature resize 140x60">
+                <span class="material-symbols-outlined text-[20px] text-secure shrink-0" aria-hidden="true">draw</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Signature resize</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">140x60 px and 10–20 KB presets</div>
+                </div>
+              </a>
+              <a href="../pages/signature_tool.html" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="signature cleaner">
+                <span class="material-symbols-outlined text-[20px] text-secure shrink-0" aria-hidden="true">ink_eraser</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Signature cleaner</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Remove paper shadows cleanly</div>
+                </div>
+              </a>
+              <a href="../app.html#sigmake" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="signature maker">
+                <span class="material-symbols-outlined text-[20px] text-secure shrink-0" aria-hidden="true">signature</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Signature maker</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Draw or type a crisp signature</div>
+                </div>
+              </a>
+              <a href="../app.html#name_date" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="name and date">
+                <span class="material-symbols-outlined text-[20px] text-secure shrink-0" aria-hidden="true">calendar_today</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Name and date</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Add name and date strip on photo</div>
+                </div>
+              </a>
+              <a href="../app.html#photo_signature" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="photo signature">
+                <span class="material-symbols-outlined text-[20px] text-secure shrink-0" aria-hidden="true">view_agenda</span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Photo + signature</div>
+                  <div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Merge photo and signature in one</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Edit -->
+          <div id="group-edit" data-group="edit" class="tool-group space-y-sm">
+            <h3 data-design-text-token="title" class="font-title text-title text-light-on-surface dark:text-dark-on-surface">Edit</h3>
+            <div class="grid grid-cols-1 gap-sm">
+              <a href="../pages/crop_image.html" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="crop"><span class="material-symbols-outlined text-[20px] text-edit shrink-0" aria-hidden="true">crop</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Crop</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Free or locked aspect ratios</div></div></a>
+              <a href="../pages/rotate_and_flip.html" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="rotate"><span class="material-symbols-outlined text-[20px] text-edit shrink-0" aria-hidden="true">rotate_right</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Rotate</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Single or bulk orientation</div></div></a>
+              <a href="../pages/rotate_and_flip.html" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="flip"><span class="material-symbols-outlined text-[20px] text-edit shrink-0" aria-hidden="true">flip</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Flip</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Mirror horizontally or vertically</div></div></a>
+              <a href="../app.html#border" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="border"><span class="material-symbols-outlined text-[20px] text-edit shrink-0" aria-hidden="true">border_outer</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Border</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Add solid color frames</div></div></a>
+              <a href="../app.html#text" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="add text"><span class="material-symbols-outlined text-[20px] text-edit shrink-0" aria-hidden="true">title</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Add text</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Place labels and captions</div></div></a>
+              <a href="../app.html#watermark" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="watermark"><span class="material-symbols-outlined text-[20px] text-edit shrink-0" aria-hidden="true">branding_watermark</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Watermark</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Stamp text or logo overlay</div></div></a>
+              <a href="../pages/photo_editor.html" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="adjust"><span class="material-symbols-outlined text-[20px] text-edit shrink-0" aria-hidden="true">tune</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Adjust</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Brightness and contrast</div></div></a>
+              <a href="../app.html#blur_area" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="blur area"><span class="material-symbols-outlined text-[20px] text-edit shrink-0" aria-hidden="true">blur_on</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Blur area</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Hide sensitive regions</div></div></a>
+              <a href="../pages/photo_editor.html" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="photo editor"><span class="material-symbols-outlined text-[20px] text-edit shrink-0" aria-hidden="true">photo_filter</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Photo editor</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Layers, filters, and shapes</div></div></a>
+              <a href="../pages/meme_maker.html" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="meme maker"><span class="material-symbols-outlined text-[20px] text-edit shrink-0" aria-hidden="true">sentiment_satisfied</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Meme maker</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Templates and outlined text</div></div></a>
+            </div>
+          </div>
+
+          <!-- Convert -->
+          <div id="group-convert" data-group="convert" class="tool-group space-y-sm">
+            <h3 data-design-text-token="title" class="font-title text-title text-light-on-surface dark:text-dark-on-surface">Convert</h3>
+            <div class="grid grid-cols-1 gap-sm">
+              <a href="../app.html#to_jpg" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="to jpg"><span class="material-symbols-outlined text-[20px] text-convert shrink-0" aria-hidden="true">transform</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">To JPG</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">PNG, WebP, or GIF to JPG</div></div></a>
+              <a href="../app.html#convert" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="from jpg"><span class="material-symbols-outlined text-[20px] text-convert shrink-0" aria-hidden="true">swap_horiz</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">From JPG</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Save as PNG, WebP, or GIF</div></div></a>
+              <a href="../app.html#gif" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="animated gif"><span class="material-symbols-outlined text-[20px] text-convert shrink-0" aria-hidden="true">gif_box</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Animated GIF</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Combine frames into a GIF</div></div></a>
+              <a href="../app.html#pdf" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="image to pdf"><span class="material-symbols-outlined text-[20px] text-convert shrink-0" aria-hidden="true">picture_as_pdf</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Image to PDF</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Pack one or more images to PDF</div></div></a>
+              <a href="../app.html#units" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="unit converter"><span class="material-symbols-outlined text-[20px] text-convert shrink-0" aria-hidden="true">straighten</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Unit converter</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">KB/MB and pixel/cm math</div></div></a>
+            </div>
+          </div>
+
+          <!-- Create -->
+          <div id="group-create" data-group="create" class="tool-group space-y-sm">
+            <h3 data-design-text-token="title" class="font-title text-title text-light-on-surface dark:text-dark-on-surface">Create</h3>
+            <div class="grid grid-cols-1 gap-sm">
+              <a href="../pages/collage_maker.html" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="collage"><span class="material-symbols-outlined text-[20px] text-edit shrink-0" aria-hidden="true">dashboard</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Collage</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Multi-cell layouts and spacing</div></div></a>
+              <a href="../app.html#join" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="join images"><span class="material-symbols-outlined text-[20px] text-edit shrink-0" aria-hidden="true">view_column</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Join images</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Stitch side-by-side or stacked</div></div></a>
+              <a href="../app.html#handwriting" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="text to handwriting"><span class="material-symbols-outlined text-[20px] text-edit shrink-0" aria-hidden="true">stylus_note</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Text to handwriting</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Render notes on ruled pages</div></div></a>
+              <a href="#latex-to-image" class="tool-card flex items-center gap-md p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="latex to image"><span class="material-symbols-outlined text-[20px] text-edit shrink-0" aria-hidden="true">functions</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">LaTeX to image</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Export equations as PNG</div></div></a>
+            </div>
+          </div>
+
+          <!-- AI -->
+          <div id="group-ai" data-group="ai" class="tool-group space-y-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <h3 data-design-text-token="title" class="font-title text-title text-light-on-surface dark:text-dark-on-surface">AI</h3>
+              <span class="inline-flex items-center gap-xs px-sm py-0.5 rounded-full bg-light-warning-container text-light-on-warning-container dark:bg-dark-warning-container dark:text-dark-on-warning-container">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">download</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Downloads a model</span>
+              </span>
+            </div>
+            <div class="grid grid-cols-1 gap-sm">
+              <a href="../pages/remove_background.html" class="tool-card flex items-center justify-between gap-sm p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="remove background ai"><div class="flex items-center gap-md min-w-0"><span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">auto_fix_high</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Remove background</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Downloads a model</div></div></div></a>
+              <a href="#blur-background" class="tool-card flex items-center justify-between gap-sm p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="blur background ai"><div class="flex items-center gap-md min-w-0"><span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">lens_blur</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Blur background</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Downloads a model</div></div></div></a>
+              <a href="../pages/blur_face.html" class="tool-card flex items-center justify-between gap-sm p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="blur face ai"><div class="flex items-center gap-md min-w-0"><span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">face_retouching_off</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Blur face</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Downloads a model</div></div></div></a>
+              <a href="#upscale" class="tool-card flex items-center justify-between gap-sm p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="upscale ai"><div class="flex items-center gap-md min-w-0"><span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">zoom_out_map</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Upscale</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Downloads a model</div></div></div></a>
+              <a href="../app.html#enhance" class="tool-card flex items-center justify-between gap-sm p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="enhance ai"><div class="flex items-center gap-md min-w-0"><span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">auto_awesome</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Enhance</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Downloads a model</div></div></div></a>
+              <a href="../app.html#ocr" class="tool-card flex items-center justify-between gap-sm p-md min-h-[56px] rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline" data-search="image to text ocr ai"><div class="flex items-center gap-md min-w-0"><span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">document_scanner</span><div class="min-w-0"><div data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">Image to text</div><div data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">Downloads a model</div></div></div></a>
+            </div>
+          </div>
+        </div>
+
+        <p id="no-tools-message-mobile" hidden data-design-text-token="body" class="font-body text-body text-light-on-surface-variant dark:text-dark-on-surface-variant py-md">
+          No tools match your search.
+        </p>
+      </section>
+
+      <!-- Slim workflow strip -->
+      <section aria-label="How it works" class="rounded-md bg-light-surface border border-light-outline dark:bg-dark-surface dark:border-dark-outline p-md flex flex-col gap-sm">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">1. Choose image</span>
+        </div>
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">2. Adjust</span>
+        </div>
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">download</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">3. Download</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface px-md py-lg space-y-sm">
+      <nav aria-label="Footer" class="flex items-center gap-lg">
+        <a href="#source-code" class="inline-flex items-center min-h-[44px] font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Source code</a>
+        <a href="#docs" class="inline-flex items-center min-h-[44px] font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Docs</a>
+        <a href="#privacy" class="inline-flex items-center min-h-[44px] font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Privacy</a>
+      </nav>
+      <p data-design-text-token="small" class="font-small text-small text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        Image Desk — Static browser toolbox.
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const searchInput = document.getElementById('tool-search-mobile');
+      const filterChips = document.querySelectorAll('.filter-chip');
+      const toolGroups = document.querySelectorAll('.tool-group');
+      const noToolsMessage = document.getElementById('no-tools-message-mobile');
+
+      themeToggle.addEventListener('click', function () {
+        const isDark = !root.classList.contains('dark');
+        root.classList.toggle('dark', isDark);
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+        themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      });
+
+      menuBtn.addEventListener('click', function () {
+        const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-expanded', String(!expanded));
+        drawer.hidden = expanded;
+      });
+
+      let activeFilter = 'all';
+
+      function filterTools() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        let visibleGroups = 0;
+
+        toolGroups.forEach(function (group) {
+          const groupKey = group.getAttribute('data-group');
+          const matchesGroup = activeFilter === 'all' || activeFilter === groupKey;
+          if (!matchesGroup) {
+            group.hidden = true;
+            return;
+          }
+
+          let visibleCards = 0;
+          group.querySelectorAll('.tool-card').forEach(function (card) {
+            const text = (card.textContent + ' ' + (card.getAttribute('data-search') || '')).toLowerCase();
+            const show = !query || text.includes(query);
+            card.hidden = !show;
+            if (show) visibleCards += 1;
+          });
+
+          group.hidden = visibleCards === 0;
+          if (visibleCards > 0) visibleGroups += 1;
+        });
+
+        noToolsMessage.hidden = visibleGroups > 0;
+      }
+
+      filterChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeFilter = chip.getAttribute('data-filter');
+          filterChips.forEach(function (c) {
+            const selected = c === chip;
+            c.setAttribute('aria-pressed', String(selected));
+            c.classList.toggle('bg-light-primary', selected);
+            c.classList.toggle('text-light-on-primary', selected);
+            c.classList.toggle('dark:bg-dark-primary', selected);
+            c.classList.toggle('dark:text-dark-on-primary', selected);
+            c.classList.toggle('bg-light-surface', !selected);
+            c.classList.toggle('border', !selected);
+            c.classList.toggle('border-light-outline', !selected);
+            c.classList.toggle('text-light-on-surface-variant', !selected);
+            c.classList.toggle('dark:bg-dark-surface', !selected);
+            c.classList.toggle('dark:border-dark-outline', !selected);
+            c.classList.toggle('dark:text-dark-on-surface-variant', !selected);
+          });
+          filterTools();
+        });
+      });
+
+      searchInput.addEventListener('input', filterTools);
+    })();
+  </script>
+
+
+</body></html>

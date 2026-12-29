@@ -82,7 +82,7 @@ def handwriting():
 
 def build():
     nav = "".join(f'<a href="#{t["id"]}">{escape(t["title"])}</a>' for t in TOOLS) + '<a href="#sigmake">Signature maker</a><a href="#meme">Meme maker</a><a href="#background">Remove background</a><a href="#faces">Blur faces</a><a href="#handwriting">Text to handwriting</a><a href="#units">Unit converter</a>'
-    Path("index.html").write_text(f'''<!doctype html>
+    Path("app.html").write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Image Desk</title><link rel="stylesheet" href="assets/style.css"></head>
 <body><header><h1>Image Desk</h1><p>Your files stay on this device.</p><nav>{nav}</nav></header>
