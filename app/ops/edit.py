@@ -1,5 +1,5 @@
 import struct, zlib
-from PIL import Image
+from PIL import Image, ImageFilter, ImageOps
 from .common import EXT, load, encode
 
 def _done(im, fmt, o):
@@ -65,3 +65,21 @@ def set_dpi(data, o):
     else:
         raise ValueError("DPI can be changed for JPG and PNG only.")
     return out, EXT[fmt], *Image.open(__import__("io").BytesIO(out)).size
+
+def enhance(data, o):
+    """Classical filters, no AI model."""
+    im, fmt = load(data)
+    alpha = im.convert("RGBA").getchannel("A") if im.has_transparency_data else None
+    out = im.convert("RGB")
+    level = min(3, max(0, int(float(o.get("denoise") or 0))))
+    if level:
+        out = Image.blend(out, out.filter(ImageFilter.MedianFilter(3)), level / 3)
+    if o.get("levels"):
+        out = ImageOps.autocontrast(out, cutoff=0.5, preserve_tone=True)
+    amount = min(300, max(0, int(float(o.get("sharpen") or 0))))
+    if amount:
+        out = out.filter(ImageFilter.UnsharpMask(radius=2, percent=amount, threshold=3))
+    if alpha:
+        out.putalpha(alpha)
+    out.info["icc_profile"], out.info["exif"] = im.info.get("icc_profile"), im.info.get("exif", b"")
+    return _done(out, fmt, o)

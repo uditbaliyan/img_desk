@@ -67,14 +67,27 @@ def background():
 <canvas id="bg-canvas" width="0" height="0" style="max-width:100%;touch-action:none"></canvas>
 <p><button type="button" id="bg-save">Download PNG</button> <button type="button" id="bg-send">Make passport photo</button></p></section>'''
 
+def faces():
+    return '''<section id="view-faces" class="view" hidden><h2>Blur faces</h2>
+<p><label for="face-file">Photo</label> <input type="file" id="face-file" accept="image/*"></p><p id="face-status" role="status"></p><button type="button" id="face-cancel" hidden>Cancel</button>
+<canvas id="face-canvas" width="0" height="0" style="max-width:100%;touch-action:none"></canvas>
+<ul id="face-list"></ul><p>Drag to add a box (number plates), or use numbers: <input id="face-box" aria-label="left,top,width,height" placeholder="left,top,width,height"> <button type="button" id="face-add">Add box</button></p>
+<p><button type="button" id="face-save">Download PNG</button></p></section>'''
+
+def handwriting():
+    return '''<section id="view-handwriting" class="view" hidden><h2>Text to handwriting</h2>
+<p><label for="hw-text">Text</label><br><textarea id="hw-text" rows="8" cols="50"></textarea></p>
+<p><label for="hw-paper">Paper</label> <select id="hw-paper"><option>ruled</option><option>plain</option></select> <label for="hw-size">Size (px)</label> <input type="number" id="hw-size" value="42"> <label for="hw-ink">Ink</label> <input type="color" id="hw-ink" value="#1a237e"></p>
+<p><button type="button" id="hw-run">Make pages</button> <button type="button" id="hw-pdf">Continue to PDF</button></p><p id="hw-status" role="status"></p><div id="hw-pages"></div></section>'''
+
 def build():
-    nav = "".join(f'<a href="#{t["id"]}">{escape(t["title"])}</a>' for t in TOOLS) + '<a href="#sigmake">Signature maker</a><a href="#meme">Meme maker</a><a href="#background">Remove background</a><a href="#units">Unit converter</a>'
+    nav = "".join(f'<a href="#{t["id"]}">{escape(t["title"])}</a>' for t in TOOLS) + '<a href="#sigmake">Signature maker</a><a href="#meme">Meme maker</a><a href="#background">Remove background</a><a href="#faces">Blur faces</a><a href="#handwriting">Text to handwriting</a><a href="#units">Unit converter</a>'
     Path("index.html").write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Image Desk</title><link rel="stylesheet" href="assets/style.css"></head>
 <body><header><h1>Image Desk</h1><p>Your files stay on this device.</p><nav>{nav}</nav></header>
-<main>{"".join(map(view, TOOLS))}{makers()}{background()}{units()}</main>
-<script type="module" src="assets/js/app.js"></script><script type="module" src="assets/js/box.js"></script><script type="module" src="assets/js/make.js"></script><script type="module" src="assets/js/bg.js"></script></body></html>
+<main>{"".join(map(view, TOOLS))}{makers()}{background()}{faces()}{handwriting()}{units()}</main>
+<script type="module" src="assets/js/app.js"></script><script type="module" src="assets/js/box.js"></script><script type="module" src="assets/js/make.js"></script><script type="module" src="assets/js/bg.js"></script><script type="module" src="assets/js/handwriting.js"></script><script type="module" src="assets/js/faces.js"></script></body></html>
 ''')
 
 if __name__ == "__main__":

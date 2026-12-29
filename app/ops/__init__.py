@@ -1,11 +1,11 @@
 import io, zipfile
 from .resize import resize
 from .compress import compress
-from .edit import crop, rotate, flip, convert, set_dpi
+from .edit import crop, rotate, flip, convert, set_dpi, enhance
 from .design import border, text, name_date, adjust, blur_area, signature, sheet, watermark
 from .combine import passport, signature_size, to_jpg, join, photo_signature, collage, gif, pdf
 
-OPS = {f.__name__: f for f in (resize, compress, crop, rotate, flip, convert, set_dpi,
+OPS = {f.__name__: f for f in (resize, compress, crop, rotate, flip, convert, set_dpi, enhance,
     border, text, watermark, name_date, adjust, blur_area, signature, sheet,
     passport, signature_size, to_jpg, join, photo_signature, collage, gif, pdf)}
 

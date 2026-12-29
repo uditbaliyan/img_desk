@@ -10,3 +10,7 @@ No code is copied from pdf_desk (AGPL-3.0); only its general layout was used as 
 | tessdata language files | OCR | Apache-2.0 |
 | ONNX Runtime Web 1.20.1 | Runs AI models | MIT |
 | U2-Net small (u2netp.onnx, from the rembg release) | Background removal | Apache-2.0 |
+| heic-to 1.1.14 (bundles libheif) | HEIC input | LGPL-3.0 |
+| MediaPipe tasks-vision 0.10.20 | Face detection | Apache-2.0 |
+| BlazeFace short range model | Face detection | Apache-2.0 |
+| Kalam font (Google Fonts) | Handwriting | OFL-1.1 |

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Image Desk</title><link rel="stylesheet" href="assets/style.css"></head>
-<body><header><h1>Image Desk</h1><p>Your files stay on this device.</p><nav><a href="#resize">Resize image</a><a href="#compress">Compress image</a><a href="#crop">Crop image</a><a href="#rotate">Rotate image</a><a href="#flip">Flip image</a><a href="#convert">Convert from JPG</a><a href="#set_dpi">Change DPI</a><a href="#border">Border and padding</a><a href="#text">Text and watermark</a><a href="#name_date">Name and date on photo</a><a href="#adjust">Adjust and filters</a><a href="#blur_area">Blur or pixelate area</a><a href="#signature">Clean signature</a><a href="#sheet">Photo print sheet</a><a href="#passport">Passport photo</a><a href="#signature_size">Resize signature</a><a href="#to_jpg">Convert to JPG</a><a href="#pdf_images">PDF to images</a><a href="#svg_image">SVG to PNG or JPG</a><a href="#ocr">Image to text</a><a href="#watermark">Image watermark</a><a href="#photo_signature">Merge photo and signature</a><a href="#gif">Images to GIF</a><a href="#pdf">Images to PDF</a><a href="#collage">Collage</a><a href="#join">Join images</a><a href="#sigmake">Signature maker</a><a href="#meme">Meme maker</a><a href="#background">Remove background</a><a href="#units">Unit converter</a></nav></header>
+<body><header><h1>Image Desk</h1><p>Your files stay on this device.</p><nav><a href="#resize">Resize image</a><a href="#compress">Compress image</a><a href="#crop">Crop image</a><a href="#rotate">Rotate image</a><a href="#flip">Flip image</a><a href="#convert">Convert from JPG</a><a href="#set_dpi">Change DPI</a><a href="#border">Border and padding</a><a href="#text">Text and watermark</a><a href="#name_date">Name and date on photo</a><a href="#adjust">Adjust and filters</a><a href="#enhance">Enhance photo</a><a href="#blur_area">Blur or pixelate area</a><a href="#signature">Clean signature</a><a href="#sheet">Photo print sheet</a><a href="#passport">Passport photo</a><a href="#signature_size">Resize signature</a><a href="#to_jpg">Convert to JPG</a><a href="#pdf_images">PDF to images</a><a href="#svg_image">SVG to PNG or JPG</a><a href="#heic">HEIC to JPG or PNG</a><a href="#ocr">Image to text</a><a href="#watermark">Image watermark</a><a href="#photo_signature">Merge photo and signature</a><a href="#gif">Images to GIF</a><a href="#pdf">Images to PDF</a><a href="#collage">Collage</a><a href="#join">Join images</a><a href="#sigmake">Signature maker</a><a href="#meme">Meme maker</a><a href="#background">Remove background</a><a href="#faces">Blur faces</a><a href="#handwriting">Text to handwriting</a><a href="#units">Unit converter</a></nav></header>
 <main><section id="view-resize" class="view" data-tool="resize" hidden>
 <h2>Resize image</h2>
 <div class="drop"><label for="resize-files">Pick, drop or paste images</label>
@@ -123,6 +123,17 @@
 <button type="button" class="reset">Start over</button>
 <progress hidden></progress><p class="status" role="status"></p>
 <ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section><section id="view-enhance" class="view" data-tool="enhance" hidden>
+<h2>Enhance photo</h2>
+<div class="drop"><label for="enhance-files">Pick, drop or paste images</label>
+<input type="file" id="enhance-files" accept="image/*" multiple></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend><p><label for="enhance-denoise">Denoise (0 to 3)</label> <input type="number" min="0" step="any" id="enhance-denoise" name="denoise" value="1"></p><p><label for="enhance-sharpen">Sharpen (0 to 300)</label> <input type="number" min="0" step="any" id="enhance-sharpen" name="sharpen" value="80"></p><p><label for="enhance-levels">Auto levels</label> <input type="checkbox" id="enhance-levels" name="levels" checked></p><p><label for="enhance-keep_metadata">Keep EXIF metadata</label> <input type="checkbox" id="enhance-keep_metadata" name="keep_metadata"></p></fieldset>
+<button type="button" class="run">Enhance photo</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
 </section><section id="view-blur_area" class="view" data-tool="blur_area" hidden>
 <h2>Blur or pixelate area</h2>
 <div class="drop"><label for="blur_area-files">Pick, drop or paste images</label>
@@ -207,6 +218,17 @@
 <ul class="inputs"></ul>
 <fieldset><legend>Options</legend><p><label for="svg_image-to">Format</label> <select id="svg_image-to" name="to"><option>png</option><option>jpg</option></select></p><p><label for="svg_image-width">Width (px, optional)</label> <input type="number" min="0" step="any" id="svg_image-width" name="width" value=""></p></fieldset>
 <button type="button" class="run">SVG to PNG or JPG</button>
+<button type="button" class="cancel" hidden>Cancel</button>
+<button type="button" class="reset">Start over</button>
+<progress hidden></progress><p class="status" role="status"></p>
+<ul class="results"></ul><button type="button" class="zip" hidden>Download all as ZIP</button>
+</section><section id="view-heic" class="view" data-tool="heic" data-js hidden>
+<h2>HEIC to JPG or PNG</h2>
+<div class="drop"><label for="heic-files">Pick, drop or paste images</label>
+<input type="file" id="heic-files" accept=".heic,.heif" multiple></div>
+<ul class="inputs"></ul>
+<fieldset><legend>Options</legend><p><label for="heic-to">Format</label> <select id="heic-to" name="to"><option>jpg</option><option>png</option></select></p></fieldset>
+<button type="button" class="run">HEIC to JPG or PNG</button>
 <button type="button" class="cancel" hidden>Cancel</button>
 <button type="button" class="reset">Start over</button>
 <progress hidden></progress><p class="status" role="status"></p>
@@ -306,5 +328,12 @@
 <p><label for="bg-brush">Brush</label> <select id="bg-brush"><option>erase</option><option>restore</option></select> <label for="bg-size">Size (px)</label> <input type="number" id="bg-size" value="40"></p>
 <p><label for="bg-x">Left (px)</label> <input type="number" id="bg-x"> <label for="bg-y">Top (px)</label> <input type="number" id="bg-y"> <button type="button" id="bg-dab">Brush at point</button></p>
 <canvas id="bg-canvas" width="0" height="0" style="max-width:100%;touch-action:none"></canvas>
-<p><button type="button" id="bg-save">Download PNG</button> <button type="button" id="bg-send">Make passport photo</button></p></section><section id="view-units" class="view" hidden><h2>Unit converter</h2><p><label for="unit-kb">KB</label> <input type="number" step="any" id="unit-kb" value=""></p><p><label for="unit-mb">MB</label> <input type="number" step="any" id="unit-mb" value=""></p><p><label for="unit-dpi">DPI</label> <input type="number" step="any" id="unit-dpi" value="300"></p><p><label for="unit-px">Pixels</label> <input type="number" step="any" id="unit-px" value=""></p><p><label for="unit-cm">cm</label> <input type="number" step="any" id="unit-cm" value=""></p><p><label for="unit-px2">Pixels</label> <input type="number" step="any" id="unit-px2" value=""></p><p><label for="unit-in">inch</label> <input type="number" step="any" id="unit-in" value=""></p></section></main>
-<script type="module" src="assets/js/app.js"></script><script type="module" src="assets/js/box.js"></script><script type="module" src="assets/js/make.js"></script><script type="module" src="assets/js/bg.js"></script></body></html>
+<p><button type="button" id="bg-save">Download PNG</button> <button type="button" id="bg-send">Make passport photo</button></p></section><section id="view-faces" class="view" hidden><h2>Blur faces</h2>
+<p><label for="face-file">Photo</label> <input type="file" id="face-file" accept="image/*"></p><p id="face-status" role="status"></p><button type="button" id="face-cancel" hidden>Cancel</button>
+<canvas id="face-canvas" width="0" height="0" style="max-width:100%;touch-action:none"></canvas>
+<ul id="face-list"></ul><p>Drag to add a box (number plates), or use numbers: <input id="face-box" aria-label="left,top,width,height" placeholder="left,top,width,height"> <button type="button" id="face-add">Add box</button></p>
+<p><button type="button" id="face-save">Download PNG</button></p></section><section id="view-handwriting" class="view" hidden><h2>Text to handwriting</h2>
+<p><label for="hw-text">Text</label><br><textarea id="hw-text" rows="8" cols="50"></textarea></p>
+<p><label for="hw-paper">Paper</label> <select id="hw-paper"><option>ruled</option><option>plain</option></select> <label for="hw-size">Size (px)</label> <input type="number" id="hw-size" value="42"> <label for="hw-ink">Ink</label> <input type="color" id="hw-ink" value="#1a237e"></p>
+<p><button type="button" id="hw-run">Make pages</button> <button type="button" id="hw-pdf">Continue to PDF</button></p><p id="hw-status" role="status"></p><div id="hw-pages"></div></section><section id="view-units" class="view" hidden><h2>Unit converter</h2><p><label for="unit-kb">KB</label> <input type="number" step="any" id="unit-kb" value=""></p><p><label for="unit-mb">MB</label> <input type="number" step="any" id="unit-mb" value=""></p><p><label for="unit-dpi">DPI</label> <input type="number" step="any" id="unit-dpi" value="300"></p><p><label for="unit-px">Pixels</label> <input type="number" step="any" id="unit-px" value=""></p><p><label for="unit-cm">cm</label> <input type="number" step="any" id="unit-cm" value=""></p><p><label for="unit-px2">Pixels</label> <input type="number" step="any" id="unit-px2" value=""></p><p><label for="unit-in">inch</label> <input type="number" step="any" id="unit-in" value=""></p></section></main>
+<script type="module" src="assets/js/app.js"></script><script type="module" src="assets/js/box.js"></script><script type="module" src="assets/js/make.js"></script><script type="module" src="assets/js/bg.js"></script><script type="module" src="assets/js/handwriting.js"></script><script type="module" src="assets/js/faces.js"></script></body></html>

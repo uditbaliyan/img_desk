@@ -63,3 +63,13 @@ export async function ocr(file, o, say) {
   if (!data.text.trim()) throw new Error("No text found. Try a sharper image.");
   return [[new Blob([data.text], { type: "text/plain" }), "txt", 0, 0]];
 }
+
+export async function heic(file, o, say) {
+  say("Loading the HEIC decoder (first time only, a few MB)…");
+  const { heicTo } = await import(CDN + "heic-to@1.1.14/dist/heic-to.js");
+  const bitmap = await heicTo({ blob: file, type: "bitmap" }).catch(() => { throw new Error("Cannot read this HEIC file."); });
+  const c = blank(bitmap.width, bitmap.height, o.to);
+  c.getContext("2d").drawImage(bitmap, 0, 0);
+  bitmap.close();
+  return [await shot(c, o.to)];
+}

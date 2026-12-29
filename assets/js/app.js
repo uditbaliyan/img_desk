@@ -115,7 +115,7 @@ for (const view of views) {
 const current = () => pages.find((v) => v.id === `view-${location.hash.slice(1)}`) ?? pages[0];
 const route = () => pages.forEach((v) => { v.hidden = v !== current(); });
 addEventListener("hashchange", route);
-addEventListener("send", ({ detail }) => { location.hash = detail.tool; api[detail.tool]([detail.file]); });
+addEventListener("send", ({ detail }) => { location.hash = detail.tool; api[detail.tool](detail.files ?? [detail.file]); });
 addEventListener("paste", (e) => { const f = [...e.clipboardData.files]; if (f.length) api[current().dataset.tool]?.(f); });
 addEventListener("dragover", (e) => e.preventDefault());
 addEventListener("drop", (e) => e.preventDefault());
