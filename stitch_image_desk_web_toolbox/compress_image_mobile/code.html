@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compress image (Mobile) — Image Desk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'organize': '#D9480F',
+        'convert': '#1D63D8',
+        'edit': '#8B3FD1',
+        'secure': '#0B7D62',
+        'optimize': '#A86200',
+        'light-primary': '#4B3FD1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECEAFB',
+        'light-on-primary-container': '#241B7A',
+        'light-background': '#F5F5FA',
+        'light-on-background': '#23232E',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F5F5FA',
+        'light-surface-container': '#ECECF3',
+        'light-on-surface': '#23232E',
+        'light-on-surface-variant': '#5A5A6B',
+        'light-outline': '#DEDEE8',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#7A0008',
+        'light-success': '#157A48',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#D8F3E5',
+        'light-on-success-container': '#0B4628',
+        'light-warning': '#8C5000',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFE4C2',
+        'light-on-warning-container': '#4A2800',
+        'dark-primary': '#A89FFF',
+        'dark-on-primary': '#17123F',
+        'dark-primary-container': '#2D256B',
+        'dark-on-primary-container': '#ECEAFB',
+        'dark-background': '#121218',
+        'dark-on-background': '#ECECF3',
+        'dark-surface': '#1C1C25',
+        'dark-surface-container-low': '#17171F',
+        'dark-surface-container': '#252532',
+        'dark-on-surface': '#ECECF3',
+        'dark-on-surface-variant': '#B4B4C4',
+        'dark-outline': '#34343F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#7A0008',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#74D9A3',
+        'dark-on-success': '#07381F',
+        'dark-success-container': '#0F4D2E',
+        'dark-on-success-container': '#D8F3E5',
+        'dark-warning': '#FFB86B',
+        'dark-on-warning': '#4A2800',
+        'dark-warning-container': '#6B3D00',
+        'dark-on-warning-container': '#FFE4C2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'xxl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'heading': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'small': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['40px', { lineHeight: '1.15', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-mobile': ['28px', { lineHeight: '1.2', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'heading': ['24px', { lineHeight: '1.3', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title': ['17px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['14px', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Mobile Header -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline dark:border-dark-outline">
+      <div class="px-md min-h-14 py-xs flex items-center justify-between gap-sm">
+        <a href="../home-mobile/HomeMobile.html" class="inline-flex items-center gap-sm min-h-[44px]">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          </span>
+          <span data-design-text-token="title" class="font-title text-title text-light-on-surface dark:text-dark-on-surface">Compress image</span>
+        </a>
+
+        <span role="status" class="inline-flex items-center gap-xs min-h-[32px] px-sm rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+          <span>Ready</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-1 px-md py-md space-y-md pb-24">
+
+      <!-- Preview Card -->
+      <section aria-label="Image preview" class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-sm space-y-sm">
+        <div class="relative w-full aspect-[4/3] rounded-sm overflow-hidden bg-light-surface-container-low border border-light-outline">
+          <img src="images/image_1.png" alt="Alpine valley preview" class="w-full h-full object-cover">
+          <span class="absolute top-xs left-xs px-sm py-xs rounded-full bg-light-surface/95 border border-light-outline font-label text-label-sm tabular-nums">
+            2.4 MB → ~48 KB
+          </span>
+        </div>
+        <div class="flex items-center justify-between font-small text-small text-light-on-surface-variant tabular-nums">
+          <span>alpine_valley_raw.jpg</span>
+          <span>4000 × 3000 px</span>
+        </div>
+      </section>
+
+      <!-- Bottom Sheet Style Options Card -->
+      <section aria-label="Compression options" class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-md space-y-md">
+        <div class="w-10 h-1 rounded-full bg-light-outline mx-auto" aria-hidden="true"></div>
+
+        <!-- Target size + KB/MB switch -->
+        <div class="space-y-xs">
+          <label for="m-target" class="block font-label text-label-sm">Target size</label>
+          <div class="flex items-center gap-xs">
+            <input id="m-target" type="number" value="50" class="flex-1 min-h-[44px] px-md rounded-sm bg-light-surface border border-light-outline font-body text-body tabular-nums">
+            <div class="inline-flex rounded-sm border border-light-outline overflow-hidden">
+              <button type="button" aria-pressed="true" class="min-h-[44px] px-md bg-light-primary text-light-on-primary font-title text-label-sm">KB</button>
+              <button type="button" aria-pressed="false" class="min-h-[44px] px-md bg-light-surface text-light-on-surface font-title text-label-sm">MB</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Presets -->
+        <div class="flex flex-wrap gap-xs">
+          <button type="button" class="min-h-[36px] px-sm rounded-full bg-light-surface border border-light-outline font-label text-label-sm tabular-nums">20 KB</button>
+          <button type="button" class="min-h-[36px] px-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">50 KB</button>
+          <button type="button" class="min-h-[36px] px-sm rounded-full bg-light-surface border border-light-outline font-label text-label-sm tabular-nums">100 KB</button>
+          <button type="button" class="min-h-[36px] px-sm rounded-full bg-light-surface border border-light-outline font-label text-label-sm tabular-nums">200 KB</button>
+        </div>
+
+        <!-- Output format -->
+        <div class="space-y-xs">
+          <label for="m-format" class="block font-label text-label-sm">Output format</label>
+          <select id="m-format" class="w-full min-h-[44px] px-md rounded-sm bg-light-surface border border-light-outline font-body text-body">
+            <option value="original" selected>Keep original (JPG)</option>
+            <option value="webp">WebP (smaller)</option>
+          </select>
+        </div>
+
+        <!-- Allow smaller dimensions -->
+        <label class="flex items-center gap-sm min-h-[44px] cursor-pointer">
+          <input type="checkbox" checked class="w-5 h-5 shrink-0 rounded-sm border-light-outline text-light-primary">
+          <span class="font-label text-label-sm">Allow smaller dimensions</span>
+        </label>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Action Bar -->
+    <div class="fixed bottom-0 inset-x-0 z-30 bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline p-md">
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center min-h-[48px] px-lg rounded-sm bg-light-primary text-light-on-primary font-title text-label-lg">
+        Compress
+      </button>
+    </div>
+
+  </div>
+
+
+</body></html>
