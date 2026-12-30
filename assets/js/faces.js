@@ -18,10 +18,10 @@ function draw(outline = true) {
   ctx.drawImage(image, 0, 0);
   for (const b of boxes) {
     if (b.on) {
-      const cell = Math.max(b.w, b.h) / 8;
+      const cell = Math.max(b.w, b.h) / (+canvas.dataset.cells || 8);
       const small = new OffscreenCanvas(Math.max(1, Math.round(b.w / cell)), Math.max(1, Math.round(b.h / cell)));
       small.getContext("2d").drawImage(image, b.x, b.y, b.w, b.h, 0, 0, small.width, small.height);
-      ctx.imageSmoothingEnabled = false;
+      ctx.imageSmoothingEnabled = !!canvas.dataset.smooth;
       ctx.drawImage(small, b.x, b.y, b.w, b.h);
       ctx.imageSmoothingEnabled = true;
     }
