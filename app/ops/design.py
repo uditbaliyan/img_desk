@@ -132,6 +132,9 @@ def signature(data, o):
     out = Image.new("RGBA", ink.size, (255, 255, 255, 0 if clear else 255))
     out.paste(flat, mask=ink)
     fmt = "PNG" if clear else "JPEG"
+    if o.get("width") and o.get("height"):
+        size = int(float(o["width"])), int(float(o["height"]))
+        out = ImageOps.pad(out, size, Image.Resampling.LANCZOS, color=(255, 255, 255, 0 if clear else 255))
     low, high = (float(o.get(k) or 0) for k in ("min_kb", "max_kb"))
     if high and low > high:
         raise ValueError("The minimum KB is above the maximum.")

@@ -18,7 +18,9 @@ const store = (value) => new Promise((ok, fail) => {
     tx.onerror = () => fail(tx.error);
   };
 });
-const engine = (tool, data, options) => new Promise((ok, fail) => {
+let queue = Promise.resolve();
+const engine = (...job) => { const next = queue.then(() => runJob(...job)); queue = next.catch(() => {}); return next; };
+const runJob = (tool, data, options) => new Promise((ok, fail) => {
   worker ??= new Worker(new URL("worker.js", import.meta.url), { type: "module" });
   worker.onmessage = ({ data: m }) => (m.ok ? ok(m.value) : fail(new Error(m.error)));
   worker.onerror = () => { worker = null; fail(new Error("The image engine stopped. Check your connection and try again.")); };
@@ -75,7 +77,46 @@ function drawCrop() {
 }
 function setBox(...v) { ["x", "y", "w", "h"].forEach((k, i) => { q(`#crop-${k}`).value = Math.round(v[i]); }); drawCrop(); }
 
+const pressed = (names) => all("main button").filter((b) => names.includes(b.textContent.trim()));
+// Pages whose preview is the real engine output.
+let timer, latest = 0, dx = 0, dy = 0;
+function preview() {
+  if (!file) return;
+  clearTimeout(timer);
+  const id = ++latest;
+  timer = setTimeout(async () => {
+    try {
+      const [out] = await engine(tool.name, new Uint8Array(await file.arrayBuffer()), tool.options());
+      if (id !== latest) return;
+      const img = q(tool.image);
+      img.src = URL.createObjectURL(new Blob([out]));
+      img.style.objectFit = "contain";
+      message.textContent = "";
+    } catch (e) { message.textContent = e.message; }
+  }, 250);
+}
+
 const tools = {
+  passport_photo: { name: "passport", image: "#passport-img",
+    options: () => ({
+      size: pressed(["2x2 inch"])[0]?.getAttribute("aria-pressed") === "true" ? "2x2 inch" : "35x45 mm",
+      zoom: num("pp-zoom"), angle: num("pp-rotate"), dx, dy }),
+    loaded() { dx = dy = 0; preview(); } },
+  signature_tool: { name: "signature", image: "#sig-result",
+    options: () => {
+      const exam = all("main button[aria-pressed]").find((b) => b.textContent.includes("140x60"));
+      return { threshold: num("sig-threshold"),
+        background: pressed(["Transparent"])[0].getAttribute("aria-pressed") === "true" ? "transparent" : "white",
+        ...(exam?.getAttribute("aria-pressed") === "true" ? { width: 140, height: 60, min_kb: 10, max_kb: 20 } : {}) };
+    },
+    loaded() {
+      if (!q("#sig-result")) {
+        const img = Object.assign(document.createElement("img"), { id: "sig-result", alt: "Cleaned signature" });
+        img.style.cssText = "max-width:100%;max-height:100%";
+        q('svg[aria-label^="Cleaned"]').replaceWith(img);
+      }
+      preview();
+    } },
   compress_image_loaded: { name: "compress", options: () => ({
     target_kb: num("target-size-input") * (unit === "MB" ? 1024 : 1),
     format: num("output-format"), scale: q('main input[type="checkbox"]').checked }) },
@@ -175,4 +216,46 @@ if (page === "resize_image") {
     previous = next;
     q("#resize-width").dispatchEvent(new Event("input"));
   });
+}
+
+// Size and background choices: move the selected style to the clicked button.
+if (page === "passport_photo" || page === "signature_tool")
+  for (const names of [["35x45 mm", "2x2 inch"], ["Transparent", "White"]]) {
+    const group = pressed(names);
+    for (const b of group) b.addEventListener("click", () => {
+      const on = group.find((o) => o.getAttribute("aria-pressed") === "true");
+      if (on && on !== b) [on.className, b.className] = [b.className, on.className];
+      group.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+      const frame = q("#passport-frame");
+      if (frame) frame.style.aspectRatio = names[0] === "35x45 mm" && b === group[1] ? "1" : "35 / 45";
+      preview();
+    });
+  }
+if (page === "passport_photo") {
+  pressed(["Custom"])[0]?.addEventListener("click", () => { message.textContent = "Custom sizes are not connected yet."; });
+  all("#pp-zoom,#pp-rotate").forEach((i) => i.addEventListener("input", preview));
+  const frame = q("#passport-frame");
+  frame.style.touchAction = "none";
+  q("#passport-img").draggable = false;
+  frame.onpointerdown = (e) => { drag = [e.clientX, e.clientY, dx, dy]; frame.setPointerCapture(e.pointerId); };
+  frame.onpointerup = (e) => {
+    if (!drag) return;
+    const [x, y, a, b] = drag; drag = null;
+    dx = a + (e.clientX - x) / frame.clientWidth * 100;
+    dy = b + (e.clientY - y) / frame.clientHeight * 100;
+    preview();
+  };
+}
+if (page === "signature_tool") {
+  const exam = all("main button[aria-pressed]").find((b) => b.textContent.includes("140x60"));
+  exam?.addEventListener("click", () => { exam.setAttribute("aria-pressed", String(exam.getAttribute("aria-pressed") !== "true")); preview(); });
+  q("#sig-threshold").addEventListener("input", () => {
+    const walk = document.createTreeWalker(q("main"), NodeFilter.SHOW_TEXT);
+    for (let t; (t = walk.nextNode());) t.data = t.data.replace(/Threshold: \d+/, `Threshold: ${num("sig-threshold")}`);
+    preview();
+  });
+  pressed(["Draw", "Type"]).forEach((b) => b.addEventListener("click", () => { message.textContent = "Draw and Type are not connected yet. Use Clean a photo."; }));
+  const box = q('svg[aria-label^="Cleaned"]').parentElement;
+  box.style.cursor = "pointer";
+  box.addEventListener("click", () => picker.click());
 }
