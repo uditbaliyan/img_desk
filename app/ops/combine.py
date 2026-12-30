@@ -1,6 +1,6 @@
 """Passport, signature resize, and many-images-to-one tools."""
 import io
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, ImageDraw
 from .common import EXT, load, encode
 from .compress import fit_size, pad
 from .resize import PRESETS, target_size
@@ -87,7 +87,26 @@ def photo_signature(files, o):
     sign = ImageOps.contain(sign, (photo.width, max(1, photo.height // 3)), Image.Resampling.LANCZOS)
     return _jpg(_stack([photo, sign], True, max(0, int(_num(o, "gap", 8))), "white"))
 
+def _layout(files, o):
+    """Fixed layouts on a canvas of a chosen size. Cells without a photo stay blank."""
+    width, height = (min(4000, max(200, int(_num(o, k, 2000)))) for k in ("width", "height"))
+    gap, edge, radius = (min(200, max(0, int(_num(o, k)))) for k in ("gap", "border", "radius"))
+    cells = {"2 columns": [(0, 0, 1, 2), (1, 0, 1, 2)], "2 rows": [(0, 0, 2, 1), (0, 1, 2, 1)],
+             "1 large and 2 small": [(0, 0, 1, 2), (1, 0, 1, 1), (1, 1, 1, 1)]}.get(
+                 o["layout"], [(0, 0, 1, 1), (1, 0, 1, 1), (0, 1, 1, 1), (1, 1, 1, 1)])
+    w, h = (width - 2 * edge - gap) // 2, (height - 2 * edge - gap) // 2
+    out = _canvas(width, height, o.get("color", "white"))
+    for f, (c, r, cw, rh) in zip(files, cells):
+        size = (cw * w + (cw - 1) * gap, rh * h + (rh - 1) * gap)
+        photo = ImageOps.fit(_rgb(f), size, Image.Resampling.LANCZOS)
+        mask = Image.new("L", size, 0)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, size[0] - 1, size[1] - 1), radius, fill=255)
+        out.paste(photo, (edge + c * (w + gap), edge + r * (h + gap)), mask)
+    return _jpg(out)
+
 def collage(files, o):
+    if o.get("layout"):
+        return _layout(files, o)
     cols = min(len(files), max(1, int(_num(o, "columns", 2))))
     cell = min(2000, max(50, int(_num(o, "cell", 600))))
     gap, rows = max(0, int(_num(o, "gap", 10))), -(-len(files) // cols)
