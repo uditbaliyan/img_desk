@@ -63,6 +63,9 @@ def compress(data, o):
     high = float(o.get("target_kb") or high or 0)
     low = float(o.get("min_kb") or low or 0)
     keep = bool(o.get("keep_metadata"))
+    new = {"jpg": "JPEG", "png": "PNG", "webp": "WEBP"}.get(o.get("format"))
+    if new and getattr(im, "n_frames", 1) == 1:
+        fmt = new
     if getattr(im, "n_frames", 1) > 1:
         if fmt != "GIF" or high or low:
             raise ValueError("Animated files: only GIF, by quality.")

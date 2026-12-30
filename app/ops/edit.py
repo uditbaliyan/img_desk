@@ -22,8 +22,15 @@ def rotate(data, o):
     im, fmt = load(data)
     only = o.get("only", "all")
     if not ((only == "landscape" and im.width <= im.height) or (only == "portrait" and im.height <= im.width)):
-        turn = {"90": "ROTATE_270", "180": "ROTATE_180", "270": "ROTATE_90"}[o.get("angle", "90")]
-        im = im.transpose(Image.Transpose[turn])
+        angle = float(o.get("angle", 90)) % 360
+        if o.get("flip_h"):
+            im = im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        if o.get("flip_v"):
+            im = im.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+        if angle % 90:
+            im = im.convert("RGBA").rotate(-angle, expand=True, resample=Image.Resampling.BICUBIC)
+        elif angle:
+            im = im.transpose(Image.Transpose[{90: "ROTATE_270", 180: "ROTATE_180", 270: "ROTATE_90"}[angle]])
     return _done(im, fmt, o)
 
 def flip(data, o):
