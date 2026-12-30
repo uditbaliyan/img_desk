@@ -1,19 +1,21 @@
 // Connects the designed pages to the Python image engine in worker.js.
 const q = (s) => document.querySelector(s), all = (s) => [...document.querySelectorAll(s)];
 const page = location.pathname.split("/").pop().replace(/(\.html)?$/, "");
-const primary = q('[data-component-id="button-primary"]'), label = primary?.querySelector("span:last-child") ?? primary;
+if (/compress_image_loaded/.test(location.pathname) && innerWidth < 768) location.replace("compress_image_mobile.html");
+const main = q("main") ?? document.body;
+const primary = q('[data-component-id="button-primary"]') ?? (location.pathname.includes("compress_image_mobile") ? [...main.querySelectorAll("button")].at(-1) : null), label = primary?.querySelector("span:last-child") ?? primary;
 const picker = Object.assign(document.createElement("input"), { type: "file", accept: "image/*", hidden: true });
 document.body.append(picker);
 let file, bitmap, worker;
 
 // Carries the picked file from the empty page to the loaded page.
-const store = (value) => new Promise((ok, fail) => {
+const store = (value, key = "file") => new Promise((ok, fail) => {
   const open = indexedDB.open("image-desk", 1);
   open.onupgradeneeded = () => open.result.createObjectStore("f");
   open.onerror = () => fail(open.error);
   open.onsuccess = () => {
     const tx = open.result.transaction("f", "readwrite"), s = tx.objectStore("f");
-    const r = value ? s.put(value, "file") : s.get("file");
+    const r = value ? s.put(value, key) : s.get(key);
     tx.oncomplete = () => ok(r.result);
     tx.onerror = () => fail(tx.error);
   };
@@ -35,7 +37,7 @@ primary?.after(message);
 let shown = ["alpine_valley_raw.jpg", "2.4 MB", "2,458 KB", "4000 × 3000", "4000x3000"];
 function relabel() {
   const next = [file.name, size(file.size), `${Math.round(file.size / 1024)} KB`, `${bitmap.width} × ${bitmap.height}`, `${bitmap.width}x${bitmap.height}`];
-  const walk = document.createTreeWalker(q("main"), NodeFilter.SHOW_TEXT);
+  const walk = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
   for (let t; (t = walk.nextNode());)
     t.data = shown.reduce((s, old, i) => s.replaceAll(old, next[i]), t.data)
       .replace(/~48 KB est\./, "not run yet").replace(/Estimated reduction: ~\d+%/, "");
@@ -47,7 +49,7 @@ async function load(f) {
   file = f; bitmap = next; message.textContent = "";
   relabel();
   const url = URL.createObjectURL(f);
-  for (const img of all("main img")) { img.src = url; img.style.objectFit = "contain"; }
+  for (const img of [...main.querySelectorAll("img")]) { img.src = url; img.style.objectFit = "contain"; }
   tools[page]?.loaded?.();
 }
 async function choose(f) {
@@ -97,6 +99,9 @@ function preview() {
 }
 
 const tools = {
+  compress_image_mobile: { name: "compress", options: () => ({
+    target_kb: num("m-target") * (unit === "MB" ? 1024 : 1),
+    format: num("m-format"), scale: q('input[type="checkbox"]').checked }) },
   print_sheet: { name: "sheet", image: "#sheet-result",
     options: () => ({ paper: pressed(["A4"])[0].getAttribute("aria-pressed") === "true" ? "A4" : "4x6 inch",
       copies: num("copies-count"), guides: q('main input[type="checkbox"]').checked }),
@@ -177,7 +182,14 @@ if (tool) {
     message.textContent = "The first run downloads the image engine (about 10 MB).";
     try {
       const data = new Uint8Array(await file.arrayBuffer());
-      const [out, ext, w, h] = await engine(tool.name, data, tool.options());
+      const options = tool.options();
+      const [out, ext, w, h] = await engine(tool.name, data, options);
+      if (tool.name === "compress") {
+        const result = new File([out], `${file.name.replace(/\.[^.]+$/, "")}-compressed.${ext}`, { type: `image/${ext === "jpg" ? "jpeg" : ext}` });
+        await store({ file: result, from: file.size, target: options.target_kb, w, h }, "result");
+        location.href = "compress_image_done.html";
+        return;
+      }
       const a = Object.assign(document.createElement("a"), { download: `${file.name.replace(/\.[^.]+$/, "")}-${w}x${h}.${ext}`,
         href: URL.createObjectURL(new Blob([out])) });
       a.textContent = `Download ${a.download} (${size(out.length)})`;
@@ -189,7 +201,9 @@ if (tool) {
   };
 }
 // Controls the mockup scripts do not track.
-const unitButtons = all('[aria-label="Size unit"] button');
+const unitButtons = [...main.querySelectorAll("button")].filter((b) => ["KB", "MB"].includes(b.textContent.trim()));
+if (page === "compress_image_mobile") [...main.querySelectorAll("button")].filter((b) => /^\s*\d+ KB\s*$/.test(b.textContent))
+  .forEach((b) => b.addEventListener("click", () => { q("#m-target").value = parseInt(b.textContent, 10); unitButtons[0]?.click(); }));
 const fitButtons = all("main button").filter((b) => ["Crop", "Pad", "Stretch"].includes(b.textContent.trim()) && b !== primary);
 for (const group of [unitButtons, page === "resize_image" ? fitButtons : []])
   for (const b of group) b.addEventListener("click", () => {
@@ -215,7 +229,7 @@ if (page === "crop_image") {
     });
   });
 }
-if (page === "compress_image_loaded") store().then((f) => f && load(f)).catch(() => {});
+if (page === "compress_image_loaded" || page === "compress_image_mobile") store().then((f) => f && load(f)).catch(() => {});
 // Keep the physical size the same when the unit changes (1200 px must not become 1200 cm).
 if (page === "resize_image") {
   let previous = num("resize-unit");
@@ -263,7 +277,7 @@ if (page === "signature_tool") {
   const exam = all("main button[aria-pressed]").find((b) => b.textContent.includes("140x60"));
   exam?.addEventListener("click", () => { exam.setAttribute("aria-pressed", String(exam.getAttribute("aria-pressed") !== "true")); preview(); });
   q("#sig-threshold").addEventListener("input", () => {
-    const walk = document.createTreeWalker(q("main"), NodeFilter.SHOW_TEXT);
+    const walk = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
     for (let t; (t = walk.nextNode());) t.data = t.data.replace(/Threshold: \d+/, `Threshold: ${num("sig-threshold")}`);
     preview();
   });
