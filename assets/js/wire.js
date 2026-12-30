@@ -97,6 +97,19 @@ function preview() {
 }
 
 const tools = {
+  print_sheet: { name: "sheet", image: "#sheet-result",
+    options: () => ({ paper: pressed(["A4"])[0].getAttribute("aria-pressed") === "true" ? "A4" : "4x6 inch",
+      copies: num("copies-count"), guides: q('main input[type="checkbox"]').checked }),
+    loaded() {
+      if (!q("#sheet-result")) {
+        let grid = q("main img").parentElement;
+        while (grid.querySelectorAll("img").length < 8) grid = grid.parentElement;
+        const img = Object.assign(document.createElement("img"), { id: "sheet-result", alt: "Print sheet preview" });
+        img.style.cssText = "width:100%;max-height:70vh";
+        grid.replaceChildren(img);
+      }
+      preview();
+    } },
   passport_photo: { name: "passport", image: "#passport-img",
     options: () => ({
       size: pressed(["2x2 inch"])[0]?.getAttribute("aria-pressed") === "true" ? "2x2 inch" : "35x45 mm",
@@ -219,8 +232,8 @@ if (page === "resize_image") {
 }
 
 // Size and background choices: move the selected style to the clicked button.
-if (page === "passport_photo" || page === "signature_tool")
-  for (const names of [["35x45 mm", "2x2 inch"], ["Transparent", "White"]]) {
+if (["passport_photo", "signature_tool", "print_sheet"].includes(page))
+  for (const names of [["35x45 mm", "2x2 inch"], ["Transparent", "White"], ["4x6 inch", "A4"]]) {
     const group = pressed(names);
     for (const b of group) b.addEventListener("click", () => {
       const on = group.find((o) => o.getAttribute("aria-pressed") === "true");
@@ -258,4 +271,10 @@ if (page === "signature_tool") {
   const box = q('svg[aria-label^="Cleaned"]').parentElement;
   box.style.cursor = "pointer";
   box.addEventListener("click", () => picker.click());
+}
+if (page === "print_sheet") {
+  all('#copies-count, main input[type="checkbox"]').forEach((i) => i.addEventListener("input", preview));
+  const section = q('section[aria-label="Print sheet preview"]');
+  section.style.cursor = "pointer";
+  section.addEventListener("click", () => { if (!file) picker.click(); });
 }

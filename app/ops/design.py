@@ -161,9 +161,13 @@ def sheet(data, o):
     top = (page[1] - rows * photo.height - (rows - 1) * gap) // 2
     out = Image.new("RGB", page, "white")
     draw = ImageDraw.Draw(out)
+    count = int(float(o.get("copies") or 0)) or cols * rows
     for r in range(rows):
         for c in range(cols):
+            if r * cols + c >= count:
+                break
             x, y = left + c * (photo.width + gap), top + r * (photo.height + gap)
             out.paste(photo, (x, y))
-            draw.rectangle((x, y, x + photo.width - 1, y + photo.height - 1), outline="gray")
+            if o.get("guides", True):
+                draw.rectangle((x, y, x + photo.width - 1, y + photo.height - 1), outline="gray")
     return encode(out, "JPEG", 95, dpi=300), "jpg", *page
