@@ -51,10 +51,18 @@ function group(list, chosen) {
 }
 const set = (id, value, type = "change") => { $(id).value = value; $(id).dispatchEvent(new Event(type)); };
 if (bg) {
+  $("bg-fill").add(new Option("image"));
+  const backdrop = Object.assign(document.createElement("input"), { type: "file", accept: "image/*" });
+  backdrop.onchange = async () => {
+    const next = await createImageBitmap(backdrop.files[0]).catch(() => null);
+    if (!next) return say("Cannot read that background image.");
+    canvas.backdrop = next;
+    set("bg-fill", "image");
+  };
   const fills = ["Transparent", "White", "Indigo", "Image"].map(named);
   group(fills, (b) => {
     const i = fills.indexOf(b);
-    if (i === 3) return say("Image backgrounds are not connected yet.");
+    if (i === 3) return backdrop.click();
     $("bg-color").value = "#4b3fd1";
     set("bg-fill", ["transparent", "white", "custom"][i]);
   });

@@ -22,15 +22,18 @@ if (meme) {
   const preview = document.querySelector('section[aria-label="Meme canvas"] img');
   const canvas = document.createElement("canvas"), ctx = canvas.getContext("2d");
   canvas.style.cssText = "max-width:100%;max-height:70vh;margin:auto";
-  let image;
+  let image, lower, two = false;
   const draw = () => {
     if (!image) return;
-    canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
+    const second = lower ?? image, split = image.naturalHeight;
+    canvas.width = image.naturalWidth;
+    canvas.height = split + (two ? Math.round(second.naturalHeight * canvas.width / second.naturalWidth) : 0);
     ctx.drawImage(image, 0, 0);
+    if (two) ctx.drawImage(second, 0, split, canvas.width, canvas.height - split);
     const size = $("meme-size").value * canvas.width / 600, outline = { thick: 0.2, thin: 0.08, none: 0 }[$("meme-outline").value];
     Object.assign(ctx, { font: `bold ${size}px Impact, "Arial Black", sans-serif`, textAlign: "center", lineJoin: "round",
       lineWidth: size * outline, fillStyle: $("meme-color").value, strokeStyle: $("meme-color").value === "black" ? "white" : "black" });
-    for (const [id, y, baseline] of [["meme-top", size * 0.3, "top"], ["meme-bottom", canvas.height - size * 0.3, "bottom"]]) {
+    for (const [id, y, baseline] of [["meme-top", two ? split - size * 0.3 : size * 0.3, two ? "bottom" : "top"], ["meme-bottom", canvas.height - size * 0.3, "bottom"]]) {
       ctx.textBaseline = baseline;
       if (outline) ctx.strokeText($(id).value, canvas.width / 2, y, canvas.width * 0.96);
       ctx.fillText($(id).value, canvas.width / 2, y, canvas.width * 0.96);
@@ -39,7 +42,7 @@ if (meme) {
   const use = (src) => {
     const next = new Image();
     next.onload = () => {
-      image = next;
+      if (two && image) lower = next; else image = next;
       if (!canvas.isConnected) {
         while (preview.nextElementSibling) preview.nextElementSibling.remove();
         preview.replaceWith(canvas);
@@ -53,7 +56,10 @@ if (meme) {
   for (const b of buttons.slice(0, -1)) {
     const img = b.querySelector("img");
     if (img) b.onclick = () => use(img.src);
-    else if (b.textContent.includes("2-panel")) b.onclick = () => say("2-panel memes are not connected yet.");
+    else if (b.textContent.includes("2-panel")) b.onclick = () => {
+      two = !two; lower = undefined; draw();
+      say(two ? "2-panel on: the next photo or template you pick goes in the bottom panel. Click 2-panel again to turn it off." : "");
+    };
     else b.onclick = () => picker.click();
   }
   for (const id of ["meme-top", "meme-bottom", "meme-size", "meme-color", "meme-outline"]) $(id).addEventListener("input", draw);

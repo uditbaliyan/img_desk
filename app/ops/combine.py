@@ -29,7 +29,10 @@ def _jpg(im, dpi=None):
 
 def passport(data, o):
     """zoom 100 = fill the frame; dx/dy move the photo, in % of the frame."""
-    size = _px(*PRESETS[o.get("size", "35x45 mm")])
+    if o.get("size") == "custom":
+        size = _px(*(min(200, max(10, _num(o, k, d))) for k, d in (("width", 35), ("height", 45))), "mm")
+    else:
+        size = _px(*PRESETS[o.get("size", "35x45 mm")])
     im = _rgb(data).rotate(-_num(o, "angle"), Image.Resampling.BICUBIC, expand=True, fillcolor="white")
     s = max(size[0] / im.width, size[1] / im.height) * min(500, max(20, _num(o, "zoom", 100))) / 100
     im = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.Resampling.LANCZOS)

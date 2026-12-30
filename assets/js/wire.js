@@ -81,7 +81,7 @@ function setBox(...v) { ["x", "y", "w", "h"].forEach((k, i) => { q(`#crop-${k}`)
 
 const pressed = (names) => all("main button").filter((b) => names.includes(b.textContent.trim()));
 // Pages whose preview is the real engine output.
-let timer, latest = 0, dx = 0, dy = 0;
+let timer, latest = 0, dx = 0, dy = 0, custom;
 function preview() {
   if (!file) return;
   clearTimeout(timer);
@@ -118,7 +118,8 @@ const tools = {
   passport_photo: { name: "passport", image: "#passport-img",
     options: () => ({
       size: pressed(["2x2 inch"])[0]?.getAttribute("aria-pressed") === "true" ? "2x2 inch" : "35x45 mm",
-      zoom: num("pp-zoom"), angle: num("pp-rotate"), dx, dy }),
+      zoom: num("pp-zoom"), angle: num("pp-rotate"), dx, dy,
+      ...(custom ? { size: "custom", width: custom[0].value, height: custom[1].value } : {}) }),
     loaded() { dx = dy = 0; preview(); } },
   signature_tool: { name: "signature", image: "#sig-result",
     options: () => {
@@ -176,7 +177,7 @@ if (page === "compress_image_empty") {
 }
 if (tool) {
   primary.onclick = async () => {
-    if (!file) return picker.click();
+    if (!file) return page === "signature_tool" && main.querySelector("canvas") ? void (message.textContent = "Draw or type your signature first.") : picker.click();
     const text = label.textContent;
     primary.disabled = true; label.textContent = "Working…";
     message.textContent = "The first run downloads the image engine (about 10 MB).";
@@ -259,7 +260,15 @@ if (["passport_photo", "signature_tool", "print_sheet"].includes(page))
     });
   }
 if (page === "passport_photo") {
-  pressed(["Custom"])[0]?.addEventListener("click", () => { message.textContent = "Custom sizes are not connected yet."; });
+  const other = pressed(["Custom"])[0], presets = pressed(["35x45 mm", "2x2 inch"]);
+  const fields = document.createElement("p");
+  fields.innerHTML = 'Width <input type="number" value="35" min="10" max="200"> × height <input type="number" value="45" min="10" max="200"> mm';
+  const inputs = [...fields.querySelectorAll("input")];
+  inputs.forEach((i) => { i.style.cssText = "width:5rem;color:#23232e"; i.addEventListener("input", () => { shape(); preview(); }); });
+  const shape = () => { q("#passport-frame").style.aspectRatio = `${inputs[0].value || 35} / ${inputs[1].value || 45}`; };
+  other.after(fields); fields.hidden = true;
+  other.addEventListener("click", () => { custom = inputs; fields.hidden = false; shape(); preview(); });
+  presets.forEach((b) => b.addEventListener("click", () => { custom = undefined; fields.hidden = true; preview(); }));
   all("#pp-zoom,#pp-rotate").forEach((i) => i.addEventListener("input", preview));
   const frame = q("#passport-frame");
   frame.style.touchAction = "none";
@@ -281,10 +290,46 @@ if (page === "signature_tool") {
     for (let t; (t = walk.nextNode());) t.data = t.data.replace(/Threshold: \d+/, `Threshold: ${num("sig-threshold")}`);
     preview();
   });
-  pressed(["Draw", "Type"]).forEach((b) => b.addEventListener("click", () => { message.textContent = "Draw and Type are not connected yet. Use Clean a photo."; }));
   const box = q('svg[aria-label^="Cleaned"]').parentElement;
   box.style.cursor = "pointer";
-  box.addEventListener("click", () => picker.click());
+  const original = [...box.childNodes];
+  let mode = "Clean a photo", photo;
+  box.addEventListener("click", () => { if (mode === "Clean a photo") picker.click(); });
+  const pad = Object.assign(document.createElement("canvas"), { width: 840, height: 320 }), pen = pad.getContext("2d");
+  pad.style.cssText = "width:100%;background:#fff;touch-action:none";
+  const text = Object.assign(document.createElement("input"), { placeholder: "Type your name" });
+  text.style.cssText = "width:100%;color:#23232e;padding:8px";
+  const wipe = () => { pen.fillStyle = "#fff"; pen.fillRect(0, 0, 840, 320); pen.fillStyle = pen.strokeStyle = "#17123f"; };
+  const keep = () => pad.toBlob((blob) => { file = new File([blob], "signature.png", { type: "image/png" }); bitmap = pad; });
+  const at = (e) => { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) * 840 / r.width, (e.clientY - r.top) * 320 / r.height]; };
+  let down = false;
+  pad.onpointerdown = (e) => { if (mode !== "Draw") return; down = true; pad.setPointerCapture(e.pointerId); pen.lineWidth = 6; pen.lineCap = pen.lineJoin = "round"; pen.beginPath(); pen.moveTo(...at(e)); };
+  pad.onpointermove = (e) => { if (down) { pen.lineTo(...at(e)); pen.stroke(); } };
+  pad.onpointerup = () => { if (down) { down = false; keep(); } };
+  text.oninput = () => {
+    wipe();
+    pen.font = "italic 96px cursive"; pen.textAlign = "center"; pen.textBaseline = "middle";
+    pen.fillText(text.value, 420, 160, 800);
+    if (text.value.trim()) keep(); else file = undefined;
+  };
+  const tabs = pressed(["Clean a photo", "Draw", "Type"]);
+  tabs.forEach((tab) => tab.addEventListener("click", () => {
+    const next = tab.textContent.trim();
+    if (next === mode) return;
+    const on = tabs.find((t) => t.textContent.trim() === mode);
+    [on.className, tab.className] = [tab.className, on.className];
+    tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+    if (mode === "Clean a photo") photo = file;
+    mode = next; clearTimeout(timer); latest++; message.textContent = "";
+    if (mode === "Clean a photo") {
+      file = photo;
+      box.replaceChildren(...original);
+      return preview();
+    }
+    file = undefined; text.value = ""; wipe();
+    box.replaceChildren(...(mode === "Type" ? [text, pad] : [pad]));
+    box.style.flexDirection = "column";
+  }));
 }
 if (page === "print_sheet") {
   all('#copies-count, main input[type="checkbox"]').forEach((i) => i.addEventListener("input", preview));

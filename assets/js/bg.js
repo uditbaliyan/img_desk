@@ -56,6 +56,9 @@ function draw() {
     const k = 40 / Math.max(w, h), tiny = make(Math.max(1, w * k), Math.max(1, h * k));
     tiny.getContext("2d").drawImage(image, 0, 0, tiny.width, tiny.height);
     ctx.imageSmoothingQuality = "high"; ctx.drawImage(tiny, 0, 0, w, h);
+  } else if (bg === "image") {
+    const b = canvas.backdrop;
+    if (b) { const k = Math.max(w / b.width, h / b.height); ctx.drawImage(b, (w - b.width * k) / 2, (h - b.height * k) / 2, b.width * k, b.height * k); }
   } else if (bg !== "transparent") {
     ctx.fillStyle = bg === "custom" ? $("bg-color").value : bg; ctx.fillRect(0, 0, w, h);
   }
